@@ -4,7 +4,14 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
 <meta name="theme-color" content="#080d32">
+<meta name="description" content="Overthinking Helper - Your Mind Has Its Own Universe">
+
+<!-- PWA APP CONNECTION -->
+<link rel="manifest" href="./manifest.json">
+<link rel="apple-touch-icon" href="./icon-192.png">
+
 <title>Overthinking Helper | Your Mind Has Its Own Universe</title>
 
 <style>
@@ -210,6 +217,7 @@ footer strong{color:var(--goldlight)}
 @media(max-width:380px){.feature-grid{grid-template-columns:1fr}}
 </style>
 </head>
+
 <body>
 
 <svg width="0" height="0" style="position:absolute">
@@ -241,7 +249,6 @@ footer strong{color:var(--goldlight)}
 <main>
 <section class="hero">
  <div class="moon"></div>
-
  <div class="bird one"><svg viewBox="0 0 100 50"><path d="M5 30 Q25 0 48 29 Q70 0 95 25"/></svg></div>
  <div class="bird two"><svg viewBox="0 0 100 50"><path d="M5 30 Q25 0 48 29 Q70 0 95 25"/></svg></div>
  <div class="bird three"><svg viewBox="0 0 100 50"><path d="M5 30 Q25 0 48 29 Q70 0 95 25"/></svg></div>
@@ -320,9 +327,6 @@ footer strong{color:var(--goldlight)}
  </div>
 
  <div class="feature-grid">
-
-  <!-- ORIGINAL FEATURES -->
-
   <a class="feature" href="ai-companion.html"><div class="feature-symbol">✧</div><h3>AI Companion</h3><p>A caring space to share your thoughts and receive gentle guidance.</p><small>EXPLORE</small></a>
   <a class="feature" href="mood.html"><div class="feature-symbol">♡</div><h3>Mood Tracker</h3><p>Understand and record your daily feelings and emotions.</p><small>EXPLORE</small></a>
   <a class="feature" href="history.html"><div class="feature-symbol">◷</div><h3>Mood History</h3><p>Look back at your recorded moods and emotional journey.</p><small>EXPLORE</small></a>
@@ -337,11 +341,8 @@ footer strong{color:var(--goldlight)}
   <a class="feature" href="focus.html"><div class="feature-symbol">◎</div><h3>Thought Focus</h3><p>Reflect on negative thoughts and explore positive perspectives.</p><small>EXPLORE</small></a>
   <a class="feature" href="motivation.html"><div class="feature-symbol">✦</div><h3>Daily Motivation</h3><p>Receive encouraging messages and caring reminders.</p><small>EXPLORE</small></a>
   <a class="feature" href="about.html"><div class="feature-symbol">∞</div><h3>About Us</h3><p>Discover the purpose and vision behind this project.</p><small>EXPLORE</small></a>
-
  </div>
 </section>
-
-<!-- NEW OVERTHINKING FEATURES -->
 
 <section class="features">
  <div class="section-heading">
@@ -350,83 +351,23 @@ footer strong{color:var(--goldlight)}
  </div>
 
  <div class="feature-grid">
-
-  <a class="feature" href="dream-peace-studio.html">
-   <div class="feature-symbol">🌙</div>
-   <h3>Dream Peace Studio</h3>
-   <p>Explore good dreams, difficult dreams, dream feelings and comforting endings.</p>
-   <span class="new-label">NEW EXPERIENCE</span>
-  </a>
-
-  <a class="feature" href="mind-scenario-simulator.html">
-   <div class="feature-symbol">🔮</div>
-   <h3>Mind Scenario Simulator</h3>
-   <p>Compare worst, best and realistic outcomes. Practise solutions instead of imagining the worst.</p>
-   <span class="new-label">REALITY PRACTICE</span>
-  </a>
-
-  <a class="feature" href="unsent-conversation.html">
-   <div class="feature-symbol">💌</div>
-   <h3>Unsent Conversation Room</h3>
-   <p>Practise expressing feelings privately without sending a message to anyone.</p>
-   <span class="new-label">PRIVATE EXPRESSION</span>
-  </a>
-
-  <a class="feature" href="mental-noise-cleaner.html">
-   <div class="feature-symbol">🧹</div>
-   <h3>Mental Noise Cleaner</h3>
-   <p>Sort repeated thoughts, separate facts from fears and focus on one thing at a time.</p>
-   <span class="new-label">MIND CLARITY</span>
-  </a>
-
-  <a class="feature" href="social-trainer.html">
-   <div class="feature-symbol">🗣️</div>
-   <h3>Social Situation Trainer</h3>
-   <p>Practise friendship, college, presentations, criticism and awkward situations.</p>
-   <span class="new-label">CONFIDENCE PRACTICE</span>
-  </a>
-
-  <a class="feature" href="happiness-garden.html">
-   <div class="feature-symbol">🌸</div>
-   <h3>Happiness Garden</h3>
-   <p>Complete small real-life activities and grow your own peaceful virtual garden.</p>
-   <span class="new-label">GROW YOUR HAPPINESS</span>
-  </a>
-
-  <a class="feature" href="worry-time-machine.html">
-   <div class="feature-symbol">⏳</div>
-   <h3>Worry Time Machine</h3>
-   <p>Separate past, present and future worries. Find one useful action for today.</p>
-   <span class="new-label">PRESENT MOMENT</span>
-  </a>
-
-  <a class="feature" href="mind-puzzle.html">
-   <div class="feature-symbol">🧩</div>
-   <h3>Mind Puzzle Challenge</h3>
-   <p>Try memory games, attention challenges, patterns and concentration activities.</p>
-   <span class="new-label">BRAIN CHALLENGE</span>
-  </a>
-
-  <a class="feature" href="self-talk-mirror.html">
-   <div class="feature-symbol">🪞</div>
-   <h3>Self-Talk Mirror</h3>
-   <p>Challenge harsh inner comments and practise a kinder, balanced inner voice.</p>
-   <span class="new-label">SELF-KINDNESS</span>
-  </a>
-
+  <a class="feature" href="dream-peace-studio.html"><div class="feature-symbol">🌙</div><h3>Dream Peace Studio</h3><p>Explore good dreams, difficult dreams, dream feelings and comforting endings.</p><span class="new-label">NEW EXPERIENCE</span></a>
+  <a class="feature" href="mind-scenario-simulator.html"><div class="feature-symbol">🔮</div><h3>Mind Scenario Simulator</h3><p>Compare worst, best and realistic outcomes. Practise solutions instead of imagining the worst.</p><span class="new-label">REALITY PRACTICE</span></a>
+  <a class="feature" href="unsent-conversation.html"><div class="feature-symbol">💌</div><h3>Unsent Conversation Room</h3><p>Practise expressing feelings privately without sending a message to anyone.</p><span class="new-label">PRIVATE EXPRESSION</span></a>
+  <a class="feature" href="mental-noise-cleaner.html"><div class="feature-symbol">🧹</div><h3>Mental Noise Cleaner</h3><p>Sort repeated thoughts, separate facts from fears and focus on one thing at a time.</p><span class="new-label">MIND CLARITY</span></a>
+  <a class="feature" href="social-trainer.html"><div class="feature-symbol">🗣️</div><h3>Social Situation Trainer</h3><p>Practise friendship, college, presentations, criticism and awkward situations.</p><span class="new-label">CONFIDENCE PRACTICE</span></a>
+  <a class="feature" href="happiness-garden.html"><div class="feature-symbol">🌸</div><h3>Happiness Garden</h3><p>Complete small real-life activities and grow your own peaceful virtual garden.</p><span class="new-label">GROW YOUR HAPPINESS</span></a>
+  <a class="feature" href="worry-time-machine.html"><div class="feature-symbol">⏳</div><h3>Worry Time Machine</h3><p>Separate past, present and future worries. Find one useful action for today.</p><span class="new-label">PRESENT MOMENT</span></a>
+  <a class="feature" href="mind-puzzle.html"><div class="feature-symbol">🧩</div><h3>Mind Puzzle Challenge</h3><p>Try memory games, attention challenges, patterns and concentration activities.</p><span class="new-label">BRAIN CHALLENGE</span></a>
+  <a class="feature" href="self-talk-mirror.html"><div class="feature-symbol">🪞</div><h3>Self-Talk Mirror</h3><p>Challenge harsh inner comments and practise a kinder, balanced inner voice.</p><span class="new-label">SELF-KINDNESS</span></a>
  </div>
 </section>
 
 <section class="motivation">
  <div class="label">A LITTLE LOVE FOR YOURSELF</div>
  <h2>A Little Reminder for Yourself</h2>
- <p id="Message">
-  Believe in yourself. You are stronger than your overthinking.
-  Take one small step today. Your journey matters.
- </p>
- <p class="po" id="positiveTheme">
-  Your feelings matter. Your progress matters. And you matter.
- </p>
+ <p id="Message">Believe in yourself. You are stronger than your overthinking. Take one small step today. Your journey matters.</p>
+ <p class="po" id="positiveTheme">Your feelings matter. Your progress matters. And you matter.</p>
  <button onclick="newPositiveMessage()">A New Motivation</button>
 </section>
 
@@ -517,6 +458,20 @@ function newPositiveMessage(){
  showPoMessage();
 }
 showPoMessage();
+
+/* REGISTER THE APP SERVICE WORKER */
+if ("serviceWorker" in navigator) {
+ window.addEventListener("load", function() {
+  navigator.serviceWorker.register("./service-worker.js")
+   .then(function() {
+    console.log("Overthinking Helper app is ready!");
+   })
+   .catch(function(error) {
+    console.error("App registration failed:", error);
+   });
+ });
+}
 </script>
+
 </body>
 </html>
