@@ -1,0 +1,461 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" content="#080d32">
+<title>Mind Puzzle Challenge | Overthinking Helper</title>
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+:root{--gold:#f5d58a;--purple:#a78bfa;--cyan:#5ce9e5}
+body{
+font-family:Arial,sans-serif;color:white;min-height:100vh;
+background:radial-gradient(ellipse at 15% 15%,#38245f,transparent 45%),
+radial-gradient(ellipse at 85% 80%,#123e67,transparent 45%),
+linear-gradient(135deg,#05091f,#11163e,#080d29);
+}
+body:before{
+content:"";position:fixed;inset:0;pointer-events:none;
+background-image:radial-gradient(2px 2px at 20% 30%,white,transparent),
+radial-gradient(2px 2px at 70% 20%,#ffe8a8,transparent),
+radial-gradient(2px 2px at 50% 80%,white,transparent);
+background-size:180px 180px;opacity:.6;
+animation:stars 15s linear infinite
+}
+@keyframes stars{to{transform:translateY(-100px)}}
+header{text-align:center;padding:35px 15px 20px;position:relative}
+header h1{font-size:clamp(27px,5vw,42px);color:var(--gold);
+text-shadow:0 0 20px #d8ad53;margin-bottom:10px}
+header p{color:#dce0ff;line-height:1.7;max-width:750px;margin:auto}
+.back{display:inline-block;margin:15px;color:var(--gold);
+border:1px solid var(--gold);padding:10px 16px;border-radius:25px;
+text-decoration:none;background:#ffffff10}
+.container{width:min(1050px,94%);margin:auto;position:relative}
+.card{background:#111a43cc;border:1px solid #a78bfa66;
+border-radius:20px;padding:21px;margin:18px 0;
+box-shadow:0 10px 30px #0005;backdrop-filter:blur(12px)}
+h2{color:var(--gold);font-size:21px;margin-bottom:13px}
+h3{color:#ded3ff;margin-bottom:10px}
+p{line-height:1.7;color:#e2e5ff}
+.small{font-size:13px;color:#bfc9ed}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(190px,1fr));gap:12px}
+button,select,input{font:inherit}
+button{border:0;border-radius:12px;padding:12px 16px;margin:5px 4px 5px 0;
+background:linear-gradient(135deg,#fff0bd,#d7ad5b);
+color:#11102d;font-weight:bold;cursor:pointer;transition:.2s}
+button:hover{transform:translateY(-2px);box-shadow:0 0 15px #f5d58a66}
+.secondary{background:linear-gradient(135deg,#c9b4ff,#8875dc)}
+.cyan{background:linear-gradient(135deg,#a5fff3,#55cfc9)}
+.danger{background:linear-gradient(135deg,#ffb8c4,#df819b)}
+input,select{width:100%;padding:12px;border:1px solid #9c8cce;
+border-radius:11px;background:#090f31;color:white;margin:8px 0}
+.choice{background:#ffffff0b;border:1px solid #a78bfa66;
+padding:15px;border-radius:14px;cursor:pointer;transition:.2s}
+.choice:hover{border-color:var(--gold);background:#d7b65c20}
+.choice strong{display:block;color:var(--gold);margin-bottom:7px}
+.game{background:#080e30aa;border:1px solid #b9a2ff77;
+border-radius:16px;padding:18px;margin-top:14px;text-align:center}
+.display{font-size:clamp(28px,7vw,48px);letter-spacing:5px;
+color:var(--gold2,#fff0c2);font-weight:bold;padding:20px}
+.options{display:grid;grid-template-columns:repeat(2,1fr);gap:10px;margin-top:15px}
+.options button{min-height:60px;font-size:20px}
+.result{display:none;background:#ffffff0c;border:1px solid #a78bfa66;
+border-radius:13px;padding:15px;margin-top:13px;line-height:1.8}
+.result.show{display:block}
+.meter{height:12px;background:#ffffff22;border-radius:20px;overflow:hidden;margin:10px 0}
+.meter div{height:100%;width:0;background:linear-gradient(90deg,#5ce9e5,#f5d58a)}
+.stat{padding:15px;border-radius:13px;background:#ffffff0b;border:1px solid #ffffff22}
+.stat strong{display:block;font-size:27px;color:var(--gold);margin-bottom:5px}
+#memoryBoard{display:grid;grid-template-columns:repeat(4,1fr);gap:9px;max-width:460px;margin:15px auto}
+.memory-card{height:75px;border-radius:12px;background:linear-gradient(135deg,#55458d,#18275d);
+border:1px solid #e5cc82;color:white;font-size:27px;display:grid;place-items:center;cursor:pointer}
+.memory-card.matched{background:#17645c;opacity:.65}
+.memory-card:disabled{cursor:default}
+footer{text-align:center;padding:25px;color:#c3c9ee;font-size:13px}
+@media(max-width:500px){.card{padding:15px}#memoryBoard{gap:6px}.memory-card{height:62px}}
+</style>
+</head>
+<body>
+
+<a class="back" href="dashboard.html">← Back to Dashboard</a>
+
+<header>
+<h1>🧠 Mind Puzzle Challenge</h1>
+<p>Give your attention a gentle new direction. Explore puzzles, play little games and practise focusing on one task at a time.</p>
+</header>
+
+<main class="container">
+
+<section class="card">
+<h2>🌟 Your Brain Progress</h2>
+<div class="grid">
+<div class="stat"><strong id="totalScore">0</strong><span class="small">Total points</span></div>
+<div class="stat"><strong id="gamesPlayed">0</strong><span class="small">Games played</span></div>
+<div class="stat"><strong id="bestScore">0</strong><span class="small">Personal best</span></div>
+<div class="stat"><strong id="streak">0</strong><span class="small">Correct answers</span></div>
+</div>
+<p class="small" style="margin-top:12px">Your score measures game practice, not intelligence or mental health.</p>
+</section>
+
+<section class="card">
+<h2>🌙 1. Overthinking Reset</h2>
+<p>How does your mind feel right now?</p>
+<div class="grid">
+<div class="choice" onclick="resetChoice('overloaded')"><strong>🌧️ Overloaded</strong><p class="small">Too many thoughts</p></div>
+<div class="choice" onclick="resetChoice('distracted')"><strong>🦋 Distracted</strong><p class="small">Hard to concentrate</p></div>
+<div class="choice" onclick="resetChoice('bored')"><strong>🌷 Bored</strong><p class="small">Need something fun</p></div>
+<div class="choice" onclick="resetChoice('calm')"><strong>✨ Calm</strong><p class="small">Ready for a challenge</p></div>
+</div>
+<div id="resetResult" class="result"></div>
+</section>
+
+<section class="card">
+<h2>🎮 2. Choose Your Puzzle</h2>
+<label>Difficulty</label>
+<select id="difficulty" onchange="setDifficulty()">
+<option value="easy">Easy</option>
+<option value="medium">Medium</option>
+<option value="hard">Hard</option>
+</select>
+
+<div class="grid">
+<div class="choice" onclick="startMemory()"><strong>🃏 Memory Match</strong><p class="small">Remember and match pairs.</p></div>
+<div class="choice" onclick="startNumber()"><strong>🔢 Number Memory</strong><p class="small">Remember a number sequence.</p></div>
+<div class="choice" onclick="startPattern()"><strong>🔮 Pattern Finder</strong><p class="small">Find the missing number.</p></div>
+<div class="choice" onclick="startColour()"><strong>🎨 Colour Focus</strong><p class="small">Find the requested colour.</p></div>
+<div class="choice" onclick="startWord()"><strong>📖 Word Memory</strong><p class="small">Remember a group of words.</p></div>
+<div class="choice" onclick="startOdd()"><strong>👀 Odd One Out</strong><p class="small">Find the different symbol.</p></div>
+<div class="choice" onclick="startMath()"><strong>➗ Quick Maths</strong><p class="small">Solve a small calculation.</p></div>
+<div class="choice" onclick="startAttention()"><strong>🎯 Attention Test</strong><p class="small">Find the target symbol.</p></div>
+<div class="choice" onclick="startCount()"><strong>🔵 Visual Counting</strong><p class="small">Count the shapes.</p></div>
+<div class="choice" onclick="startReaction()"><strong>⚡ Reaction Challenge</strong><p class="small">React to the signal.</p></div>
+<div class="choice" onclick="startFocus()"><strong>⏳ Focus Timer</strong><p class="small">Concentrate on one activity.</p></div>
+<div class="choice" onclick="startDaily()"><strong>🌟 Daily Brain Quest</strong><p class="small">Complete today's challenge.</p></div>
+</div>
+</section>
+
+<section class="card">
+<h2>🧩 3. Game Area</h2>
+<p id="gameInstruction">Choose a puzzle above to begin.</p>
+<div id="gameArea" class="game">
+<div class="display">✨</div>
+<p class="small">Your next challenge is waiting!</p>
+</div>
+<div id="gameResult" class="result"></div>
+<button class="secondary" onclick="stopGame()">Stop Game</button>
+</section>
+
+<section class="card">
+<h2>🧘 4. Breathing + Focus Break</h2>
+<p>Pause for a moment before your next puzzle.</p>
+<div class="display" id="breathText">Ready?</div>
+<p id="breathHint" style="text-align:center">Follow a comfortable natural breath.</p>
+<button onclick="breathingStart()">Start Calm Break</button>
+<button class="secondary" onclick="breathingStop()">Stop</button>
+</section>
+
+<section class="card">
+<h2>🏆 5. My Game History</h2>
+<div id="history"></div>
+<button class="secondary" onclick="exportHistory()">Export History</button>
+<button class="danger" onclick="clearHistory()">Clear History</button>
+</section>
+
+<section class="card">
+<h2>💛 6. Gentle Brain Reminder</h2>
+<div id="message" class="result show">You do not have to fight every thought. You can gently bring your attention back to one small activity.</div>
+<button onclick="newMessage()">Another Reminder</button>
+</section>
+
+</main>
+
+<footer>Overthinking Helper · Your Mind Has Its Own Universe ✨</footer>
+
+<script>
+const KEY="oh_mind_puzzle_v1";
+const $=id=>document.getElementById(id);
+let difficulty="easy",gameType="",answer=null,score=0;
+let gameCount=0,correctCount=0,best=0;
+let memoryValues=[],memoryChosen=[],matched=0;
+let sequence=[],timer=null,breathTimer=null,reactTimer=null;
+let reactStart=0,reactReady=false,gameStarted=false;
+let round=0;
+
+function load(){
+try{
+let d=JSON.parse(localStorage.getItem(KEY))||{};
+score=d.score||0;gameCount=d.games||0;correctCount=d.correct||0;
+best=d.best||0;return d;
+}catch(e){return {}}
+}
+function save(){
+localStorage.setItem(KEY,JSON.stringify({score,games:gameCount,correct:correctCount,best,history:load().history||[]}));
+}
+function setDifficulty(){difficulty=$("difficulty").value}
+function updateStats(){
+$("totalScore").textContent=score;
+$("gamesPlayed").textContent=gameCount;
+$("bestScore").textContent=best;
+$("streak").textContent=correctCount;
+}
+function addPoint(points,correct=true){
+if(!gameStarted)return;
+gameStarted=false;
+score+=points;gameCount++;
+if(correct)correctCount++;
+best=Math.max(best,score);
+let d=load();let h=d.history||[];
+h.unshift({game:gameType,points,date:new Date().toLocaleString(),correct});
+localStorage.setItem(KEY,JSON.stringify({score,games:gameCount,correct:correctCount,best,history:h.slice(0,30)}));
+updateStats();renderHistory();
+}
+function result(title,detail){
+$("gameResult").innerHTML="<h3>"+title+"</h3><p>"+detail+"</p>";
+$("gameResult").classList.add("show");
+}
+function setup(type,instruction,html){
+stopGame();gameType=type;gameStarted=true;
+$("gameInstruction").textContent=instruction;
+$("gameArea").innerHTML=html;
+$("gameResult").classList.remove("show");
+}
+function stopGame(){
+clearInterval(timer);clearTimeout(timer);clearTimeout(reactTimer);
+gameStarted=false;reactReady=false;
+}
+function win(points,msg){
+addPoint(points,true);result("🌟 Excellent!",msg);
+}
+function lose(msg){
+addPoint(0,false);result("🌷 Good try!",msg+" You can try another puzzle whenever you're ready.");
+}
+
+function resetChoice(feeling){
+let text={
+overloaded:"Try Memory Match or a short grounding break. Keep it easy.",
+distracted:"Try Colour Focus or Attention Test for one short round.",
+bored:"Try Pattern Finder, Quick Maths or Odd One Out.",
+calm:"Try Number Memory or the harder Pattern Finder challenge."
+};
+$("resetResult").innerHTML="<h3>💙 Suggested activity</h3><p>"+text[feeling]+"</p><p>You can stop whenever you want. No need to force concentration.</p>";
+$("resetResult").classList.add("show");
+}
+
+function startMemory(){
+let symbols=["🌙","🌸","🦋","⭐","💎","🌷","🌟","🍀"];
+let count=difficulty==="easy"?4:difficulty==="medium"?6:8;
+let values=symbols.slice(0,count);memoryValues=[...values,...values].sort(()=>Math.random()-.5);
+memoryChosen=[];matched=0;
+setup("Memory Match","Find all matching pairs.",'<div id="memoryBoard"></div><p id="memoryStatus">Matched: 0 / '+count+'</p>');
+memoryValues.forEach((v,i)=>{
+let b=document.createElement("button");
+b.className="memory-card";b.textContent="?";b.dataset.value=v;
+b.onclick=()=>flipCard(b);
+$("memoryBoard").appendChild(b);
+});
+}
+function flipCard(b){
+if(!gameStarted||b.disabled||memoryChosen.includes(b))return;
+b.textContent=b.dataset.value;b.disabled=true;memoryChosen.push(b);
+if(memoryChosen.length===2){
+let [a,c]=memoryChosen;memoryChosen=[];
+if(a.dataset.value===c.dataset.value){
+a.classList.add("matched");c.classList.add("matched");matched++;
+$("memoryStatus").textContent="Matched: "+matched+" pairs";
+if(matched===memoryValues.length/2)win(20,"You matched every pair!");
+}else{
+setTimeout(()=>{a.textContent="?";c.textContent="?";a.disabled=false;c.disabled=false;},650);
+}
+}
+}
+
+function startNumber(){
+let length=difficulty==="easy"?3:difficulty==="medium"?5:7;
+sequence=Array.from({length},()=>Math.floor(Math.random()*9)+1);
+setup("Number Memory","Remember the numbers. They will disappear.",'<div class="display" id="numberDisplay"></div><input id="numberAnswer" placeholder="Type the numbers in order"><button onclick="checkNumber()">Check Answer</button>');
+$("numberAnswer").style.display="none";
+$("numberDisplay").textContent=sequence.join(" ");
+timer=setTimeout(()=>{
+$("numberDisplay").textContent="✨ Now remember!";
+$("numberAnswer").style.display="block";
+},difficulty==="easy"?2500:difficulty==="medium"?3500:4500);
+}
+function checkNumber(){
+let val=$("numberAnswer").value.replace(/\s/g,"");
+if(val===sequence.join(""))win(20,"You remembered the whole sequence!");
+else lose("The correct sequence was "+sequence.join(" ") +".");
+}
+
+function startPattern(){
+let n=difficulty==="easy"?2:difficulty==="medium"?3:4;
+let base=Math.floor(Math.random()*8)+2;
+let step=Math.floor(Math.random()*5)+2;
+let seq=Array.from({length:n},(_,i)=>base+i*step);
+let answerValue=base+n*step;
+let options=[answerValue,answerValue+step,answerValue-1,answerValue+2*step].sort(()=>Math.random()-.5);
+setup("Pattern Finder","Find the missing number.",'<div class="display">'+seq.join(" · ")+' · ?</div><div class="options" id="patternOptions"></div>');
+options.forEach(v=>{
+let b=document.createElement("button");b.textContent=v;
+b.onclick=()=>v===answerValue?win(15,"Correct! You spotted the number pattern."):lose("The next number was "+answerValue+".");
+$("patternOptions").appendChild(b);
+});
+}
+
+function startColour(){
+let names=["RED","BLUE","GREEN","PURPLE"];
+let chosen=names[Math.floor(Math.random()*names.length)];
+let pool=[...names,...names].sort(()=>Math.random()-.5);
+setup("Colour Focus","Find the colour: "+chosen,'<div class="options" id="colourOptions"></div>');
+pool.forEach(v=>{
+let b=document.createElement("button");b.textContent=v;
+b.style.background=v.toLowerCase();b.style.color="white";
+b.onclick=()=>v===chosen?win(10,"You found the correct colour!"):lose("The target was "+chosen+".");
+$("colourOptions").appendChild(b);
+});
+}
+
+function startWord(){
+let words=["MOON","FLOWER","GALAXY","RIVER","STAR","GARDEN","OCEAN"];
+let count=difficulty==="easy"?3:difficulty==="medium"?5:7;
+let chosen=words.sort(()=>Math.random()-.5).slice(0,count);
+setup("Word Memory","Remember these words.",'<div class="display" id="wordDisplay" style="font-size:25px">'+chosen.join(" · ")+'</div><input id="wordAnswer" placeholder="Type the words separated by commas"><button onclick="checkWords()">Check</button>');
+timer=setTimeout(()=>{$("wordDisplay").textContent="What do you remember?";},3500);
+window.wordTarget=chosen;
+}
+function checkWords(){
+let entered=$("wordAnswer").value.toUpperCase().split(/[, ]+/);
+let found=window.wordTarget.filter(w=>entered.includes(w)).length;
+if(found===window.wordTarget.length)win(20,"All words remembered!");
+else lose("You remembered "+found+" out of "+window.wordTarget.length+" words.");
+}
+
+function startOdd(){
+let symbols=["🌸","🌸","🌸","🌸","🌺","🌸","🌸","🌸"];
+let oddIndex=Math.floor(Math.random()*symbols.length);
+setup("Odd One Out","Find the different flower.",'<div class="options" id="oddOptions"></div>');
+symbols.forEach((v,i)=>{
+let b=document.createElement("button");b.textContent=v;
+b.onclick=()=>i===oddIndex?win(10,"You found the different flower!"):lose("Look for the flower that looks different.");
+$("oddOptions").appendChild(b);
+});
+}
+
+function startMath(){
+let max=difficulty==="easy"?10:difficulty==="medium"?30:80;
+let a=Math.floor(Math.random()*max)+1,b=Math.floor(Math.random()*max)+1;
+let op=difficulty==="hard"?"+":" + ";
+let answerValue=a+b;
+setup("Quick Maths","Solve the calculation.",'<div class="display">'+a+' + '+b+' = ?</div><input id="mathAnswer" type="number" placeholder="Your answer"><button onclick="checkMath('+answerValue+')">Check</button>');
+}
+function checkMath(ans){
+Number($("mathAnswer").value)===ans?win(10,"Correct calculation!"):lose("The answer was "+ans+".");
+}
+
+function startAttention(){
+let symbols=["★","◆","●","▲","✦","■"];
+let target=symbols[Math.floor(Math.random()*symbols.length)];
+let all=Array.from({length:16},()=>symbols[Math.floor(Math.random()*symbols.length)]);
+let idx=Math.floor(Math.random()*16);all[idx]=target;
+setup("Attention Test","Find the target: "+target,'<div class="options" id="attentionOptions"></div>');
+all.forEach((v,i)=>{
+let b=document.createElement("button");b.textContent=v;
+b.onclick=()=>i===idx?win(15,"Great attention!"):lose("Try again. Notice the target symbol carefully.");
+$("attentionOptions").appendChild(b);
+});
+}
+
+function startCount(){
+let count=difficulty==="easy"?12:difficulty==="medium"?22:35;
+let html=Array.from({length:count},()=>'<span style="font-size:23px">🔵</span>').join(" ");
+setup("Visual Counting","Count the blue circles.",'<div style="line-height:2.2">'+html+'</div><input id="countAnswer" type="number" placeholder="How many circles?"><button onclick="checkCount('+count+')">Check</button>');
+}
+function checkCount(ans){
+Number($("countAnswer").value)===ans?win(10,"You counted them correctly!"):lose("There were "+ans+" circles.");
+}
+
+function startReaction(){
+setup("Reaction Challenge","Wait for the green signal. Don't click too early.",'<div class="display" id="reactionDisplay">Wait...</div><button id="reactionButton" disabled>Wait for signal</button>');
+let b=$("reactionButton");
+let display=$("reactionDisplay");
+reactReady=false;
+reactTimer=setTimeout(()=>{
+if(!gameStarted)return;
+reactReady=true;reactStart=Date.now();
+display.textContent="GO!";display.style.color="#5ce9e5";
+b.disabled=false;b.textContent="CLICK NOW!";
+},2000+Math.random()*3000);
+b.onclick=()=>{
+if(!reactReady){lose("Wait for the signal before clicking.");return;}
+let elapsed=Date.now()-reactStart;
+win(elapsed<400?20:elapsed<800?15:10,"Your reaction time was "+elapsed+" milliseconds.");
+};
+}
+
+function startFocus(){
+let seconds=difficulty==="easy"?30:difficulty==="medium"?60:120;
+setup("Focus Timer","Choose one simple task and stay with it.",'<div class="display" id="focusClock">'+seconds+'</div><p>Focus on one task. If your mind wanders, gently return.</p><button onclick="beginFocus('+seconds+')">Start Focus</button>');
+}
+function beginFocus(seconds){
+clearInterval(timer);let left=seconds;
+$("focusClock").textContent=left;
+timer=setInterval(()=>{
+left--;$("focusClock").textContent=left;
+if(left<=0){clearInterval(timer);win(20,"You completed your focus session. Well done!");}
+},1000);
+}
+
+function startDaily(){
+let d=new Date();let day=d.getFullYear()+"-"+d.getMonth()+"-"+d.getDate();
+let dailyKey="oh_daily_brain_"+day;
+if(localStorage.getItem(dailyKey)){
+setup("Daily Brain Quest","Today's challenge is already completed.",'<div class="display">🌟</div><p>You can practise another puzzle today!</p>');
+return;
+}
+let a=(d.getDate()%7)+3,b=(d.getMonth()+2)%6+2,ans=a+b;
+setup("Daily Brain Quest","Complete today's little brain quest.",'<div class="display">'+a+' + '+b+' = ?</div><input id="dailyAnswer" type="number" placeholder="Your answer"><button onclick="checkDaily('+ans+')">Check</button>');
+window.dailyKey=dailyKey;
+}
+function checkDaily(ans){
+if(Number($("dailyAnswer").value)===ans){
+localStorage.setItem(window.dailyKey,"done");win(25,"Daily Brain Quest completed!");
+}else lose("Try again. The correct answer is "+ans+".");
+}
+
+function breathingStart(){
+breathingStop();let steps=["Breathe in gently","Breathe out slowly","Relax your shoulders","Notice your surroundings"];
+let i=0;$("breathText").textContent=steps[0];$("breathHint").textContent="No need to force your breathing.";
+breathTimer=setInterval(()=>{
+i=(i+1)%steps.length;$("breathText").textContent=steps[i];
+},4000);
+}
+function breathingStop(){
+clearInterval(breathTimer);$("breathText").textContent="Ready?";$("breathHint").textContent="Follow a comfortable natural breath.";
+}
+
+function renderHistory(){
+let h=load().history||[];
+$("history").innerHTML=h.length?h.map(x=>'<div class="stat" style="margin:9px 0"><b>'+x.game+'</b><p class="small">'+x.date+'</p><p>'+x.points+' points · '+(x.correct?"Completed":"Try again")+'</p></div>').join(""):'<p class="small">No games played yet. Your first puzzle is waiting!</p>';
+}
+function exportHistory(){
+let h=load().history||[];
+if(!h.length){alert("No history to export.");return;}
+let text=h.map(x=>x.game+" | "+x.date+" | "+x.points+" points").join("\n");
+let blob=new Blob([text],{type:"text/plain"});
+let url=URL.createObjectURL(blob),a=document.createElement("a");
+a.href=url;a.download="mind-puzzle-history.txt";a.click();URL.revokeObjectURL(url);
+}
+function clearHistory(){
+if(!confirm("Clear your puzzle history and progress?"))return;
+score=0;gameCount=0;correctCount=0;best=0;
+localStorage.removeItem(KEY);updateStats();renderHistory();
+}
+function newMessage(){
+let m=["One small task at a time is enough.","You can gently redirect your attention without judging yourself.","Rest is also productive.","You do not have to win every challenge. Practising is enough.","Your mind deserves patience, not pressure."];
+$("message").textContent=m[Math.floor(Math.random()*m.length)];
+}
+
+updateStats();renderHistory();
+</script>
+</body>
+</html>

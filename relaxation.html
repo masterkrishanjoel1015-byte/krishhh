@@ -1,0 +1,921 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Royal Galaxy Relaxation Studio</title>
+
+<style>
+*{margin:0;padding:0;box-sizing:border-box}
+
+:root{
+--gold:#ffd978;
+--blue:#75d9ff;
+--purple:#bd9bff;
+}
+
+body{
+min-height:100vh;
+font-family:Georgia,serif;
+color:white;
+padding:20px;
+overflow-x:hidden;
+background:
+radial-gradient(ellipse at 15% 15%,#49316d,transparent 40%),
+radial-gradient(ellipse at 85% 75%,#07515b,transparent 40%),
+linear-gradient(135deg,#080d2c,#19113d,#071b36);
+}
+
+body:before{
+content:"";
+position:fixed;
+inset:0;
+z-index:-1;
+pointer-events:none;
+background-image:
+radial-gradient(2px 2px at 15% 25%,white,transparent),
+radial-gradient(2px 2px at 70% 15%,#ffe6a3,transparent),
+radial-gradient(2px 2px at 85% 65%,white,transparent),
+radial-gradient(2px 2px at 35% 80%,#b9a0ff,transparent);
+background-size:180px 180px;
+animation:stars 12s linear infinite;
+}
+
+@keyframes stars{
+from{transform:translateY(0)}
+to{transform:translateY(-180px)}
+}
+
+.moon{
+position:fixed;
+top:45px;
+right:8%;
+width:85px;
+height:85px;
+border-radius:50%;
+background:radial-gradient(circle at 35% 35%,#fff8d9,#e8c66c);
+box-shadow:0 0 35px #ffe49b,0 0 90px #d6b5ff;
+pointer-events:none;
+}
+
+.butterfly{
+position:fixed;
+font-size:25px;
+color:var(--gold);
+text-shadow:0 0 15px var(--gold);
+pointer-events:none;
+animation:fly 14s linear infinite;
+}
+.b1{top:25%;left:-30px}
+.b2{top:70%;left:-30px;animation-delay:6s}
+
+@keyframes fly{
+0%{transform:translateX(0) translateY(0)}
+50%{transform:translateX(55vw) translateY(-45px) rotate(20deg)}
+100%{transform:translateX(110vw) translateY(15px) rotate(-15deg)}
+}
+
+header{
+max-width:1050px;
+margin:0 auto 25px;
+display:flex;
+justify-content:space-between;
+gap:12px;
+flex-wrap:wrap;
+}
+
+header a{
+color:var(--gold);
+text-decoration:none;
+border:1px solid var(--gold);
+padding:10px 17px;
+border-radius:25px;
+}
+
+.hero{
+text-align:center;
+padding:20px 10px 30px;
+}
+
+h1{
+color:var(--gold);
+font-size:clamp(30px,6vw,48px);
+text-shadow:0 0 20px #e4bd6b;
+margin-bottom:12px;
+}
+
+.hero p{
+color:#e3dcff;
+line-height:1.8;
+}
+
+.container{max-width:1050px;margin:auto}
+
+.card{
+background:rgba(255,255,255,.09);
+border:1px solid rgba(255,217,120,.4);
+border-radius:24px;
+padding:23px;
+margin-bottom:22px;
+backdrop-filter:blur(15px);
+box-shadow:0 0 30px rgba(121,104,255,.16);
+}
+
+.card h2{
+color:var(--gold);
+margin-bottom:17px;
+}
+
+.now-playing{
+text-align:center;
+padding:30px 15px;
+}
+
+.orb{
+width:170px;
+height:170px;
+border-radius:50%;
+margin:10px auto 23px;
+display:flex;
+align-items:center;
+justify-content:center;
+flex-direction:column;
+background:radial-gradient(circle,#c8adff,#566bb4 60%,#163b64);
+border:2px solid #ffe29b;
+box-shadow:0 0 35px #9e8aff,0 0 80px #75d9ff;
+transition:transform 1s,box-shadow 1s;
+}
+
+.orb.playing{
+animation:glow 4s ease-in-out infinite alternate;
+}
+
+@keyframes glow{
+from{transform:scale(.96);box-shadow:0 0 25px #9e8aff}
+to{transform:scale(1.08);box-shadow:0 0 65px #75d9ff,0 0 100px #bd9bff}
+}
+
+#trackTitle{
+color:var(--gold);
+font-size:23px;
+margin-bottom:8px;
+}
+
+#trackDescription{
+color:#ded8ff;
+line-height:1.6;
+min-height:45px;
+}
+
+.status{
+color:#a9f5d4;
+margin-top:15px;
+min-height:22px;
+}
+
+button,select,input{
+font:inherit;
+}
+
+button{
+padding:12px 19px;
+border-radius:25px;
+border:1px solid #ffe29b;
+background:linear-gradient(120deg,#9b75dc,#246b80,#b88a36);
+color:white;
+cursor:pointer;
+margin:6px;
+transition:.2s;
+}
+
+button:hover{
+filter:brightness(1.2);
+transform:translateY(-2px);
+}
+
+button.active{
+background:linear-gradient(120deg,#176b73,#9873ce);
+box-shadow:0 0 18px #75d9ff;
+}
+
+.controls{
+display:flex;
+justify-content:center;
+flex-wrap:wrap;
+margin-top:15px;
+}
+
+.sound-grid{
+display:grid;
+grid-template-columns:repeat(auto-fit,minmax(145px,1fr));
+gap:13px;
+}
+
+.sound{
+min-height:105px;
+padding:17px 10px;
+border-radius:18px;
+border:1px solid rgba(255,217,120,.35);
+background:rgba(255,255,255,.07);
+color:white;
+cursor:pointer;
+text-align:center;
+transition:.25s;
+}
+
+.sound:hover{
+background:rgba(150,125,220,.22);
+transform:translateY(-3px);
+}
+
+.sound.selected{
+border:1px solid var(--gold);
+background:rgba(91,119,175,.35);
+box-shadow:0 0 20px rgba(117,217,255,.25);
+}
+
+.sound strong{
+display:block;
+color:var(--gold);
+margin-bottom:8px;
+}
+
+.sound small{
+color:#d4cdef;
+line-height:1.4;
+}
+
+label{
+display:block;
+color:#e6ddff;
+margin:14px 0 8px;
+}
+
+input[type=range],select{
+width:100%;
+}
+
+select{
+padding:12px;
+border-radius:12px;
+background:#17143c;
+border:1px solid #9f8ad8;
+color:white;
+}
+
+input[type=range]{
+accent-color:#c7a2ff;
+}
+
+.settings-grid{
+display:grid;
+grid-template-columns:repeat(auto-fit,minmax(210px,1fr));
+gap:20px;
+}
+
+.tip{
+color:#e3dcff;
+line-height:1.9;
+}
+
+footer{
+text-align:center;
+color:#c9c4e8;
+padding:25px 0;
+}
+
+@media(max-width:500px){
+body{padding:13px}
+.card{padding:18px}
+.moon{width:55px;height:55px;right:5%;top:100px}
+.orb{width:145px;height:145px}
+.sound-grid{grid-template-columns:repeat(2,1fr)}
+}
+</style>
+</head>
+
+<body>
+
+<div class="moon"></div>
+<div class="butterfly b1">✧</div>
+<div class="butterfly b2">✦</div>
+
+<header>
+<a href="dashboard.html">← Dashboard</a>
+<a href="index.html">Home</a>
+</header>
+
+<section class="hero">
+<h1>Royal Galaxy Relaxation Studio</h1>
+<p>
+Enter your peaceful universe.<br>
+Listen, breathe, relax and let your mind rest.
+</p>
+</section>
+
+<main class="container">
+
+<section class="card now-playing">
+<h2>Your Magical Sound Sanctuary</h2>
+
+<div class="orb" id="orb">
+<span style="font-size:43px">♫</span>
+<span style="color:#ffe5a3;margin-top:8px">Peaceful Universe</span>
+</div>
+
+<div id="trackTitle">Choose Your Sound</div>
+<p id="trackDescription">
+Select a peaceful soundscape from the collection below.
+</p>
+
+<div class="controls">
+<button onclick="playSound()">▶ Play</button>
+<button onclick="pauseSound()">Ⅱ Pause</button>
+<button onclick="stopSound()">■ Stop</button>
+</div>
+
+<p class="status" id="status">Ready for your peaceful moment.</p>
+</section>
+
+<section class="card">
+<h2>🌿 Nature Sound Collection</h2>
+<div class="sound-grid">
+
+<button class="sound" data-track="rain" onclick="chooseSound('rain')">
+<strong>Gentle Rain</strong>
+<small>Soft falling rain ambience</small>
+</button>
+
+<button class="sound" data-track="thunder" onclick="chooseSound('thunder')">
+<strong>Rain & Thunder</strong>
+<small>Rain with distant low rumbles</small>
+</button>
+
+<button class="sound" data-track="birds" onclick="chooseSound('birds')">
+<strong>Birds Singing</strong>
+<small>Gentle forest bird calls</small>
+</button>
+
+<button class="sound" data-track="forest" onclick="chooseSound('forest')">
+<strong>Forest Nature</strong>
+<small>Wind and forest ambience</small>
+</button>
+
+<button class="sound" data-track="water" onclick="chooseSound('water')">
+<strong>Flowing Water</strong>
+<small>Soft stream-like sound</small>
+</button>
+
+<button class="sound" data-track="ocean" onclick="chooseSound('ocean')">
+<strong>Ocean Waves</strong>
+<small>Gentle wave-like ambience</small>
+</button>
+
+<button class="sound" data-track="wind" onclick="chooseSound('wind')">
+<strong>Peaceful Wind</strong>
+<small>Soft airy wind sound</small>
+</button>
+
+<button class="sound" data-track="leaves" onclick="chooseSound('leaves')">
+<strong>Rustling Leaves</strong>
+<small>Gentle rustling atmosphere</small>
+</button>
+
+</div>
+</section>
+
+<section class="card">
+<h2>🎹 Music & Meditation Collection</h2>
+<div class="sound-grid">
+
+<button class="sound" data-track="piano" onclick="chooseSound('piano')">
+<strong>Peaceful Piano</strong>
+<small>Soft original piano-style notes</small>
+</button>
+
+<button class="sound" data-track="meditation" onclick="chooseSound('meditation')">
+<strong>Meditation Music</strong>
+<small>Slow atmospheric sound</small>
+</button>
+
+<button class="sound" data-track="lofi" onclick="chooseSound('lofi')">
+<strong>Relaxing Lofi</strong>
+<small>Gentle original lofi melody</small>
+</button>
+
+<button class="sound" data-track="bedtime" onclick="chooseSound('bedtime')">
+<strong>Bedtime Lofi</strong>
+<small>Soft, slow nighttime tones</small>
+</button>
+
+<button class="sound" data-track="sleep" onclick="chooseSound('sleep')">
+<strong>Deep Sleep</strong>
+<small>Slow ambient soundscape</small>
+</button>
+
+<button class="sound" data-track="stress" onclick="chooseSound('stress')">
+<strong>Stress Relief</strong>
+<small>Gentle calming atmosphere</small>
+</button>
+
+<button class="sound" data-track="healing" onclick="chooseSound('healing')">
+<strong>Sound Tones</strong>
+<small>Gentle resonant tones</small>
+</button>
+
+<button class="sound" data-track="insomnia" onclick="chooseSound('insomnia')">
+<strong>Insomnia Wind Down</strong>
+<small>Quiet bedtime ambience</small>
+</button>
+
+</div>
+</section>
+
+<section class="card">
+<h2>🎚️ Studio Controls</h2>
+
+<div class="settings-grid">
+<div>
+<label for="volume">Master Volume</label>
+<input type="range" id="volume" min="0" max="100" value="35" oninput="changeVolume()">
+<p id="volumeValue" class="tip">35%</p>
+</div>
+
+<div>
+<label for="timer">Sleep Timer</label>
+<select id="timer">
+<option value="0">No timer</option>
+<option value="5">5 minutes</option>
+<option value="10">10 minutes</option>
+<option value="15">15 minutes</option>
+<option value="30">30 minutes</option>
+<option value="45">45 minutes</option>
+<option value="60">60 minutes</option>
+</select>
+<button onclick="startTimer()">Start Sleep Timer</button>
+<p id="timerStatus" class="status"></p>
+</div>
+</div>
+</section>
+
+<section class="card">
+<h2>💜 Your Peaceful Moment</h2>
+<p class="tip">
+You do not need to think about everything tonight.
+Give yourself a little space. Let your shoulders relax.
+Listen to the sounds around you and take your time.
+One peaceful moment is enough for now.
+</p>
+</section>
+
+<section class="card">
+<h2>🌙 Gentle Reminder</h2>
+<p class="tip">
+This studio offers relaxing audio experiences, not medical treatment.
+Sound tones are for atmosphere and relaxation; they are not proven to cure
+stress, insomnia or other health conditions. If sleep difficulties continue
+or affect your daily life, consider speaking with a healthcare professional.
+</p>
+</section>
+
+</main>
+
+<footer>Your Mind Has Its Own Universe ✨</footer>
+
+<script>
+let audioContext=null;
+let master=null;
+let activeNodes=[];
+let intervals=[];
+let selectedTrack=null;
+let isPlaying=false;
+let sleepTimer=null;
+let timerEnd=0;
+let timerDisplay=null;
+
+const tracks={
+rain:{
+title:"Gentle Rain",
+description:"Soft rain falling across your peaceful universe.",
+type:"noise",
+frequency:1100,
+tone:0.018
+},
+thunder:{
+title:"Rain & Thunder",
+description:"Rain ambience with occasional soft low rumbles.",
+type:"thunder"
+},
+birds:{
+title:"Birds Singing",
+description:"Gentle high-pitched bird-like calls.",
+type:"birds"
+},
+forest:{
+title:"Forest Nature",
+description:"A gentle mixture of airy wind and bird calls.",
+type:"forest"
+},
+water:{
+title:"Flowing Water",
+description:"Soft flowing-water inspired sound.",
+type:"water"
+},
+ocean:{
+title:"Ocean Waves",
+description:"Slow wave-like filtered sound.",
+type:"ocean"
+},
+wind:{
+title:"Peaceful Wind",
+description:"A soft airy atmosphere.",
+type:"noise",
+frequency:450,
+tone:0.025
+},
+leaves:{
+title:"Rustling Leaves",
+description:"Gentle rustling, nature-inspired ambience.",
+type:"leaves"
+},
+piano:{
+title:"Peaceful Piano",
+description:"Original soft piano-style notes.",
+type:"music",
+notes:[261.63,329.63,392,329.63,293.66,349.23,440,349.23],
+speed:1600
+},
+meditation:{
+title:"Meditation Music",
+description:"Slow, floating ambient musical tones.",
+type:"pad",
+notes:[174.61,220,261.63],
+speed:5000
+},
+lofi:{
+title:"Relaxing Lofi",
+description:"An original gentle electronic lofi melody.",
+type:"music",
+notes:[261.63,311.13,392,349.23,293.66,349.23,415.3,349.23],
+speed:1000
+},
+bedtime:{
+title:"Bedtime Lofi",
+description:"Slow, soft tones for a quiet bedtime atmosphere.",
+type:"pad",
+notes:[196,233.08,293.66],
+speed:6500
+},
+sleep:{
+title:"Deep Sleep",
+description:"Low, slow ambient tones for a peaceful atmosphere.",
+type:"pad",
+notes:[110,164.81,220],
+speed:8000
+},
+stress:{
+title:"Stress Relief",
+description:"Gentle layered tones and soft ambience.",
+type:"pad",
+notes:[220,261.63,329.63],
+speed:5500
+},
+healing:{
+title:"Gentle Sound Tones",
+description:"Soft resonant tones for a calming listening experience.",
+type:"tones",
+notes:[174,220,285],
+speed:4000
+},
+insomnia:{
+title:"Insomnia Wind Down",
+description:"A quiet, slow bedtime soundscape.",
+type:"pad",
+notes:[130.81,164.81,196],
+speed:7500
+}
+};
+
+function setStatus(message){
+document.getElementById("status").textContent=message;
+}
+
+function createAudio(){
+const AudioContextClass=window.AudioContext||window.webkitAudioContext;
+
+if(!AudioContextClass){
+alert("Audio is not supported in this browser.");
+return false;
+}
+
+if(!audioContext){
+audioContext=new AudioContextClass();
+master=audioContext.createGain();
+master.gain.value=Number(document.getElementById("volume").value)/100;
+master.connect(audioContext.destination);
+}
+
+if(audioContext.state==="suspended")audioContext.resume();
+return true;
+}
+
+function clearAudio(){
+intervals.forEach(id=>clearInterval(id));
+intervals=[];
+activeNodes.forEach(node=>{
+try{
+node.stop();
+}catch(error){}
+try{
+node.disconnect();
+}catch(error){}
+});
+activeNodes=[];
+}
+
+function oscillator(frequency,type="sine",volume=.04,duration=null){
+const osc=audioContext.createOscillator();
+const gain=audioContext.createGain();
+
+osc.type=type;
+osc.frequency.value=frequency;
+gain.gain.value=volume;
+
+osc.connect(gain);
+gain.connect(master);
+osc.start();
+
+if(duration){
+gain.gain.setValueAtTime(volume,audioContext.currentTime);
+gain.gain.exponentialRampToValueAtTime(.001,audioContext.currentTime+duration);
+osc.stop(audioContext.currentTime+duration+.05);
+}
+
+activeNodes.push(osc);
+return osc;
+}
+
+function noiseSound(frequency=900,volume=.025){
+const bufferSize=audioContext.sampleRate*3;
+const buffer=audioContext.createBuffer(1,bufferSize,audioContext.sampleRate);
+const data=buffer.getChannelData(0);
+
+for(let i=0;i<bufferSize;i++){
+data[i]=Math.random()*2-1;
+}
+
+const source=audioContext.createBufferSource();
+source.buffer=buffer;
+source.loop=true;
+
+const filter=audioContext.createBiquadFilter();
+filter.type="lowpass";
+filter.frequency.value=frequency;
+
+const gain=audioContext.createGain();
+gain.gain.value=volume;
+
+source.connect(filter);
+filter.connect(gain);
+gain.connect(master);
+source.start();
+
+activeNodes.push(source);
+
+return {source,filter,gain};
+}
+
+function birdCall(){
+const base=1700+Math.random()*1000;
+const osc=audioContext.createOscillator();
+const gain=audioContext.createGain();
+
+osc.type="sine";
+osc.frequency.setValueAtTime(base,audioContext.currentTime);
+osc.frequency.exponentialRampToValueAtTime(base*1.5,audioContext.currentTime+.12);
+osc.frequency.exponentialRampToValueAtTime(base*.9,audioContext.currentTime+.25);
+
+gain.gain.setValueAtTime(.0001,audioContext.currentTime);
+gain.gain.linearRampToValueAtTime(.035,audioContext.currentTime+.04);
+gain.gain.exponentialRampToValueAtTime(.0001,audioContext.currentTime+.3);
+
+osc.connect(gain);
+gain.connect(master);
+osc.start();
+osc.stop(audioContext.currentTime+.32);
+}
+
+function playMelody(track){
+let index=0;
+
+function note(){
+if(!isPlaying)return;
+const frequency=track.notes[index%track.notes.length];
+const duration=track.type==="music"?1.1:3.5;
+const osc=audioContext.createOscillator();
+const gain=audioContext.createGain();
+
+osc.type=track.type==="music"?"triangle":"sine";
+osc.frequency.value=frequency;
+
+const now=audioContext.currentTime;
+gain.gain.setValueAtTime(.0001,now);
+gain.gain.linearRampToValueAtTime(track.type==="music"?.045:.025,now+.15);
+gain.gain.exponentialRampToValueAtTime(.0001,now+duration);
+
+osc.connect(gain);
+gain.connect(master);
+osc.start(now);
+osc.stop(now+duration+.1);
+
+index++;
+}
+
+note();
+intervals.push(setInterval(note,track.speed));
+}
+
+function startTrack(id){
+if(!createAudio())return;
+
+clearAudio();
+
+const track=tracks[id];
+isPlaying=true;
+
+document.getElementById("orb").classList.add("playing");
+document.getElementById("trackTitle").textContent=track.title;
+document.getElementById("trackDescription").textContent=track.description;
+
+document.querySelectorAll(".sound").forEach(button=>{
+button.classList.toggle("selected",button.dataset.track===id);
+});
+
+if(track.type==="noise"){
+noiseSound(track.frequency,track.tone);
+}
+
+if(track.type==="thunder"){
+noiseSound(1000,.025);
+intervals.push(setInterval(()=>{
+if(Math.random()>.65){
+oscillator(45,"sine",.06,2.5);
+}
+},5000));
+}
+
+if(track.type==="birds"){
+noiseSound(500,.008);
+birdCall();
+intervals.push(setInterval(birdCall,1400));
+}
+
+if(track.type==="forest"){
+noiseSound(550,.018);
+intervals.push(setInterval(birdCall,2300));
+}
+
+if(track.type==="water"){
+const sound=noiseSound(1400,.03);
+sound.filter.type="bandpass";
+sound.filter.frequency.value=700;
+sound.filter.Q.value=.5;
+}
+
+if(track.type==="ocean"){
+const sound=noiseSound(650,.035);
+let rising=true;
+intervals.push(setInterval(()=>{
+const now=audioContext.currentTime;
+sound.gain.gain.cancelScheduledValues(now);
+sound.gain.gain.linearRampToValueAtTime(rising?.05:.012,now+3);
+rising=!rising;
+},3000));
+}
+
+if(track.type==="wind"){
+const sound=noiseSound(600,.02);
+sound.filter.type="lowpass";
+sound.filter.frequency.value=500;
+}
+
+if(track.type==="leaves"){
+const sound=noiseSound(1800,.018);
+sound.filter.type="bandpass";
+sound.filter.Q.value=.4;
+}
+
+if(track.type==="music"||track.type==="pad"){
+playMelody(track);
+}
+
+if(track.type==="tones"){
+track.notes.forEach((frequency,index)=>{
+setTimeout(()=>{
+if(isPlaying)oscillator(frequency,"sine",.025,4);
+},index*800);
+});
+intervals.push(setInterval(()=>{
+if(isPlaying){
+track.notes.forEach((frequency,index)=>{
+setTimeout(()=>{
+if(isPlaying)oscillator(frequency,"sine",.025,4);
+},index*800);
+});
+}
+},track.speed));
+}
+
+selectedTrack=id;
+setStatus("Now playing: "+track.title);
+}
+
+function chooseSound(id){
+if(selectedTrack===id&&isPlaying){
+stopSound();
+return;
+}
+selectedTrack=id;
+startTrack(id);
+}
+
+function playSound(){
+if(!selectedTrack)selectedTrack="rain";
+startTrack(selectedTrack);
+}
+
+function pauseSound(){
+if(!audioContext||!isPlaying)return;
+
+audioContext.suspend();
+isPlaying=false;
+document.getElementById("orb").classList.remove("playing");
+setStatus("Paused. Your peaceful moment is waiting.");
+}
+
+function stopSound(){
+if(audioContext){
+audioContext.resume();
+clearAudio();
+}
+isPlaying=false;
+selectedTrack=null;
+
+document.getElementById("orb").classList.remove("playing");
+document.querySelectorAll(".sound").forEach(button=>button.classList.remove("selected"));
+document.getElementById("trackTitle").textContent="Choose Your Sound";
+document.getElementById("trackDescription").textContent="Select a peaceful soundscape from the collection below.";
+setStatus("Sound stopped. Enjoy your quiet moment.");
+}
+
+function changeVolume(){
+const value=Number(document.getElementById("volume").value);
+document.getElementById("volumeValue").textContent=value+"%";
+
+if(master&&audioContext){
+master.gain.setTargetAtTime(value/100,audioContext.currentTime,.08);
+}
+}
+
+function startTimer(){
+clearInterval(timerDisplay);
+clearTimeout(sleepTimer);
+
+const minutes=Number(document.getElementById("timer").value);
+const display=document.getElementById("timerStatus");
+
+if(minutes===0){
+display.textContent="No sleep timer selected.";
+return;
+}
+
+timerEnd=Date.now()+minutes*60000;
+
+display.textContent="Sleep timer: "+minutes+" minutes remaining.";
+
+timerDisplay=setInterval(()=>{
+const remaining=Math.max(0,timerEnd-Date.now());
+const mins=Math.floor(remaining/60000);
+const secs=Math.floor((remaining%60000)/1000);
+
+display.textContent="Time remaining: "+mins+":"+String(secs).padStart(2,"0");
+
+if(remaining<=0){
+clearInterval(timerDisplay);
+stopSound();
+display.textContent="Your relaxation session has finished. Good night.";
+}
+},1000);
+
+}
+
+document.addEventListener("visibilitychange",()=>{
+if(document.hidden&&audioContext&&isPlaying){
+/* Audio continues if the browser allows background playback. */
+}
+});
+</script>
+
+</body>
+</html>

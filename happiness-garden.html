@@ -1,0 +1,456 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Happiness Garden | Overthinking Helper</title>
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+:root{--gold:#f5d58a;--purple:#a78bfa;--cyan:#5ce9e5}
+body{
+font-family:Arial,sans-serif;color:white;min-height:100vh;
+background:
+radial-gradient(circle at 15% 20%,#49316d,transparent 40%),
+radial-gradient(circle at 85% 65%,#123e65,transparent 45%),
+linear-gradient(135deg,#080d32,#17113f,#071c39);
+}
+.stars{position:fixed;inset:0;pointer-events:none;z-index:-1;
+background-image:radial-gradient(2px 2px at 20% 30%,white,transparent),
+radial-gradient(2px 2px at 70% 20%,#ffe5a2,transparent),
+radial-gradient(2px 2px at 40% 80%,#a78bfa,transparent),
+radial-gradient(2px 2px at 90% 60%,white,transparent);
+background-size:180px 180px;opacity:.6;animation:stars 10s linear infinite}
+@keyframes stars{to{transform:translateY(-60px)}}
+header{text-align:center;padding:28px 14px 18px}
+header h1{font-size:30px;color:var(--gold);text-shadow:0 0 20px var(--gold)}
+header p{margin-top:10px;color:#ddd6ff;line-height:1.6}
+.back{display:inline-block;margin-top:15px;padding:10px 20px;
+border:1px solid var(--gold);border-radius:30px;color:var(--gold);text-decoration:none}
+.container{width:min(1000px,93%);margin:10px auto 45px}
+.card{background:rgba(15,24,65,.82);border:1px solid #f5d58a66;
+border-radius:21px;padding:21px;margin-bottom:19px;
+box-shadow:0 0 25px #a78bfa22;backdrop-filter:blur(12px)}
+h2{color:var(--gold);font-size:21px;margin-bottom:13px}
+h3{color:#d9c7ff;margin:12px 0 8px}
+p{line-height:1.6}
+.small{font-size:13px;color:#c7c1e9;margin-top:8px}
+button,select,input,textarea{font:inherit}
+button{padding:11px 16px;border:0;border-radius:24px;
+background:linear-gradient(100deg,#f5d58a,#c69bff);
+color:#17113f;font-weight:bold;cursor:pointer;margin:7px 5px 0 0}
+button.secondary{background:#a78bfa22;border:1px solid #a78bfa;color:white}
+button:disabled{opacity:.45;cursor:not-allowed}
+select,textarea,input[type=text]{width:100%;padding:13px;border-radius:12px;
+border:1px solid #8f80c9;background:#111b46;color:white;margin-top:8px}
+textarea{min-height:75px;resize:vertical}
+.hero{text-align:center;background:linear-gradient(135deg,#48316d88,#123e6588)}
+.garden{
+min-height:290px;position:relative;overflow:hidden;
+border:1px solid #f5d58a88;border-radius:20px;padding:18px;
+background:
+radial-gradient(ellipse at 50% 90%,#237a6399,transparent 52%),
+linear-gradient(180deg,#111b49,#172c50 60%,#174b48);
+}
+.garden:before{content:"";position:absolute;top:25px;right:35px;
+width:48px;height:48px;border-radius:50%;background:#fff0c2;
+box-shadow:0 0 28px #fff0c2}
+.garden-title{position:relative;z-index:1;text-align:center;color:#fff0c2}
+.plants{position:relative;z-index:1;display:flex;flex-wrap:wrap;
+justify-content:center;align-items:flex-end;gap:15px;min-height:170px;padding-top:25px}
+.plant{font-size:38px;text-align:center;animation:sway 3s ease-in-out infinite alternate;
+filter:drop-shadow(0 0 8px #fff0c255)}
+.plant span{display:block;font-size:11px;color:#fff0c2;margin-top:4px}
+@keyframes sway{to{transform:rotate(5deg) translateY(-4px)}}
+.empty{color:#ddd6ff;text-align:center;padding:40px 10px}
+.stats{display:grid;grid-template-columns:repeat(4,1fr);gap:10px}
+.stat{padding:15px 8px;text-align:center;background:#ffffff0c;border:1px solid #ffffff22;border-radius:14px}
+.stat strong{display:block;color:var(--gold);font-size:24px;margin-bottom:5px}
+.grid{display:grid;grid-template-columns:repeat(2,1fr);gap:12px}
+.tile{padding:15px;background:#ffffff0c;border:1px solid #ffffff22;border-radius:14px}
+.tile strong{display:block;color:var(--gold);margin-bottom:8px}
+.mission{padding:14px;background:#ffffff0c;border:1px solid #ffffff20;border-radius:13px;margin:9px 0}
+.mission p{margin:5px 0}
+.tag{font-size:11px;color:#5ce9e5}
+.bar{height:12px;background:#ffffff20;border-radius:20px;overflow:hidden;margin:10px 0}
+.fill{height:100%;width:0;background:linear-gradient(90deg,#5ce9e5,#f5d58a);transition:.3s}
+.result{background:#5ce9e511;border:1px solid #5ce9e566;border-radius:13px;padding:15px;margin-top:12px;white-space:pre-wrap;line-height:1.7}
+.plant-list{display:grid;grid-template-columns:repeat(3,1fr);gap:10px}
+.plant-card{text-align:center;padding:13px;border:1px solid #ffffff22;border-radius:13px;background:#ffffff0c}
+.plant-card .emoji{font-size:30px;display:block;margin-bottom:6px}
+footer{text-align:center;color:#b9b1dc;padding:25px}
+@media(max-width:600px){
+header h1{font-size:25px}.card{padding:16px}
+.stats{grid-template-columns:repeat(2,1fr)}
+.grid{grid-template-columns:1fr}
+.plant-list{grid-template-columns:repeat(2,1fr)}
+}
+</style>
+</head>
+<body>
+<div class="stars"></div>
+<header>
+<h1>✧ Happiness Garden ✧</h1>
+<p>Grow little moments of happiness. One small step at a time.</p>
+<a href="dashboard.html" class="back">← Back to Dashboard</a>
+</header>
+
+<main class="container">
+
+<section class="card hero">
+<h2>Welcome to Your Magical Garden 🌸</h2>
+<p>Your garden grows when you take small positive actions in real life.</p>
+<p class="small">No pressure. No perfection. Every little effort matters.</p>
+</section>
+
+<section class="card">
+<h2>🌙 Your Living Garden</h2>
+<div class="garden">
+<p class="garden-title">Your Personal Universe Garden</p>
+<div class="plants" id="gardenPlants">
+<div class="empty">Your first seed is waiting. Complete a mission to grow your garden! 🌱</div>
+</div>
+</div>
+<p class="small" id="gardenMessage">Your garden is ready for its first little step.</p>
+</section>
+
+<section class="card">
+<h2>🌟 Garden Statistics</h2>
+<div class="stats">
+<div class="stat"><strong id="points">0</strong><span>Growth points</span></div>
+<div class="stat"><strong id="completed">0</strong><span>Missions done</span></div>
+<div class="stat"><strong id="level">1</strong><span>Garden level</span></div>
+<div class="stat"><strong id="plantsCount">0</strong><span>Plants grown</span></div>
+</div>
+<div class="bar"><div class="fill" id="levelBar"></div></div>
+<p class="small" id="levelText">Complete activities to reach your next garden level.</p>
+</section>
+
+<section class="card">
+<h2>🌷 1. Daily Happiness Missions</h2>
+<p>Choose activities that feel manageable today. Complete them to earn growth points.</p>
+<div id="missions"></div>
+</section>
+
+<section class="card">
+<h2>🦋 2. Overthinking Rescue Missions</h2>
+<p>Small actions to help you step away from repetitive thinking.</p>
+<div id="rescueMissions"></div>
+</section>
+
+<section class="card">
+<h2>✨ 3. Emotion-Based Activity Finder</h2>
+<label for="emotion">How are you feeling?</label>
+<select id="emotion">
+<option value="worried">Worried</option>
+<option value="sad">Sad</option>
+<option value="lonely">Lonely</option>
+<option value="angry">Angry</option>
+<option value="confused">Confused</option>
+<option value="tired">Tired</option>
+<option value="bored">Bored</option>
+<option value="scared">Scared</option>
+</select>
+<button onclick="suggestActivity()">Find My Activity</button>
+<div class="result" id="emotionResult">Choose a feeling to discover a gentle activity.</div>
+</section>
+
+<section class="card">
+<h2>🎯 4. Focus Quest</h2>
+<p>Choose one small task. Give it your attention for a short period.</p>
+<input type="text" id="focusTask" placeholder="Example: Study one topic, tidy my desk...">
+<label for="focusDuration">Choose focus time</label>
+<select id="focusDuration">
+<option value="1">1 minute – try it</option>
+<option value="5">5 minutes</option>
+<option value="10">10 minutes</option>
+<option value="15">15 minutes</option>
+<option value="20">20 minutes</option>
+</select>
+<div class="result" id="focusClock">Ready for your focus quest?</div>
+<button id="focusStart" onclick="startFocus()">Start Focus</button>
+<button class="secondary" onclick="pauseFocus()">Pause</button>
+<button class="secondary" onclick="resetFocus()">Reset</button>
+<p class="small">Tip: Keep only the chosen task in front of you. If your mind wanders, gently return to it.</p>
+</section>
+
+<section class="card">
+<h2>💧 5. Worry Release Pond</h2>
+<p>Write a worry and decide whether it is something you can influence.</p>
+<textarea id="worryText" placeholder="What is bothering me right now?"></textarea>
+<label for="worryType">Can you influence this situation?</label>
+<select id="worryType">
+<option value="control">Yes, I can take a small action.</option>
+<option value="partial">I can influence part of it.</option>
+<option value="outside">No, it is outside my control.</option>
+</select>
+<button onclick="releaseWorry()">Create My Release Plan</button>
+<div class="result" id="worryResult">Your worry reflection will appear here.</div>
+</section>
+
+<section class="card">
+<h2>🌳 6. Grow Your Plant Collection</h2>
+<p>Earn points and unlock new garden decorations.</p>
+<div class="plant-list" id="plantCollection"></div>
+</section>
+
+<section class="card">
+<h2>🌼 7. Random Kindness Challenge</h2>
+<div class="result" id="kindness">Try giving someone a sincere compliment today.</div>
+<button onclick="newKindness()">New Challenge</button>
+<button class="secondary" onclick="completeKindness()">I Did It!</button>
+</section>
+
+<section class="card">
+<h2>🌙 8. Garden Diary</h2>
+<p>Save a little note about something good you did today. You can also skip writing.</p>
+<textarea id="gardenNote" placeholder="Today I am proud that I..."></textarea>
+<button onclick="saveNote()">Save Garden Note</button>
+<div id="notes" class="result">Your saved garden notes will appear here.</div>
+</section>
+
+<section class="card">
+<h2>🏆 9. Weekly Growth Report</h2>
+<div class="result" id="weeklyReport">Complete some activities to see your weekly progress.</div>
+<button class="secondary" onclick="showWeekly()">Refresh Report</button>
+</section>
+
+<section class="card">
+<h2>🌸 10. Garden Care Reminder</h2>
+<p>Choose a reminder to return to your small positive activities.</p>
+<select id="reminderTime">
+<option value="morning">Morning</option>
+<option value="afternoon">Afternoon</option>
+<option value="evening">Evening</option>
+</select>
+<button onclick="saveReminder()">Save Reminder Preference</button>
+<p class="small" id="reminderStatus">Reminder preference has not been saved.</p>
+</section>
+
+</main>
+
+<footer>
+Your Mind Has Its Own Universe ✨<br>
+Overthinking Helper
+</footer>
+
+<script>
+const KEY="oh_happiness_garden_v1";
+const today=()=>new Date().toISOString().slice(0,10);
+
+function load(){
+try{return JSON.parse(localStorage.getItem(KEY))||{points:0,completed:[],plants:[],notes:[],daily:{},reminder:"",kindness:0}}
+catch(e){return {points:0,completed:[],plants:[],notes:[],daily:{},reminder:"",kindness:0}}
+}
+let state=load();
+
+const dailyMissions=[
+["Drink a glass of water","Care for your body",10,"💧"],
+["Step outside for a few minutes","Give your mind a change of scene",10,"☀️"],
+["Organise one small area","Create a little order around you",10,"🪴"],
+["Listen to a favourite song","Enjoy something you like",10,"🎵"],
+["Say one kind thing to yourself","Practise a kinder inner voice",10,"💗"],
+["Take a short walk","Move your body gently",15,"🚶"],
+["Finish one small task","Build confidence through action",15,"⭐"],
+["Connect with someone you trust","Make space for connection",15,"🦋"]
+];
+
+const rescue=[
+["Past Thought Rescue","Choose one lesson from the past, then return to something you can do today.",15,"🕰️"],
+["Comparison Break","Take a short break from comparing your life with someone else's.",15,"🌷"],
+["Fear Check","Ask: What do I know for sure, and what am I only imagining?",15,"🔎"],
+["One-Step Action","Choose one small useful action instead of trying to solve everything.",15,"👣"],
+["Uncertainty Practice","Allow one small unanswered question to remain unanswered for now.",15,"🌙"],
+["Kind Inner Voice","Replace one harsh self-judgement with a fair and respectful sentence.",15,"💛"]
+];
+
+const allPlants=[
+{points:10,name:"Little Flower",emoji:"🌱"},
+{points:20,name:"Pink Flower",emoji:"🌸"},
+{points:35,name:"Golden Flower",emoji:"🌻"},
+{points:50,name:"Magic Tree",emoji:"🌳"},
+{points:70,name:"Sakura Tree",emoji:"🌺"},
+{points:90,name:"Butterfly Garden",emoji:"🦋"},
+{points:120,name:"Golden Garden",emoji:"🌼"},
+{points:150,name:"Royal Garden",emoji:"🌷"}
+];
+
+function save(){localStorage.setItem(KEY,JSON.stringify(state));render()}
+
+function isDone(id){return state.completed.includes(today()+"_"+id)}
+
+function earn(id,name,points,emoji){
+const key=today()+"_"+id;
+if(state.completed.includes(key)){alert("You have already completed this mission today. Try another one!");return}
+state.completed.push(key);
+state.points+=points;
+state.daily[today()]=(state.daily[today()]||0)+points;
+state.plants=allPlants.filter(p=>state.points>=p.points).map(p=>p.name);
+state.lastAction=name;
+save();
+alert("Wonderful! "+points+" garden points earned. Your little effort matters! 🌸");
+}
+
+function renderMissionList(items,containerId,prefix){
+document.getElementById(containerId).innerHTML=items.map((m,i)=>{
+let done=isDone(prefix+i);
+return `<div class="mission">
+<span class="tag">${m[3]} · ${m[2]} GROWTH POINTS</span>
+<h3>${m[0]}</h3><p>${m[1]}</p>
+<button ${done?"disabled":""} onclick="earn('${prefix+i}','${m[0]}',${m[2]},'${m[3]}')">
+${done?"Completed ✓":"Complete Mission"}
+</button></div>`;
+}).join("");
+}
+
+function renderGarden(){
+const unlocked=allPlants.filter(p=>state.points>=p.points);
+const box=document.getElementById("gardenPlants");
+if(!unlocked.length){
+box.innerHTML='<div class="empty">Your first seed is waiting. Complete a mission to grow your garden! 🌱</div>';
+}else{
+box.innerHTML=unlocked.map(p=>`<div class="plant">${p.emoji}<span>${p.name}</span></div>`).join("");
+}
+document.getElementById("gardenMessage").textContent=
+unlocked.length? "Your garden is growing! Every small action counts.":"Your garden is ready for its first little step.";
+}
+
+function renderCollection(){
+document.getElementById("plantCollection").innerHTML=allPlants.map(p=>{
+const open=state.points>=p.points;
+return `<div class="plant-card">
+<span class="emoji">${open?p.emoji:"🔒"}</span>
+<strong>${p.name}</strong>
+<p class="small">${open?"Unlocked!":p.points+" points needed"}</p>
+</div>`;
+}).join("");
+}
+
+function renderNotes(){
+document.getElementById("notes").innerHTML=state.notes.length?
+state.notes.slice().reverse().map(n=>`<div class="mission"><span class="tag">${n.date}</span><p>${escapeHTML(n.text)}</p></div>`).join("")
+:"No notes saved yet.";
+}
+
+function escapeHTML(s){
+return String(s).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+}
+
+function render(){
+document.getElementById("points").textContent=state.points;
+document.getElementById("completed").textContent=state.completed.length;
+document.getElementById("level").textContent=Math.floor(state.points/50)+1;
+document.getElementById("plantsCount").textContent=allPlants.filter(p=>state.points>=p.points).length;
+let levelProgress=state.points%50;
+document.getElementById("levelBar").style.width=(levelProgress/50*100)+"%";
+document.getElementById("levelText").textContent=levelProgress+" / 50 points towards your next level.";
+renderGarden();
+renderCollection();
+renderNotes();
+renderMissionList(dailyMissions,"missions","daily");
+renderMissionList(rescue,"rescueMissions","rescue");
+document.getElementById("reminderStatus").textContent=state.reminder?
+"Saved preference: "+state.reminder:"Reminder preference has not been saved.";
+showWeekly();
+}
+
+const activities={
+worried:"Try the Fear Check mission. Identify one fact, one assumption, and one small action you can take.",
+sad:"Choose a gentle activity you usually enjoy. You could listen to music, get some fresh air, or contact someone you trust.",
+lonely:"Try sending a simple message to a safe person or joining an activity where you can connect with others.",
+angry:"Step away from the situation if possible. Give yourself time before deciding how to respond.",
+confused:"Choose one small decision you can make now. Leave the less urgent decisions for later.",
+tired:"Choose a low-energy activity: drink water, rest, stretch gently, or take a break from screens.",
+bored:"Try a new small activity: draw something, learn a new fact, organise a shelf, or take a short walk.",
+scared:"Break the challenge into a smaller step. Practise that step in a safe and manageable way."
+};
+
+function suggestActivity(){
+let e=document.getElementById("emotion").value;
+document.getElementById("emotionResult").textContent=activities[e]+"\n\nYou do not have to force yourself. Choose what feels manageable.";
+}
+
+let focusInterval=null,remaining=0;
+function startFocus(){
+if(focusInterval){return}
+let task=document.getElementById("focusTask").value.trim();
+if(!task){alert("Enter one small task first.");return}
+if(remaining<=0)remaining=Number(document.getElementById("focusDuration").value)*60;
+document.getElementById("focusClock").textContent="Focus on: "+task+" | "+formatTime(remaining);
+focusInterval=setInterval(()=>{
+remaining--;
+document.getElementById("focusClock").textContent="Focus on: "+task+" | "+formatTime(remaining);
+if(remaining<=0){
+clearInterval(focusInterval);focusInterval=null;
+state.points+=10;state.daily[today()]=(state.daily[today()]||0)+10;
+state.lastAction="Focus Quest";save();
+document.getElementById("focusClock").textContent="Focus session completed! You earned 10 growth points. 🌟";
+alert("Focus quest completed! Well done!");
+}
+},1000);
+}
+function pauseFocus(){if(focusInterval){clearInterval(focusInterval);focusInterval=null}}
+function resetFocus(){pauseFocus();remaining=0;document.getElementById("focusClock").textContent="Timer reset. Ready when you are."}
+function formatTime(s){return Math.floor(s/60)+":"+String(s%60).padStart(2,"0")}
+
+function releaseWorry(){
+let worry=document.getElementById("worryText").value.trim();
+let type=document.getElementById("worryType").value;
+if(!worry){alert("Write a worry first.");return}
+let message=type==="control"?
+"Your next step: choose one small action you can take today. You do not need to solve everything at once.":
+type==="partial"?
+"Your next step: separate the part you can influence from the part you cannot. Act on your part, and allow the rest to remain uncertain.":
+"Your next step: acknowledge that this is outside your control. Redirect your attention to one thing you can care for right now.";
+document.getElementById("worryResult").textContent="Your worry: "+worry+"\n\n"+message+"\n\nThis is a reflection exercise. You can return to this concern later if new information or action is needed.";
+}
+
+const kindness=[
+"Give someone a sincere compliment.",
+"Thank someone who helped you recently.",
+"Share a useful resource with a friend.",
+"Listen to someone without interrupting.",
+"Send an encouraging message.",
+"Do one small helpful thing at home.",
+"Show kindness to yourself by taking a needed break."
+];
+function newKindness(){
+document.getElementById("kindness").textContent=kindness[Math.floor(Math.random()*kindness.length)];
+}
+function completeKindness(){
+state.points+=10;state.kindness++;
+state.daily[today()]=(state.daily[today()]||0)+10;
+state.lastAction="Kindness Challenge";save();
+alert("Kindness challenge completed! 10 points earned. 💛");
+}
+
+function saveNote(){
+let text=document.getElementById("gardenNote").value.trim();
+if(!text){alert("Write a little note first, or skip this activity.");return}
+state.notes.push({date:today(),text});
+document.getElementById("gardenNote").value="";
+save();
+alert("Your garden note has been saved.");
+}
+
+function showWeekly(){
+let days=Object.keys(state.daily).sort().slice(-7);
+let total=days.reduce((sum,d)=>sum+state.daily[d],0);
+document.getElementById("weeklyReport").textContent=
+"Growth points earned in your recorded recent days: "+total+
+"\nDays with recorded activity: "+days.length+
+"\nTotal garden points: "+state.points+
+"\nPlants unlocked: "+allPlants.filter(p=>state.points>=p.points).length+
+"\n\nEvery small action matters, even when progress is not perfectly consistent.";
+}
+
+function saveReminder(){
+state.reminder=document.getElementById("reminderTime").value;
+save();
+alert("Your reminder preference is saved. This page does not send automatic background notifications.");
+}
+
+render();
+</script>
+</body>
+</html>

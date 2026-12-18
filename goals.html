@@ -1,0 +1,209 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Goals & Self-Care | Overthinking Helper</title>
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+body{
+ min-height:100vh;padding:20px;font-family:Arial,sans-serif;color:white;
+ background:radial-gradient(circle at 15% 15%,#56328b,transparent 38%),
+ radial-gradient(circle at 85% 75%,#075d70,transparent 40%),
+ linear-gradient(135deg,#030b29,#171044,#061b40);
+}
+body:before{
+ content:"";position:fixed;inset:0;pointer-events:none;
+ background-image:radial-gradient(2px 2px at 20% 30%,white,transparent),
+ radial-gradient(2px 2px at 70% 60%,#ffe5a0,transparent);
+ background-size:150px 150px;animation:stars 15s linear infinite;
+}
+@keyframes stars{to{background-position:150px 150px}}
+header,main{position:relative;z-index:1}
+header{
+ max-width:950px;margin:0 auto 20px;display:flex;
+ justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap
+}
+header h2{color:#ffe4a0}
+a{color:white;text-decoration:none;border:1px solid #d8b45c;
+ padding:10px 15px;border-radius:20px;background:#ffffff12}
+main{
+ max-width:950px;margin:auto;padding:22px;border:1px solid #d8b45c;
+ border-radius:22px;background:#101b46df;backdrop-filter:blur(12px);
+ box-shadow:0 0 30px #8059df55
+}
+h1{text-align:center;color:#ffe5a2;margin-bottom:8px}
+.subtitle{text-align:center;color:#d0d9ff;margin-bottom:22px}
+h3{color:#ffe5a2;margin:20px 0 12px}
+input,select{
+ width:100%;padding:13px;border-radius:12px;border:1px solid #a68de7;
+ background:#09132f;color:white;font-size:15px;margin-bottom:10px
+}
+button{
+ padding:12px 16px;border-radius:12px;border:1px solid #f0d17e;
+ background:linear-gradient(135deg,#6845ac,#087b83);
+ color:white;font-weight:bold;cursor:pointer
+}
+button:hover{filter:brightness(1.2);box-shadow:0 0 12px #bda2ff}
+.form-row{display:grid;grid-template-columns:2fr 1fr;gap:10px}
+.goal{
+ display:flex;align-items:center;gap:10px;padding:13px;margin:9px 0;
+ border:1px solid #7770c4;border-radius:13px;background:#ffffff10;
+ flex-wrap:wrap
+}
+.goal span{flex:1;min-width:120px}
+.goal.done span{text-decoration:line-through;color:#a9d8c4}
+.goal input{width:20px;height:20px;margin:0}
+.delete{background:#7b3156;border-color:#e9a5c5}
+.progress{
+ height:14px;background:#ffffff20;border-radius:20px;overflow:hidden;
+ margin:12px 0
+}
+#progressBar{height:100%;width:0;background:linear-gradient(90deg,#37d6bd,#e8c16b);transition:.3s}
+.selfcare{display:grid;grid-template-columns:repeat(auto-fit,minmax(140px,1fr));gap:10px}
+.care{
+ padding:18px 10px;text-align:center;border:1px solid #c4a1ed;
+ border-radius:15px;background:#ffffff0e;cursor:pointer
+}
+.care:hover{background:#ffffff20}
+#careMessage{
+ margin-top:15px;padding:15px;border-radius:12px;
+ background:#075c64;color:#fff1c2;min-height:45px
+}
+.summary{color:#cdd7ff;margin-top:8px}
+@media(max-width:550px){
+ body{padding:10px}main{padding:14px}
+ .form-row{grid-template-columns:1fr}
+}
+</style>
+</head>
+<body>
+
+<header>
+ <h2>🌌 Overthinking Helper</h2>
+ <a href="dashboard.html">← Dashboard</a>
+</header>
+
+<main>
+ <h1>🌸 Goals & Self-Care</h1>
+ <p class="subtitle">Small steps can create beautiful changes. Be kind to yourself. 💜</p>
+
+ <h3>✨ Add Your Daily Goal</h3>
+ <div class="form-row">
+  <input id="goalInput" placeholder="Example: Drink 2 glasses of water">
+  <select id="category">
+   <option>Personal</option>
+   <option>Study</option>
+   <option>Health</option>
+   <option>Self-Care</option>
+   <option>Other</option>
+  </select>
+ </div>
+ <button onclick="addGoal()">＋ Add Goal</button>
+
+ <h3>🌟 Your Progress</h3>
+ <p class="summary" id="progressText">0 of 0 goals completed</p>
+ <div class="progress"><div id="progressBar"></div></div>
+
+ <h3>📋 My Daily Goals</h3>
+ <div id="goalList"></div>
+
+ <h3>🦋 Self-Care Activities</h3>
+ <div class="selfcare">
+  <div class="care" onclick="care('Take five slow, gentle breaths. 🌬️')">🌬️<br><br>Breathing</div>
+  <div class="care" onclick="care('Drink some water and give your body care. 💧')">💧<br><br>Drink Water</div>
+  <div class="care" onclick="care('Take a short walk and enjoy the fresh air. 🌳')">🌳<br><br>Walk</div>
+  <div class="care" onclick="care('Write down one thing you are grateful for. 📖')">📖<br><br>Journal</div>
+  <div class="care" onclick="care('Give yourself a peaceful break. You deserve it. 🌸')">🌸<br><br>Rest</div>
+  <div class="care" onclick="care('Listen to something calming and relaxing. 🎵')">🎵<br><br>Relax</div>
+ </div>
+
+ <div id="careMessage">Choose a self-care activity to receive a gentle reminder. 💜</div>
+
+ <h3>💖 Remember</h3>
+ <p class="summary">You do not need to be perfect. Celebrate every small achievement. Your journey matters.</p>
+</main>
+
+<script>
+let goals=JSON.parse(localStorage.getItem("oh_goals")||"[]");
+
+function save(){
+ localStorage.setItem("oh_goals",JSON.stringify(goals));
+ render();
+}
+
+function addGoal(){
+ const input=document.getElementById("goalInput");
+ const name=input.value.trim();
+ if(!name){
+  alert("Please enter a goal first.");
+  return;
+ }
+ goals.push({
+  id:Date.now(),
+  name:name,
+  category:document.getElementById("category").value,
+  done:false
+ });
+ input.value="";
+ save();
+}
+
+function toggleGoal(id){
+ goals=goals.map(g=>g.id===id?{...g,done:!g.done}:g);
+ save();
+}
+
+function deleteGoal(id){
+ if(confirm("Delete this goal?")){
+  goals=goals.filter(g=>g.id!==id);
+  save();
+ }
+}
+
+function render(){
+ const list=document.getElementById("goalList");
+ list.innerHTML="";
+ let completed=goals.filter(g=>g.done).length;
+
+ goals.forEach(g=>{
+  const item=document.createElement("div");
+  item.className="goal"+(g.done?" done":"");
+
+  const check=document.createElement("input");
+  check.type="checkbox";
+  check.checked=g.done;
+  check.onchange=()=>toggleGoal(g.id);
+
+  const label=document.createElement("span");
+  label.textContent=g.name+" · "+g.category;
+
+  const del=document.createElement("button");
+  del.className="delete";
+  del.textContent="Delete";
+  del.onclick=()=>deleteGoal(g.id);
+
+  item.append(check,label,del);
+  list.appendChild(item);
+ });
+
+ if(goals.length===0){
+  list.textContent="No goals yet. Add your first small goal above. 🌷";
+ }
+
+ document.getElementById("progressText").textContent=
+  completed+" of "+goals.length+" goals completed";
+
+ document.getElementById("progressBar").style.width=
+  (goals.length?completed/goals.length*100:0)+"%";
+}
+
+function care(message){
+ document.getElementById("careMessage").textContent=message;
+}
+
+render();
+</script>
+</body>
+</html>

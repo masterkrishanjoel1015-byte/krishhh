@@ -1,0 +1,31 @@
+
+<!DOCTYPE html>
+<html>
+<head>
+<title>Voice Test</title>
+</head>
+<body style="background:#10143c;color:white;text-align:center;padding:50px;font-family:Arial">
+<h1>AI Voice Test 💙</h1>
+<button onclick="testVoice()">🔊 Test English Voice</button>
+<p id="status">Ready</p>
+
+<script>
+function testVoice(){
+ const msg = new SpeechSynthesisUtterance();
+ msg.text = "Hello Krishan. Your voice test is working.";
+ msg.lang = "en-US";
+ msg.volume = 1;
+ msg.rate = 1;
+
+ const voice = window.speechSynthesis;
+ voice.cancel();
+
+ msg.onstart = () => document.getElementById("status").innerText = "Speaking...";
+ msg.onend = () => document.getElementById("status").innerText = "Finished.";
+ msg.onerror = e => document.getElementById("status").innerText = "Error: " + e.error;
+
+ voice.speak(msg);
+}
+</script>
+</body>
+</html>

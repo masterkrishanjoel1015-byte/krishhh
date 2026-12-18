@@ -1,0 +1,643 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" content="#080d32">
+<title>Dashboard | Overthinking Helper</title>
+
+<style>
+*{margin:0;padding:0;box-sizing:border-box}
+
+:root{
+ --gold:#ffd978;
+ --blue:#75d9ff;
+ --purple:#bd9bff;
+ --glass:rgba(255,255,255,.09);
+}
+
+body{
+ min-height:100vh;
+ font-family:Arial,sans-serif;
+ color:white;
+ background:
+ radial-gradient(ellipse at 15% 15%,#293d85 0%,transparent 40%),
+ radial-gradient(ellipse at 85% 20%,#542b83 0%,transparent 40%),
+ radial-gradient(ellipse at 50% 100%,#075b65 0%,transparent 45%),
+ linear-gradient(135deg,#050b25,#10143c,#090c27);
+ overflow-x:hidden;
+}
+
+body::before{
+ content:"";
+ position:fixed;
+ inset:0;
+ pointer-events:none;
+ background-image:
+ radial-gradient(2px 2px at 20% 30%,white,transparent),
+ radial-gradient(2px 2px at 70% 60%,#ffe9a8,transparent),
+ radial-gradient(2px 2px at 40% 80%,#a7eaff,transparent),
+ radial-gradient(2px 2px at 90% 15%,white,transparent);
+ background-size:180px 180px;
+ animation:stars 8s linear infinite;
+ opacity:.8;
+}
+
+@keyframes stars{
+ from{transform:translateY(0)}
+ to{transform:translateY(-30px)}
+}
+
+@keyframes glow{
+ 0%,100%{box-shadow:0 0 12px #70dfff44}
+ 50%{box-shadow:0 0 28px #d2a8ff77}
+}
+
+@keyframes float{
+ 0%,100%{transform:translateY(0)}
+ 50%{transform:translateY(-9px)}
+}
+
+@keyframes butterfly{
+ 0%,100%{transform:translate(0,0) rotate(-10deg)}
+ 50%{transform:translate(15px,-20px) rotate(12deg)}
+}
+
+header{
+ position:relative;
+ z-index:2;
+ padding:18px 6%;
+ display:flex;
+ justify-content:space-between;
+ align-items:center;
+ gap:15px;
+ flex-wrap:wrap;
+ border-bottom:1px solid #ffffff25;
+ background:#08132b88;
+ backdrop-filter:blur(15px);
+}
+
+.logo{
+ color:var(--gold);
+ font-size:21px;
+ font-weight:bold;
+ text-shadow:0 0 15px #ffd97888;
+}
+
+.header-actions{
+ display:flex;
+ gap:9px;
+ flex-wrap:wrap;
+}
+
+button{
+ border:1px solid #ffe3a0aa;
+ border-radius:22px;
+ padding:10px 15px;
+ color:white;
+ background:linear-gradient(120deg,#263c75,#663d91);
+ cursor:pointer;
+ font-weight:bold;
+ transition:.3s;
+}
+
+button:hover{
+ box-shadow:0 0 18px #d6b5ff99;
+ transform:translateY(-2px);
+}
+
+main{
+ position:relative;
+ z-index:1;
+ max-width:1250px;
+ width:90%;
+ margin:35px auto;
+}
+
+.welcome{
+ text-align:center;
+ padding:30px 15px;
+ border:1px solid #ffffff30;
+ border-radius:25px;
+ background:var(--glass);
+ backdrop-filter:blur(16px);
+ animation:glow 4s infinite;
+}
+
+.moon{
+ font-size:42px;
+ animation:float 4s ease-in-out infinite;
+}
+
+h1{
+ color:var(--gold);
+ margin:10px 0;
+ text-shadow:0 0 18px #ffd97877;
+}
+
+.welcome p{
+ color:#e0eaff;
+ line-height:1.7;
+}
+
+.message{
+ margin-top:15px;
+ color:#c9eaff;
+ font-style:italic;
+ line-height:1.7;
+}
+
+.section-title{
+ margin:35px 0 18px;
+ color:var(--gold);
+ font-size:22px;
+ text-shadow:0 0 12px #ffd97855;
+}
+
+.section-note{
+ color:#d7e4ff;
+ font-size:13px;
+ line-height:1.6;
+ margin-top:-9px;
+ margin-bottom:18px;
+}
+
+.grid{
+ display:grid;
+ grid-template-columns:repeat(auto-fit,minmax(220px,1fr));
+ gap:18px;
+}
+
+.feature{
+ position:relative;
+ overflow:hidden;
+ padding:23px;
+ min-height:165px;
+ border:1px solid #ffffff35;
+ border-radius:22px;
+ background:linear-gradient(
+ 145deg,
+ rgba(100,150,255,.15),
+ rgba(160,100,220,.14),
+ rgba(0,200,180,.08)
+ );
+ backdrop-filter:blur(15px);
+ box-shadow:0 8px 25px #00000030;
+ transition:.3s;
+ text-decoration:none;
+ color:white;
+}
+
+.feature:hover{
+ transform:translateY(-7px);
+ border-color:var(--gold);
+ box-shadow:0 0 25px #bda0ff66;
+}
+
+.feature .emoji{
+ font-size:32px;
+ display:block;
+ margin-bottom:13px;
+}
+
+.feature h3{
+ color:var(--gold);
+ margin-bottom:9px;
+ font-size:17px;
+}
+
+.feature p{
+ font-size:13px;
+ color:#d8e4ff;
+ line-height:1.5;
+}
+
+.tag{
+ display:inline-block;
+ margin-top:12px;
+ padding:4px 9px;
+ border:1px solid #ffffff30;
+ border-radius:20px;
+ color:#bfefff;
+ font-size:10px;
+}
+
+.support{
+ margin-top:35px;
+ padding:25px;
+ border:1px solid #ffffff35;
+ border-radius:22px;
+ background:var(--glass);
+ text-align:center;
+ backdrop-filter:blur(15px);
+}
+
+.support h2{
+ color:var(--gold);
+ margin-bottom:12px;
+}
+
+.support p{
+ line-height:1.7;
+ color:#dce9ff;
+}
+
+.support button{
+ margin:15px 5px 0;
+}
+
+footer{
+ text-align:center;
+ padding:25px;
+ color:#c6c9e5;
+ font-size:13px;
+}
+
+#status{
+ margin-top:12px;
+ color:var(--blue);
+ font-size:13px;
+}
+
+.decoration{
+ position:fixed;
+ z-index:0;
+ pointer-events:none;
+ opacity:.7;
+ font-size:35px;
+ animation:butterfly 6s infinite ease-in-out;
+}
+
+.b1{top:22%;left:4%}
+.b2{top:62%;right:4%;animation-delay:2s}
+.b3{bottom:10%;left:8%;animation-delay:3s}
+
+@media(max-width:600px){
+ header{justify-content:center;text-align:center}
+ main{width:92%;margin-top:20px}
+ .welcome{padding:25px 12px}
+ h1{font-size:25px}
+ .section-title{font-size:19px}
+ .feature{min-height:150px}
+}
+</style>
+</head>
+
+<body>
+
+<div class="decoration b1">🦋</div>
+<div class="decoration b2">✨🦚</div>
+<div class="decoration b3">🌸</div>
+
+<header>
+ <div class="logo">🌌 Overthinking Helper</div>
+
+ <div class="header-actions">
+  <button onclick="speakPage()">🔊 Listen</button>
+  <button onclick="stopSpeech()">🔇 Stop Voice</button>
+  <button onclick="logout()">Logout ↗</button>
+ </div>
+</header>
+
+<main>
+
+<section class="welcome">
+
+ <div class="moon">🌙 🦚 ✨</div>
+
+ <h1>Welcome, <span id="userName">Friend</span>!</h1>
+
+ <p>
+ Welcome to your peaceful space.
+ Take a deep breath. You are not alone.
+ Your feelings matter, and every small step counts.
+ </p>
+
+ <div class="message" id="dailyMessage">
+ "You don't have to solve everything today. One step at a time."
+ </div>
+
+ <p id="status" aria-live="polite">
+ Your peaceful journey starts here 💙
+ </p>
+
+</section>
+
+<h2 class="section-title">✨ Your Personal Space</h2>
+
+<p class="section-note">
+ Your everyday tools for understanding emotions,
+ building healthy habits and caring for yourself.
+</p>
+
+<section class="grid">
+
+<a class="feature" href="ai-companion.html">
+ <span class="emoji">🤖</span>
+ <h3>AI Companion</h3>
+ <p>Talk about your thoughts and receive supportive responses.</p>
+</a>
+
+<a class="feature" href="mood.html">
+ <span class="emoji">💗</span>
+ <h3>Mood Tracker</h3>
+ <p>Record how you feel and understand your emotions.</p>
+</a>
+
+<a class="feature" href="history.html">
+ <span class="emoji">📊</span>
+ <h3>Mood History</h3>
+ <p>Look back at your previous mood records.</p>
+</a>
+
+<a class="feature" href="journal.html">
+ <span class="emoji">📖</span>
+ <h3>Daily Journal</h3>
+ <p>Write your thoughts and express your feelings.</p>
+</a>
+
+<a class="feature" href="sleep.html">
+ <span class="emoji">🌙</span>
+ <h3>Sleep Tracker</h3>
+ <p>Record your sleeping hours and sleep routine.</p>
+</a>
+
+<a class="feature" href="breathing.html">
+ <span class="emoji">🌿</span>
+ <h3>Breathing Exercise</h3>
+ <p>Practise slow breathing and relax your mind.</p>
+</a>
+
+<a class="feature" href="goals.html">
+ <span class="emoji">🎯</span>
+ <h3>Goals & Self-Care</h3>
+ <p>Set small goals and build positive daily habits.</p>
+</a>
+
+<a class="feature" href="progress.html">
+ <span class="emoji">🌟</span>
+ <h3>Progress Report</h3>
+ <p>Review your activities and personal progress.</p>
+</a>
+
+<a class="feature" href="notifications.html">
+ <span class="emoji">🔔</span>
+ <h3>Notifications</h3>
+ <p>Manage your reminders and daily encouragement.</p>
+</a>
+
+<a class="feature" href="settings.html">
+ <span class="emoji">⚙️</span>
+ <h3>Settings & Profile</h3>
+ <p>Manage your profile and personal preferences.</p>
+</a>
+
+<a class="feature" href="relaxation.html">
+ <span class="emoji">🎵🌧️</span>
+ <h3>Relaxation Studio</h3>
+ <p>Enjoy rain, ocean, nature, meditation, piano, flute and violin sounds.</p>
+</a>
+
+<a class="feature" href="focus.html">
+ <span class="emoji">🧠🦋</span>
+ <h3>Positive & Negative Focus</h3>
+ <p>Understand your thoughts, find positive perspectives and create solutions.</p>
+</a>
+
+<a class="feature" href="motivation.html">
+ <span class="emoji">💗✨</span>
+ <h3>Daily Motivation</h3>
+ <p>Receive caring messages, positive reminders and daily encouragement.</p>
+</a>
+
+<a class="feature" href="about.html">
+ <span class="emoji">💙🌌</span>
+ <h3>About Us</h3>
+ <p>Discover our mission, vision, project purpose and accessibility features.</p>
+</a>
+
+</section>
+
+<h2 class="section-title">🦋 Explore Your Mind & Feelings</h2>
+
+<p class="section-note">
+ Interactive practice spaces to help you respond to difficult thoughts
+ and everyday situations in small steps.
+</p>
+
+<section class="grid">
+
+<a class="feature" href="dream-peace-studio.html">
+ <span class="emoji">🌙✨</span>
+ <h3>Dream Peace Studio</h3>
+ <p>Reflect on dreams, separate dream feelings from real-life facts and create a comforting ending.</p>
+ <span class="tag">DREAM REFLECTION</span>
+</a>
+
+<a class="feature" href="mind-scenario-simulator.html">
+ <span class="emoji">🔮</span>
+ <h3>Mind Scenario Simulator</h3>
+ <p>Explore worst, best and realistic outcomes, then choose a practical next step.</p>
+ <span class="tag">REALITY PRACTICE</span>
+</a>
+
+<a class="feature" href="unsent-conversation.html">
+ <span class="emoji">💌</span>
+ <h3>Unsent Conversation Room</h3>
+ <p>Practise expressing feelings privately without sending a message to anyone.</p>
+ <span class="tag">PRIVATE PRACTICE</span>
+</a>
+
+<a class="feature" href="mental-noise-cleaner.html">
+ <span class="emoji">🧹</span>
+ <h3>Mental Noise Cleaner</h3>
+ <p>Sort repeated thoughts, separate facts from fears and focus on one thing at a time.</p>
+ <span class="tag">CLEAR YOUR MIND</span>
+</a>
+
+<a class="feature" href="social-trainer.html">
+ <span class="emoji">🗣️</span>
+ <h3>Social Situation Trainer</h3>
+ <p>Practise friendship, college, presentation, criticism and awkward social situations.</p>
+ <span class="tag">SOCIAL CONFIDENCE</span>
+</a>
+
+<a class="feature" href="happiness-garden.html">
+ <span class="emoji">🌸</span>
+ <h3>Happiness Garden</h3>
+ <p>Complete small real-life activities and grow your own peaceful virtual garden.</p>
+ <span class="tag">SMALL DAILY ACTIONS</span>
+</a>
+
+<a class="feature" href="worry-time-machine.html">
+ <span class="emoji">⏳</span>
+ <h3>Worry Time Machine</h3>
+ <p>Sort thoughts about the past, present and future, then find one action for now.</p>
+ <span class="tag">RETURN TO THE PRESENT</span>
+</a>
+
+<a class="feature" href="mind-puzzle.html">
+ <span class="emoji">🧩</span>
+ <h3>Mind Puzzle Challenge</h3>
+ <p>Try memory, attention, pattern and concentration mini-games.</p>
+ <span class="tag">BRAIN ACTIVITIES</span>
+</a>
+
+<a class="feature" href="self-talk-mirror.html">
+ <span class="emoji">🪞</span>
+ <h3>Self-Talk Mirror</h3>
+ <p>Practise kinder self-talk, challenge harsh inner comments and choose a helpful response.</p>
+ <span class="tag">KIND INNER VOICE</span>
+</a>
+
+</section>
+
+<section class="support">
+
+ <h2>🦋 A Little Reminder</h2>
+
+ <p>
+ You are allowed to rest.
+ You are allowed to feel.
+ You are allowed to grow at your own pace.
+ Be kind to yourself today.
+ </p>
+
+ <button onclick="newMessage()">💜 New Motivation</button>
+ <button onclick="speakMotivation()">🔊 Read Aloud</button>
+
+</section>
+
+</main>
+
+<footer>
+ © 2026 Overthinking Helper | Your Mind Matters 💙
+</footer>
+
+<script>
+
+const user = JSON.parse(
+ localStorage.getItem("oh_logged_user") || "null"
+);
+
+if (!user) {
+ window.location.href = "login.html";
+} else {
+ document.getElementById("userName").textContent =
+ user.name || "Friend";
+}
+
+const messages = [
+"You deserve love, patience and kindness. 💗",
+"It's okay, dear. Take your time. You are doing your best. 🦋",
+"Your mind deserves peace, not pressure. 🌙",
+"You are enough, even on your difficult days. 💜",
+"Don't be too hard on yourself. You are still learning. 🌷",
+"One day, you will be proud that you didn't give up. ✨",
+"Rest is not weakness. Your heart needs rest too. 💙",
+"You don't need everyone's approval to be happy. 🦚",
+"Your story is still being written. Beautiful days can come. 🌌",
+"Take a breath. You are allowed to start again. 🌸",
+"You matter more than your negative thoughts tell you. ❤️",
+"Small steps are still beautiful progress. 💫",
+"Be your own safe place. Treat yourself gently. 🦋",
+"You don't have to carry everything alone. 💕",
+"Your happiness matters too. Never forget yourself. 🌹"
+];
+
+let lastMessage = -1;
+let currentMotivation = messages[0];
+
+function newMessage(){
+
+ let random;
+
+ do{
+  random = Math.floor(Math.random()*messages.length);
+ }
+ while(random === lastMessage);
+
+ lastMessage = random;
+ currentMotivation = messages[random];
+
+ document.getElementById("dailyMessage").textContent =
+ '"' + currentMotivation + '"';
+
+ document.getElementById("status").textContent =
+ "A little reminder: You are important. Keep going. 💜";
+}
+
+function speakMotivation(){
+
+ if(!("speechSynthesis" in window)){
+  document.getElementById("status").textContent =
+  "Voice reading is not supported in this browser.";
+  return;
+ }
+
+ speechSynthesis.cancel();
+
+ const speech = new SpeechSynthesisUtterance(currentMotivation);
+
+ speech.lang = "en-US";
+ speech.rate = 0.9;
+
+ speechSynthesis.speak(speech);
+
+ document.getElementById("status").textContent =
+ "Reading your motivation aloud... 💙";
+}
+
+function speakPage(){
+
+ if(!("speechSynthesis" in window)){
+  document.getElementById("status").textContent =
+  "Voice reading is not supported.";
+  return;
+ }
+
+ speechSynthesis.cancel();
+
+ const name = user?.name || "Friend";
+
+ const speech = new SpeechSynthesisUtterance(
+  "Welcome to Overthinking Helper, " + name +
+  ". Your feelings matter. You are not alone. Take one small step at a time."
+ );
+
+ speech.lang = "en-US";
+ speech.rate = 0.9;
+
+ speechSynthesis.speak(speech);
+
+ document.getElementById("status").textContent =
+ "Playing voice guidance...";
+}
+
+function stopSpeech(){
+
+ if("speechSynthesis" in window){
+  speechSynthesis.cancel();
+ }
+
+ document.getElementById("status").textContent =
+ "Voice guidance stopped.";
+}
+
+function logout(){
+
+ if("speechSynthesis" in window){
+  speechSynthesis.cancel();
+ }
+
+ localStorage.removeItem("oh_logged_user");
+ localStorage.removeItem("oh_user");
+
+ window.location.href = "login.html";
+}
+
+</script>
+
+</body>
+</html>

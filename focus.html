@@ -1,0 +1,788 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Royal Mind Reset | Overthinking Helper</title>
+
+<style>
+*{margin:0;padding:0;box-sizing:border-box}
+
+:root{
+--gold:#ffd978;
+--blue:#75d9ff;
+--purple:#bd9bff;
+}
+
+body{
+min-height:100vh;
+font-family:Georgia,serif;
+color:white;
+padding:20px;
+overflow-x:hidden;
+background:
+radial-gradient(ellipse at 15% 15%,#49316d,transparent 40%),
+radial-gradient(ellipse at 85% 75%,#07515b,transparent 40%),
+linear-gradient(135deg,#080d2c,#19113d,#071b36);
+}
+
+body:before{
+content:"";
+position:fixed;
+inset:0;
+z-index:-1;
+pointer-events:none;
+background-image:
+radial-gradient(2px 2px at 15% 25%,white,transparent),
+radial-gradient(2px 2px at 70% 15%,#ffe6a3,transparent),
+radial-gradient(2px 2px at 85% 65%,white,transparent),
+radial-gradient(2px 2px at 35% 80%,#b9a0ff,transparent);
+background-size:180px 180px;
+animation:stars 12s linear infinite;
+}
+
+@keyframes stars{
+from{transform:translateY(0)}
+to{transform:translateY(-180px)}
+}
+
+.moon{
+position:fixed;
+top:40px;
+right:8%;
+width:80px;
+height:80px;
+border-radius:50%;
+background:radial-gradient(circle at 35% 35%,#fff8d9,#e8c66c);
+box-shadow:0 0 35px #ffe49b,0 0 90px #d6b5ff;
+pointer-events:none;
+}
+
+.butterfly{
+position:fixed;
+font-size:25px;
+color:var(--gold);
+text-shadow:0 0 15px var(--gold);
+pointer-events:none;
+animation:fly 14s linear infinite;
+}
+.b1{top:25%;left:-30px}
+.b2{top:70%;left:-30px;animation-delay:6s}
+
+@keyframes fly{
+0%{transform:translateX(0) translateY(0)}
+50%{transform:translateX(55vw) translateY(-45px) rotate(20deg)}
+100%{transform:translateX(110vw) translateY(15px) rotate(-15deg)}
+}
+
+header{
+max-width:950px;
+margin:0 auto 25px;
+display:flex;
+justify-content:space-between;
+gap:12px;
+flex-wrap:wrap;
+}
+
+header a{
+color:var(--gold);
+text-decoration:none;
+border:1px solid var(--gold);
+padding:10px 17px;
+border-radius:25px;
+}
+
+.hero{
+text-align:center;
+padding:20px 10px 28px;
+}
+
+h1{
+color:var(--gold);
+font-size:clamp(30px,6vw,47px);
+text-shadow:0 0 20px #e4bd6b;
+margin-bottom:12px;
+}
+
+.hero p{
+color:#e3dcff;
+line-height:1.8;
+}
+
+.container{max-width:950px;margin:auto}
+
+.card{
+background:rgba(255,255,255,.09);
+border:1px solid rgba(255,217,120,.4);
+border-radius:24px;
+padding:23px;
+margin-bottom:20px;
+backdrop-filter:blur(15px);
+box-shadow:0 0 30px rgba(121,104,255,.16);
+}
+
+.card h2{
+color:var(--gold);
+margin-bottom:15px;
+}
+
+.card p{
+color:#e3dcff;
+line-height:1.8;
+}
+
+label{
+display:block;
+color:#e6ddff;
+margin:14px 0 8px;
+}
+
+input,select,textarea{
+width:100%;
+padding:13px;
+border-radius:12px;
+border:1px solid #9f8ad8;
+background:rgba(5,10,35,.8);
+color:white;
+font-size:15px;
+outline:none;
+}
+
+textarea{resize:vertical;min-height:75px}
+
+button{
+padding:12px 19px;
+border-radius:25px;
+border:1px solid #ffe29b;
+background:linear-gradient(120deg,#9b75dc,#246b80,#b88a36);
+color:white;
+font-size:14px;
+cursor:pointer;
+margin:6px 4px;
+transition:.2s;
+}
+
+button:hover{
+filter:brightness(1.2);
+transform:translateY(-2px);
+}
+
+.grid{
+display:grid;
+grid-template-columns:repeat(auto-fit,minmax(130px,1fr));
+gap:11px;
+}
+
+.choice{
+padding:14px 9px;
+border-radius:15px;
+border:1px solid rgba(255,217,120,.3);
+background:rgba(255,255,255,.06);
+color:white;
+cursor:pointer;
+text-align:center;
+}
+
+.choice.selected{
+background:rgba(95,126,190,.4);
+border:1px solid var(--gold);
+box-shadow:0 0 17px #75d9ff;
+}
+
+.choice strong{
+display:block;
+color:var(--gold);
+margin-bottom:5px;
+}
+
+.result{
+display:none;
+margin-top:17px;
+padding:18px;
+border-radius:17px;
+border:1px solid rgba(255,217,120,.35);
+background:rgba(10,15,45,.65);
+line-height:1.9;
+}
+
+.result h3{
+color:var(--gold);
+margin:12px 0 7px;
+}
+
+.result p{margin-bottom:8px}
+
+.result ul{padding-left:21px;color:#e3dcff}
+
+.positive{color:#a9f5d4!important}
+.negative{color:#ffb9c5!important}
+
+.micro{
+font-size:13px;
+color:#c8c1e6;
+margin-top:9px;
+}
+
+.full{width:100%}
+
+.history-item{
+background:rgba(255,255,255,.06);
+border:1px solid rgba(255,217,120,.25);
+border-radius:14px;
+padding:14px;
+margin-top:12px;
+line-height:1.7;
+}
+
+.history-item strong{color:var(--gold)}
+
+.status{
+color:#a9f5d4;
+margin-top:12px;
+}
+
+footer{
+text-align:center;
+color:#c9c4e8;
+padding:25px 0;
+}
+
+@media(max-width:500px){
+body{padding:13px}
+.card{padding:18px}
+.moon{width:55px;height:55px;right:5%;top:100px}
+}
+</style>
+</head>
+
+<body>
+
+<div class="moon"></div>
+<div class="butterfly b1">✧</div>
+<div class="butterfly b2">✦</div>
+
+<header>
+<a href="dashboard.html">← Dashboard</a>
+<a href="index.html">Home</a>
+</header>
+
+<section class="hero">
+<h1>Royal Mind Reset</h1>
+<p>
+You don't need to write everything.<br>
+Choose your feelings. Understand your thoughts. Find one small solution.
+</p>
+</section>
+
+<main class="container">
+
+<!-- MICRO CHECK-IN -->
+<section class="card">
+<h2>1. Quick Feeling Check-in</h2>
+<p>How are you feeling right now? Just choose what matches you.</p>
+
+<div class="grid" id="feelings" style="margin-top:15px">
+<button class="choice" onclick="selectFeeling(this,'Anxious')">Anxious</button>
+<button class="choice" onclick="selectFeeling(this,'Overwhelmed')">Overwhelmed</button>
+<button class="choice" onclick="selectFeeling(this,'Sad')">Sad</button>
+<button class="choice" onclick="selectFeeling(this,'Angry')">Angry</button>
+<button class="choice" onclick="selectFeeling(this,'Confused')">Confused</button>
+<button class="choice" onclick="selectFeeling(this,'Lonely')">Lonely</button>
+<button class="choice" onclick="selectFeeling(this,'Scared')">Scared</button>
+<button class="choice" onclick="selectFeeling(this,'Calm')">Calm</button>
+<button class="choice" onclick="selectFeeling(this,'Hopeful')">Hopeful</button>
+</div>
+
+<p class="status" id="feelingStatus">No feeling selected yet.</p>
+</section>
+
+<!-- QUICK PROBLEM -->
+<section class="card">
+<h2>2. What's troubling your mind?</h2>
+<p>You don't need a long explanation. Choose a category and write just a few words.</p>
+
+<label for="problemType">Choose your situation</label>
+<select id="problemType">
+<option value="study">Studies / Exams</option>
+<option value="relationship">Friends / Relationships</option>
+<option value="family">Family Problems</option>
+<option value="future">Future / Career</option>
+<option value="self">Self-Doubt / Confidence</option>
+<option value="mistake">Past Mistakes</option>
+<option value="decision">Making a Decision</option>
+<option value="social">People's Opinions</option>
+<option value="other">Something Else</option>
+</select>
+
+<label for="problem">Your problem in a few words</label>
+<textarea id="problem" maxlength="180" placeholder="Example: I am scared I will fail my exam."></textarea>
+<p class="micro">Maximum 180 characters. Short answers are enough.</p>
+
+<label for="impact">How much is this affecting you?</label>
+<select id="impact">
+<option value="low">A little</option>
+<option value="medium" selected>Quite a lot</option>
+<option value="high">Very much</option>
+</select>
+
+<button class="full" onclick="solveProblem()">Help Me Find a Solution</button>
+
+<div class="result" id="solutionResult"></div>
+</section>
+
+<!-- NEGATIVE AND POSITIVE -->
+<section class="card">
+<h2>3. Negative Thought vs Balanced Thought</h2>
+<p>Sometimes our minds show only the worst possibility. Let's look at the thought more fairly.</p>
+
+<label for="negativeThought">What negative thought is bothering you?</label>
+<input id="negativeThought" maxlength="160" placeholder="Example: Everyone will judge me.">
+
+<button class="full" onclick="balanceThought()">Find a Balanced Perspective</button>
+
+<div class="result" id="thoughtResult"></div>
+</section>
+
+<!-- CONTROL CIRCLE -->
+<section class="card">
+<h2>4. What Can I Control?</h2>
+<p>Not everything is in your hands. Let's separate the two.</p>
+
+<label for="controlProblem">What are you worried about?</label>
+<input id="controlProblem" maxlength="160" placeholder="Enter a short worry...">
+
+<button class="full" onclick="controlCheck()">Help Me Understand</button>
+
+<div class="result" id="controlResult"></div>
+</section>
+
+<!-- DECISION HELPER -->
+<section class="card">
+<h2>5. Simple Decision Helper</h2>
+<p>When you cannot decide, compare your options without pressure.</p>
+
+<label for="optionA">Option A</label>
+<input id="optionA" maxlength="100" placeholder="Example: Study tonight">
+
+<label for="optionB">Option B</label>
+<input id="optionB" maxlength="100" placeholder="Example: Rest tonight">
+
+<label for="priority">What matters most right now?</label>
+<select id="priority">
+<option>Peace of mind</option>
+<option>Long-term benefit</option>
+<option>Time and energy</option>
+<option>Personal happiness</option>
+<option>Responsibility</option>
+</select>
+
+<button class="full" onclick="decisionHelp()">Compare My Options</button>
+
+<div class="result" id="decisionResult"></div>
+</section>
+
+<!-- CALM MODE -->
+<section class="card">
+<h2>6. One-Minute Calm Mode</h2>
+<p>Pause your thoughts for a moment. Look around and reconnect with the present.</p>
+
+<div style="text-align:center;padding:15px">
+<h1 id="calmCount" style="font-size:45px">60</h1>
+<p id="calmText">You are here. Take your time.</p>
+<button onclick="startCalm()">Start Calm Minute</button>
+<button onclick="stopCalm()">Stop</button>
+</div>
+
+</section>
+
+<!-- SAVED SOLUTIONS -->
+<section class="card">
+<h2>7. My Saved Solutions</h2>
+<p>Keep your useful solutions here. You can revisit them whenever you need.</p>
+<div id="savedSolutions">No saved solutions yet.</div>
+</section>
+
+<section class="card" style="text-align:center">
+<h2>A Gentle Reminder</h2>
+<p>
+Your mind can create many possibilities, but not every possibility is a fact.
+You don't have to solve your whole life today.
+One small, kind step is enough.
+</p>
+</section>
+
+</main>
+
+<footer>Your Mind Has Its Own Universe ✨</footer>
+
+<script>
+let selectedFeeling="";
+let lastSolution="";
+let calmTimer=null;
+let calmRemaining=60;
+
+function selectFeeling(button,feeling){
+selectedFeeling=feeling;
+
+document.querySelectorAll("#feelings .choice").forEach(item=>{
+item.classList.remove("selected");
+});
+
+button.classList.add("selected");
+
+document.getElementById("feelingStatus").textContent=
+"Your current feeling: "+feeling;
+}
+
+function showResult(id,html){
+const box=document.getElementById(id);
+box.innerHTML=html;
+box.style.display="block";
+box.scrollIntoView({behavior:"smooth",block:"nearest"});
+}
+
+function safeText(value){
+return String(value).replace(/[&<>"']/g,c=>({
+"&":"&amp;",
+"<":"&lt;",
+">":"&gt;",
+'"':"&quot;",
+"'":"&#39;"
+}[c]));
+}
+
+const problemAdvice={
+study:{
+negative:"I might fail or I am not good enough.",
+balanced:"One difficult subject or exam does not decide your entire ability.",
+steps:[
+"Choose just one small topic.",
+"Study for 15 minutes.",
+"Ask a lecturer or friend about what you do not understand."
+]
+},
+relationship:{
+negative:"Maybe they don't care about me.",
+balanced:"You cannot know someone's full thoughts without a conversation.",
+steps:[
+"Pause before reacting.",
+"Separate what happened from what you assumed.",
+"Speak calmly when you feel ready."
+]
+},
+family:{
+negative:"Nothing will ever change.",
+balanced:"You may not control every family situation, but you can choose a safe next step.",
+steps:[
+"Give yourself a little space.",
+"Speak with someone trustworthy.",
+"Set a respectful boundary where possible."
+]
+},
+future:{
+negative:"My future is uncertain, so something bad will happen.",
+balanced:"The future is not fully known. You can prepare one step at a time.",
+steps:[
+"Choose one goal for this week.",
+"Identify one skill you can practise.",
+"Focus on today's next action."
+]
+},
+self:{
+negative:"I am not good enough.",
+balanced:"Feeling unsure does not mean you lack ability.",
+steps:[
+"Name one thing you have learned.",
+"Stop comparing your progress with others.",
+"Try one small task you can complete today."
+]
+},
+mistake:{
+negative:"I ruined everything.",
+balanced:"A mistake is an event, not your whole identity.",
+steps:[
+"Identify what you can learn.",
+"Repair what is possible.",
+"Allow yourself to move forward."
+]
+},
+decision:{
+negative:"If I choose wrongly, everything will go wrong.",
+balanced:"Most decisions can be reviewed, adjusted or learned from.",
+steps:[
+"Write down your two choices in a few words.",
+"Check the likely benefits and risks.",
+"Choose the next reasonable step, not a perfect answer."
+]
+},
+social:{
+negative:"Everyone is judging me.",
+balanced:"You cannot know what everyone thinks. Other people's opinions are not always facts.",
+steps:[
+"Ask yourself what evidence you actually have.",
+"Focus on what matters to you.",
+"Spend time with people who treat you respectfully."
+]
+},
+other:{
+negative:"I cannot handle this.",
+balanced:"You do not need to understand everything at once.",
+steps:[
+"Identify the main problem.",
+"Find one thing within your control.",
+"Ask for support if you need it."
+]
+}
+};
+
+function solveProblem(){
+const problem=document.getElementById("problem").value.trim();
+const type=document.getElementById("problemType").value;
+const impact=document.getElementById("impact").value;
+const advice=problemAdvice[type];
+
+if(!problem){
+alert("Enter a few words about your problem first.");
+return;
+}
+
+const feeling=selectedFeeling||"Not selected";
+
+const html=`
+<h3>Your situation</h3>
+<p>${safeText(problem)}</p>
+
+<h3>Your feeling</h3>
+<p>${safeText(feeling)}</p>
+
+<h3 class="negative">The difficult thought</h3>
+<p>${advice.negative}</p>
+
+<h3 class="positive">A more balanced thought</h3>
+<p>${advice.balanced}</p>
+
+<h3>Small practical steps</h3>
+<ul>${advice.steps.map(step=>"<li>"+safeText(step)+"</li>").join("")}</ul>
+
+<h3>Remember</h3>
+<p>You do not have to complete everything immediately. Choose one step that feels manageable.</p>
+
+<button onclick="saveSolution()">Save This Solution</button>
+`;
+
+lastSolution={
+problem:problem,
+feeling:feeling,
+balanced:advice.balanced,
+steps:advice.steps,
+impact:impact,
+date:new Date().toLocaleDateString()
+};
+
+showResult("solutionResult",html);
+}
+
+function balanceThought(){
+const thought=document.getElementById("negativeThought").value.trim();
+
+if(!thought){
+alert("Enter your negative thought in a few words.");
+return;
+}
+
+const html=`
+<h3 class="negative">Your negative thought</h3>
+<p>${safeText(thought)}</p>
+
+<h3>Pause and ask yourself</h3>
+<ul>
+<li>Is this definitely true?</li>
+<li>What evidence supports this thought?</li>
+<li>Is there another explanation?</li>
+<li>What would I say to a friend thinking this?</li>
+</ul>
+
+<h3 class="positive">A kinder alternative</h3>
+<p>This is a thought, not a confirmed fact. I can look at the situation calmly, consider other possibilities and decide on my next step.</p>
+
+<h3>Try this</h3>
+<p>Take one slow breath. Identify one fact you know and one assumption you may be making.</p>
+`;
+
+showResult("thoughtResult",html);
+}
+
+function controlCheck(){
+const worry=document.getElementById("controlProblem").value.trim();
+
+if(!worry){
+alert("Enter a short worry first.");
+return;
+}
+
+const html=`
+<h3>Your worry</h3>
+<p>${safeText(worry)}</p>
+
+<h3 class="positive">Things you may control</h3>
+<ul>
+<li>Your next action.</li>
+<li>Your words and response.</li>
+<li>How you prepare.</li>
+<li>Whether you ask for help.</li>
+</ul>
+
+<h3 class="negative">Things you may not control</h3>
+<ul>
+<li>Other people's thoughts.</li>
+<li>Every future outcome.</li>
+<li>What has already happened.</li>
+<li>Everyone's decisions.</li>
+</ul>
+
+<h3>Your next step</h3>
+<p>Choose one small action from the things you can influence. Let the rest wait for now.</p>
+`;
+
+showResult("controlResult",html);
+}
+
+function decisionHelp(){
+const a=document.getElementById("optionA").value.trim();
+const b=document.getElementById("optionB").value.trim();
+const priority=document.getElementById("priority").value;
+
+if(!a||!b){
+alert("Please enter both options.");
+return;
+}
+
+const html=`
+<h3>Option A</h3>
+<p>${safeText(a)}</p>
+
+<h3>Option B</h3>
+<p>${safeText(b)}</p>
+
+<h3>Your priority</h3>
+<p>${safeText(priority)}</p>
+
+<h3>Questions to help you decide</h3>
+<ul>
+<li>Which option supports your priority?</li>
+<li>What are the realistic benefits and risks?</li>
+<li>Which option is manageable with your current time and energy?</li>
+<li>Can you change your decision later if needed?</li>
+</ul>
+
+<h3 class="positive">A gentle suggestion</h3>
+<p>There may not be a perfect choice. Choose the option that best fits your needs, safety and responsibilities right now. Take your time.</p>
+`;
+
+showResult("decisionResult",html);
+}
+
+function getSaved(){
+try{
+return JSON.parse(localStorage.getItem("oh_focus_solutions"))||[];
+}catch(e){
+return [];
+}
+}
+
+function saveSolution(){
+if(!lastSolution){
+alert("Find a solution first.");
+return;
+}
+
+const saved=getSaved();
+saved.unshift({
+...lastSolution,
+id:Date.now()
+});
+
+localStorage.setItem("oh_focus_solutions",JSON.stringify(saved));
+lastSolution="";
+loadSaved();
+alert("Your solution has been saved.");
+}
+
+function loadSaved(){
+const box=document.getElementById("savedSolutions");
+const saved=getSaved();
+
+if(!saved.length){
+box.textContent="No saved solutions yet.";
+return;
+}
+
+box.innerHTML=saved.map(item=>`
+<div class="history-item">
+<strong>${safeText(item.date)}</strong>
+<p>${safeText(item.problem)}</p>
+<p class="positive">${safeText(item.balanced)}</p>
+<button onclick="deleteSaved(${Number(item.id)})">Delete</button>
+</div>
+`).join("");
+}
+
+function deleteSaved(id){
+if(!confirm("Delete this saved solution?"))return;
+
+const saved=getSaved().filter(item=>item.id!==id);
+localStorage.setItem("oh_focus_solutions",JSON.stringify(saved));
+loadSaved();
+}
+
+const calmMessages=[
+"You are here. Take your time.",
+"Relax your shoulders.",
+"Notice the floor beneath your feet.",
+"Take a gentle, comfortable breath.",
+"Look around and notice three things.",
+"You do not have to solve everything now.",
+"Give yourself permission to pause."
+];
+
+function startCalm(){
+stopCalm();
+calmRemaining=60;
+
+const count=document.getElementById("calmCount");
+const text=document.getElementById("calmText");
+
+count.textContent=calmRemaining;
+text.textContent=calmMessages[0];
+
+calmTimer=setInterval(()=>{
+calmRemaining--;
+count.textContent=calmRemaining;
+
+const index=Math.min(
+calmMessages.length-1,
+Math.floor((60-calmRemaining)/9)
+);
+text.textContent=calmMessages[index];
+
+if(calmRemaining<=0){
+stopCalm();
+count.textContent="Done";
+text.textContent="You completed your calm minute. Be kind to yourself.";
+}
+},1000);
+}
+
+function stopCalm(){
+if(calmTimer){
+clearInterval(calmTimer);
+calmTimer=null;
+}
+}
+
+loadSaved();
+</script>
+
+</body>
+</html>

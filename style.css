@@ -1,0 +1,407 @@
+
+/* =========================================
+   OVERTHINKING HELPER
+   MAGICAL ROYAL GALAXY GLASSMORPHISM
+   BLUE + PURPLE + GOLD
+========================================= */
+
+:root {
+    --royal-blue: #101b50;
+    --deep-blue: #02091e;
+    --purple: #713ca5;
+    --light-purple: #c6a4ff;
+    --gold: #ffe39a;
+    --emerald-glow: #40d9cf;
+    --white: #ffffff;
+    --glass: rgba(255,255,255,0.09);
+    --glass-border: rgba(255,225,160,0.45);
+    --text: #f4f0ff;
+    --muted: #d2d0ec;
+    --radius: 20px;
+}
+
+/* RESET */
+
+* {
+    box-sizing: border-box;
+}
+
+html {
+    scroll-behavior: smooth;
+}
+
+body {
+    margin: 0;
+    min-height: 100vh;
+    font-family: Arial, Helvetica, sans-serif;
+    color: var(--text);
+
+    background:
+        radial-gradient(
+            circle at 15% 15%,
+            rgba(56, 78, 175, 0.55),
+            transparent 40%
+        ),
+        radial-gradient(
+            circle at 85% 80%,
+            rgba(120, 55, 160, 0.45),
+            transparent 40%
+        ),
+        linear-gradient(
+            135deg,
+            #02091e,
+            #111744,
+            #061b35
+        );
+
+    background-attachment: fixed;
+}
+
+/* HEADINGS */
+
+h1, h2, h3 {
+    color: var(--gold);
+    text-shadow: 0 0 12px rgba(190,150,255,0.55);
+}
+
+h1 {
+    font-size: clamp(27px, 5vw, 42px);
+}
+
+h2 {
+    font-size: 23px;
+}
+
+/* PARAGRAPHS */
+
+p {
+    line-height: 1.7;
+}
+
+/* GLASS CARDS */
+
+.card,
+.panel,
+.glass-card {
+    background: var(--glass);
+    border: 1px solid var(--glass-border);
+    border-radius: var(--radius);
+    padding: 22px;
+
+    backdrop-filter: blur(16px);
+    -webkit-backdrop-filter: blur(16px);
+
+    box-shadow:
+        0 0 20px rgba(104, 112, 255, 0.14),
+        inset 0 0 18px rgba(255,255,255,0.025);
+
+    transition: 0.3s ease;
+}
+
+.card:hover,
+.panel:hover,
+.glass-card:hover {
+    border-color: var(--gold);
+
+    box-shadow:
+        0 0 18px rgba(89, 192, 255, 0.25),
+        0 0 30px rgba(165, 105, 255, 0.2);
+}
+
+/* BUTTONS */
+
+button,
+.btn,
+.button {
+    cursor: pointer;
+    border: none;
+    border-radius: 12px;
+
+    padding: 13px 20px;
+
+    color: #191331;
+    font-weight: bold;
+    font-size: 15px;
+
+    background: linear-gradient(
+        120deg,
+        #ffe69a,
+        #d6b4ff
+    );
+
+    box-shadow:
+        0 0 12px rgba(255,220,140,0.35);
+
+    transition: 0.3s ease;
+}
+
+button:hover,
+.btn:hover,
+.button:hover {
+    transform: translateY(-3px);
+
+    box-shadow:
+        0 0 20px rgba(255,225,150,0.7),
+        0 0 30px rgba(180,120,255,0.4);
+}
+
+button:active {
+    transform: scale(0.97);
+}
+
+/* SECONDARY BUTTON */
+
+.secondary,
+.btn-secondary {
+    color: white;
+
+    background: linear-gradient(
+        120deg,
+        #384c9e,
+        #7548a8
+    );
+
+    border: 1px solid var(--light-purple);
+}
+
+/* INPUTS */
+
+input,
+textarea,
+select {
+    width: 100%;
+    padding: 13px 15px;
+
+    border: 1px solid rgba(195,170,255,0.7);
+    border-radius: 11px;
+
+    background: rgba(3,12,42,0.8);
+    color: white;
+
+    font-size: 15px;
+    outline: none;
+
+    transition: 0.3s;
+}
+
+input:focus,
+textarea:focus,
+select:focus {
+    border-color: var(--gold);
+
+    box-shadow:
+        0 0 12px rgba(255,220,150,0.3);
+}
+
+input::placeholder,
+textarea::placeholder {
+    color: #b9b8d9;
+}
+
+select option {
+    background: #101747;
+    color: white;
+}
+
+textarea {
+    resize: vertical;
+    min-height: 100px;
+}
+
+/* LABELS */
+
+label {
+    display: block;
+    margin: 12px 0 7px;
+    color: #e9e4ff;
+    font-weight: 600;
+}
+
+/* LINKS */
+
+a {
+    color: var(--gold);
+    text-decoration: none;
+}
+
+a:hover {
+    text-shadow: 0 0 10px var(--gold);
+}
+
+/* NAVIGATION */
+
+nav,
+.navbar {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 12px;
+    padding: 15px;
+}
+
+nav a,
+.navbar a {
+    padding: 10px 14px;
+    border-radius: 10px;
+    background: rgba(255,255,255,0.07);
+    border: 1px solid rgba(255,255,255,0.15);
+}
+
+/* GLOWING TEXT */
+
+.glow-text {
+    color: var(--gold);
+    text-shadow:
+        0 0 8px #ffe69a,
+        0 0 20px #b77aff;
+}
+
+/* GALAXY SPARKLE ANIMATION */
+
+@keyframes galaxyGlow {
+    0%, 100% {
+        filter: brightness(1);
+        box-shadow: 0 0 15px rgba(100,140,255,0.2);
+    }
+
+    50% {
+        filter: brightness(1.2);
+        box-shadow: 0 0 30px rgba(180,120,255,0.4);
+    }
+}
+
+.glow-card {
+    animation: galaxyGlow 4s ease-in-out infinite;
+}
+
+/* FLOATING ANIMATION */
+
+@keyframes floating {
+    0%, 100% {
+        transform: translateY(0);
+    }
+
+    50% {
+        transform: translateY(-12px);
+    }
+}
+
+.floating {
+    animation: floating 5s ease-in-out infinite;
+}
+
+/* PEACOCK FEATHER GLOW */
+
+.feather-glow {
+    filter:
+        drop-shadow(0 0 8px #32d9e8)
+        drop-shadow(0 0 18px #a46bff);
+}
+
+/* BUTTERFLY GLOW */
+
+.butterfly-glow {
+    filter:
+        drop-shadow(0 0 8px #a9eaff)
+        drop-shadow(0 0 16px #bd79ff);
+}
+
+/* BADGES */
+
+.badge {
+    display: inline-block;
+    padding: 6px 12px;
+    border-radius: 20px;
+
+    color: var(--gold);
+    background: rgba(255,220,150,0.12);
+    border: 1px solid rgba(255,220,150,0.35);
+}
+
+/* DASHBOARD GRID */
+
+.dashboard-grid {
+    display: grid;
+    grid-template-columns: repeat(
+        auto-fit,
+        minmax(180px, 1fr)
+    );
+    gap: 18px;
+}
+
+/* CONTENT CONTAINER */
+
+.container {
+    width: 100%;
+    max-width: 1100px;
+    margin: auto;
+    padding: 20px;
+}
+
+/* SMALL TEXT */
+
+.small-note {
+    color: var(--muted);
+    font-size: 13px;
+}
+
+/* FOOTER */
+
+footer {
+    text-align: center;
+    color: var(--muted);
+    padding: 25px 10px;
+}
+
+/* ACCESSIBILITY */
+
+button:focus-visible,
+a:focus-visible,
+input:focus-visible,
+select:focus-visible,
+textarea:focus-visible {
+    outline: 3px solid var(--gold);
+    outline-offset: 3px;
+}
+
+/* MOBILE RESPONSIVE */
+
+@media (max-width: 600px) {
+
+    .container {
+        padding: 13px;
+    }
+
+    .card,
+    .panel,
+    .glass-card {
+        padding: 17px;
+    }
+
+    button,
+    .btn {
+        max-width: 100%;
+    }
+
+    nav,
+    .navbar {
+        gap: 8px;
+    }
+
+    h1 {
+        font-size: 28px;
+    }
+}
+
+/* REDUCE MOTION FOR ACCESSIBILITY */
+
+@media (prefers-reduced-motion: reduce) {
+    *,
+    *::before,
+    *::after {
+        animation-duration: 0.01ms !important;
+        animation-iteration-count: 1 !important;
+        scroll-behavior: auto !important;
+    }
+}

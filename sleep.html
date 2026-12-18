@@ -1,0 +1,395 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Sleep Tracker | Overthinking Helper</title>
+
+<style>
+*{margin:0;padding:0;box-sizing:border-box}
+
+:root{
+--gold:#ffd978;
+--blue:#75d9ff;
+--purple:#bd9bff;
+--glass:rgba(255,255,255,.09);
+}
+
+body{
+min-height:100vh;
+font-family:Georgia,serif;
+color:#fff;
+background:
+radial-gradient(ellipse at 20% 20%,#382568 0%,transparent 40%),
+radial-gradient(ellipse at 80% 70%,#064b55 0%,transparent 38%),
+linear-gradient(135deg,#080d2c,#17113b,#071c35);
+padding:25px;
+overflow-x:hidden;
+}
+
+body:before{
+content:"";
+position:fixed;
+inset:0;
+pointer-events:none;
+background-image:
+radial-gradient(2px 2px at 15% 25%,white,transparent),
+radial-gradient(2px 2px at 70% 15%,#ffe6a3,transparent),
+radial-gradient(2px 2px at 85% 65%,white,transparent),
+radial-gradient(2px 2px at 35% 80%,#b9a0ff,transparent);
+background-size:180px 180px;
+animation:stars 12s linear infinite;
+z-index:-1;
+}
+
+@keyframes stars{
+from{transform:translateY(0)}
+to{transform:translateY(-180px)}
+}
+
+.moon{
+position:fixed;
+top:35px;
+right:8%;
+width:90px;
+height:90px;
+border-radius:50%;
+background:radial-gradient(circle at 35% 35%,#fff8d9,#e8c66c);
+box-shadow:0 0 35px #ffe49b,0 0 90px #d6b5ff;
+opacity:.85;
+}
+
+.butterfly{
+position:fixed;
+font-size:25px;
+color:var(--gold);
+text-shadow:0 0 15px var(--gold);
+animation:fly 13s linear infinite;
+pointer-events:none;
+}
+
+.b1{top:25%;left:-30px}
+.b2{top:70%;left:-30px;animation-delay:5s}
+
+@keyframes fly{
+0%{transform:translateX(0) translateY(0) rotate(0)}
+50%{transform:translateX(55vw) translateY(-50px) rotate(20deg)}
+100%{transform:translateX(110vw) translateY(20px) rotate(-15deg)}
+}
+
+header{
+max-width:1000px;
+margin:0 auto 30px;
+display:flex;
+justify-content:space-between;
+align-items:center;
+gap:15px;
+flex-wrap:wrap;
+}
+
+header a{
+color:var(--gold);
+text-decoration:none;
+border:1px solid #e9c86d;
+padding:10px 17px;
+border-radius:25px;
+}
+
+h1{
+text-align:center;
+color:var(--gold);
+font-size:clamp(30px,6vw,48px);
+text-shadow:0 0 20px #e4bd6b;
+margin-bottom:10px;
+}
+
+.subtitle{
+text-align:center;
+color:#d9d5ff;
+margin-bottom:30px;
+}
+
+.container{
+max-width:850px;
+margin:auto;
+}
+
+.card{
+background:var(--glass);
+border:1px solid rgba(255,217,120,.45);
+border-radius:25px;
+padding:25px;
+margin-bottom:22px;
+backdrop-filter:blur(15px);
+box-shadow:0 0 30px rgba(121,104,255,.16);
+}
+
+.card h2{
+color:var(--gold);
+margin-bottom:18px;
+}
+
+label{
+display:block;
+color:#e6ddff;
+margin:15px 0 8px;
+}
+
+input,select,textarea{
+width:100%;
+padding:13px;
+border-radius:12px;
+border:1px solid #9f8ad8;
+background:rgba(5,10,35,.75);
+color:white;
+font-size:16px;
+outline:none;
+}
+
+button{
+border:1px solid #ffe29b;
+background:linear-gradient(120deg,#9b75dc,#246b80,#b88a36);
+color:white;
+padding:13px 22px;
+border-radius:25px;
+cursor:pointer;
+font-size:15px;
+margin-top:18px;
+box-shadow:0 0 18px rgba(255,217,120,.2);
+}
+
+button:hover{
+filter:brightness(1.2);
+transform:translateY(-2px);
+}
+
+.full{width:100%}
+
+.result{
+text-align:center;
+font-size:24px;
+color:var(--gold);
+margin-top:15px;
+}
+
+.entry{
+border:1px solid rgba(255,217,120,.3);
+background:rgba(255,255,255,.06);
+padding:15px;
+border-radius:15px;
+margin-top:12px;
+line-height:1.7;
+}
+
+.entry strong{color:var(--gold)}
+
+.small{
+font-size:13px;
+color:#c9c4e8;
+margin-top:12px;
+line-height:1.5;
+}
+
+footer{
+text-align:center;
+color:#c9c4e8;
+padding:25px 0;
+}
+
+@media(max-width:600px){
+body{padding:15px}
+.card{padding:19px}
+.moon{width:60px;height:60px;right:5%;top:90px}
+}
+</style>
+</head>
+
+<body>
+
+<div class="moon"></div>
+<div class="butterfly b1">✧</div>
+<div class="butterfly b2">✦</div>
+
+<header>
+<a href="dashboard.html">← Dashboard</a>
+<a href="index.html">Home</a>
+</header>
+
+<h1>Royal Sleep Sanctuary</h1>
+<p class="subtitle">Rest your mind beneath your peaceful universe.</p>
+
+<main class="container">
+
+<section class="card">
+<h2>Record Your Sleep</h2>
+
+<label for="sleepDate">Date</label>
+<input type="date" id="sleepDate">
+
+<label for="bedtime">What time did you sleep?</label>
+<input type="time" id="bedtime">
+
+<label for="waketime">What time did you wake up?</label>
+<input type="time" id="waketime">
+
+<label for="quality">How was your sleep?</label>
+<select id="quality">
+<option value="">Choose your sleep quality</option>
+<option>Excellent</option>
+<option>Good</option>
+<option>Average</option>
+<option>Poor</option>
+<option>Very Poor</option>
+</select>
+
+<label for="sleepNote">How do you feel today?</label>
+<textarea id="sleepNote" rows="3" placeholder="Write anything about your rest..."></textarea>
+
+<button class="full" onclick="saveSleep()">Save My Sleep Record</button>
+
+<div class="result" id="sleepResult"></div>
+</section>
+
+<section class="card">
+<h2>Your Sleep History</h2>
+<div id="sleepHistory">Your sleep records will appear here.</div>
+<p class="small">Your records are saved in this browser using LocalStorage.</p>
+</section>
+
+<section class="card">
+<h2>A Gentle Night Reminder</h2>
+<p style="line-height:1.8">
+You deserve peaceful rest. Let today's worries become tomorrow's thoughts.
+Take a slow breath, relax your shoulders, and give yourself permission to rest.
+</p>
+<button onclick="speakReminder()">Listen to My Reminder</button>
+<button onclick="stopVoice()">Stop Voice</button>
+</section>
+
+</main>
+
+<footer>Your Mind Has Its Own Universe ✨</footer>
+
+<script>
+const dateInput=document.getElementById("sleepDate");
+dateInput.value=new Date().toISOString().split("T")[0];
+
+function getSleeps(){
+try{
+return JSON.parse(localStorage.getItem("oh_sleeps"))||[];
+}catch(error){
+return [];
+}
+}
+
+function saveSleep(){
+const date=document.getElementById("sleepDate").value;
+const bed=document.getElementById("bedtime").value;
+const wake=document.getElementById("waketime").value;
+const quality=document.getElementById("quality").value;
+const note=document.getElementById("sleepNote").value.trim();
+
+if(!date||!bed||!wake||!quality){
+alert("Please complete the date, sleep time, wake time and sleep quality.");
+return;
+}
+
+const start=new Date("2000-01-01T"+bed);
+let end=new Date("2000-01-01T"+wake);
+
+if(end<=start){
+end.setDate(end.getDate()+1);
+}
+
+const hours=(end-start)/3600000;
+
+const record={
+id:Date.now(),
+date:date,
+bedtime:bed,
+waketime:wake,
+hours:Number(hours.toFixed(1)),
+quality:quality,
+note:note
+};
+
+const sleeps=getSleeps();
+sleeps.unshift(record);
+
+localStorage.setItem("oh_sleeps",JSON.stringify(sleeps));
+
+document.getElementById("sleepResult").textContent=
+"Your sleep duration: "+record.hours+" hours";
+
+document.getElementById("sleepNote").value="";
+document.getElementById("quality").value="";
+
+showHistory();
+}
+
+function showHistory(){
+const history=document.getElementById("sleepHistory");
+const sleeps=getSleeps();
+
+if(!sleeps.length){
+history.textContent="Your sleep records will appear here.";
+return;
+}
+
+history.innerHTML=sleeps.map(item=>`
+<div class="entry">
+<strong>${escapeHTML(item.date)}</strong><br>
+Sleep: ${escapeHTML(item.bedtime)}<br>
+Wake up: ${escapeHTML(item.waketime)}<br>
+Duration: <strong>${Number(item.hours).toFixed(1)} hours</strong><br>
+Quality: ${escapeHTML(item.quality)}<br>
+${item.note?"Feeling: "+escapeHTML(item.note):""}
+<br>
+<button onclick="deleteSleep(${Number(item.id)})">Delete Record</button>
+</div>
+`).join("");
+}
+
+function deleteSleep(id){
+if(!confirm("Delete this sleep record?"))return;
+
+const updated=getSleeps().filter(item=>item.id!==id);
+localStorage.setItem("oh_sleeps",JSON.stringify(updated));
+showHistory();
+}
+
+function escapeHTML(value){
+return String(value).replace(/[&<>"']/g,char=>({
+"&":"&amp;",
+"<":"&lt;",
+">":"&gt;",
+'"':"&quot;",
+"'":"&#39;"
+}[char]));
+}
+
+function speakReminder(){
+if(!("speechSynthesis" in window)){
+alert("Voice is not supported in this browser.");
+return;
+}
+
+speechSynthesis.cancel();
+const message=new SpeechSynthesisUtterance(
+"You are doing your best. You deserve peaceful rest. Let go of today's worries. Tomorrow is another beautiful opportunity."
+);
+message.lang="en-US";
+message.rate=.85;
+speechSynthesis.speak(message);
+}
+
+function stopVoice(){
+if("speechSynthesis" in window)speechSynthesis.cancel();
+}
+
+showHistory();
+</script>
+
+</body>
+</html>

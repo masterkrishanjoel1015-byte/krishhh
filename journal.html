@@ -1,0 +1,393 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Royal Journal | Overthinking Helper</title>
+
+<style>
+*{margin:0;padding:0;box-sizing:border-box}
+:root{--gold:#ffdc91;--blue:#75d9ff;--purple:#c5a1ff}
+
+body{
+min-height:100vh;
+font-family:Georgia,serif;
+color:white;
+padding:20px;
+background:
+radial-gradient(ellipse at 15% 20%,#49316f 0%,transparent 40%),
+radial-gradient(ellipse at 85% 75%,#064c54 0%,transparent 40%),
+linear-gradient(135deg,#050a25,#11133d,#071b36);
+overflow-x:hidden
+}
+
+body:before{
+content:"";
+position:fixed;
+inset:0;
+pointer-events:none;
+background-image:
+radial-gradient(2px 2px at 10% 20%,white 90%,transparent),
+radial-gradient(2px 2px at 80% 30%,#ffe4a0 90%,transparent),
+radial-gradient(2px 2px at 60% 80%,white 90%,transparent),
+radial-gradient(3px 3px at 30% 70%,#a9dcff 90%,transparent);
+background-size:190px 190px;
+animation:stars 15s linear infinite
+}
+
+@keyframes stars{to{transform:translateY(-100px)}}
+
+.moon{
+position:fixed;
+top:6%;
+right:8%;
+width:85px;
+height:85px;
+border-radius:50%;
+background:radial-gradient(circle at 35% 35%,#fffef0,#ffe3a0 60%,#d99c44);
+box-shadow:0 0 35px #ffdf9a,0 0 75px #b58aff;
+pointer-events:none
+}
+
+.butterfly{
+position:fixed;
+color:var(--gold);
+font-size:26px;
+text-shadow:0 0 15px #ffda8c;
+animation:fly 12s ease-in-out infinite;
+pointer-events:none
+}
+.b1{top:25%;left:5%}
+.b2{top:75%;right:6%;animation-delay:3s}
+.b3{top:48%;left:90%;animation-delay:6s}
+
+@keyframes fly{
+0%,100%{transform:translate(0,0) rotate(-15deg)}
+50%{transform:translate(30px,-40px) rotate(20deg)}
+}
+
+header{
+position:relative;
+z-index:2;
+max-width:1050px;
+margin:auto;
+display:flex;
+justify-content:space-between;
+align-items:center;
+gap:15px;
+flex-wrap:wrap
+}
+
+.brand{font-size:21px;color:var(--gold);text-shadow:0 0 15px #ffda8c}
+nav a{color:#dedcff;text-decoration:none;margin-left:13px;font-size:14px}
+nav a:hover{color:var(--gold)}
+
+.container{position:relative;z-index:2;max-width:850px;margin:35px auto}
+
+.hero{text-align:center;margin-bottom:25px}
+.crown{font-size:48px;color:var(--gold);text-shadow:0 0 20px #ffdc91}
+h1{font-size:32px;color:var(--gold);margin:8px 0;text-shadow:0 0 15px rgba(255,215,140,.65)}
+.hero p{color:#d9d7ff;font-size:14px;line-height:1.7}
+
+.card{
+padding:25px;
+margin-bottom:22px;
+border:1px solid rgba(255,220,145,.55);
+border-radius:23px;
+background:linear-gradient(145deg,rgba(31,39,83,.85),rgba(13,45,65,.82),rgba(57,34,83,.83));
+backdrop-filter:blur(18px);
+box-shadow:0 0 25px rgba(255,207,117,.13),0 0 50px rgba(126,126,255,.18)
+}
+
+h2{color:var(--gold);font-size:21px;margin-bottom:18px}
+
+label{display:block;color:#ffe3a9;font-size:14px;margin:14px 0 8px}
+
+input,textarea{
+width:100%;
+padding:13px;
+border-radius:13px;
+border:1px solid rgba(255,220,145,.55);
+background:rgba(5,12,38,.7);
+color:white;
+font-family:Georgia,serif;
+font-size:15px;
+outline:none
+}
+
+input:focus,textarea:focus{border-color:var(--blue);box-shadow:0 0 15px rgba(117,217,255,.3)}
+input::placeholder,textarea::placeholder{color:#aaaac5}
+textarea{min-height:180px;resize:vertical;line-height:1.7}
+
+.primary-btn{
+width:100%;
+padding:15px;
+margin-top:17px;
+border:none;
+border-radius:30px;
+background:linear-gradient(100deg,#ffe5a5,#e8bd66,#fff1c8);
+color:#19203e;
+font-size:16px;
+font-weight:bold;
+cursor:pointer;
+transition:.3s
+}
+
+.primary-btn:hover{transform:translateY(-3px);box-shadow:0 0 25px rgba(255,220,145,.6)}
+
+.status{text-align:center;color:#a9ffd5;margin-top:13px;min-height:20px}
+
+.search{margin-bottom:17px}
+
+.entry{
+padding:18px;
+margin:13px 0;
+border-radius:16px;
+background:rgba(5,12,38,.58);
+border:1px solid rgba(197,161,255,.3);
+line-height:1.7;
+overflow-wrap:anywhere
+}
+
+.entry h3{color:var(--gold);margin-bottom:7px;font-size:18px}
+.entry-date{color:#b8c8ff;font-size:12px;margin-bottom:10px}
+.entry-content{white-space:pre-wrap;color:#f1edff;font-size:14px}
+
+.actions{display:flex;gap:9px;flex-wrap:wrap;margin-top:13px}
+
+.small-btn{
+padding:9px 14px;
+border-radius:10px;
+color:white;
+background:rgba(111,107,180,.35);
+border:1px solid rgba(197,161,255,.55);
+cursor:pointer
+}
+
+.delete-btn{background:rgba(155,66,98,.3);border-color:rgba(255,150,180,.4)}
+.empty{text-align:center;color:#c8c5df;font-size:14px;padding:15px}
+
+.footer{text-align:center;color:#bdbbd8;font-size:12px;margin:25px 0}
+
+@media(max-width:550px){
+body{padding:13px}
+h1{font-size:26px}
+.card{padding:18px}
+.moon{width:65px;height:65px}
+nav a{margin-left:7px}
+}
+</style>
+</head>
+
+<body>
+
+<div class="moon"></div>
+<div class="butterfly b1">✧</div>
+<div class="butterfly b2">✦</div>
+<div class="butterfly b3">✧</div>
+
+<header>
+<div class="brand">♛ Overthinking Helper</div>
+<nav>
+<a href="index.html">Home</a>
+<a href="dashboard.html">Dashboard</a>
+<a href="mood.html">Mood</a>
+<a href="history.html">History</a>
+</nav>
+</header>
+
+<main class="container">
+
+<section class="hero">
+<div class="crown">♛</div>
+<h1>Your Royal Secret Diary</h1>
+<p>
+A peaceful place for your thoughts, dreams and feelings.<br>
+Write freely. Your feelings deserve to be heard. 💙
+</p>
+</section>
+
+<section class="card">
+<h2>✧ Write Your Heart Out</h2>
+
+<form id="journalForm">
+<input type="hidden" id="editId">
+
+<label for="journalDate">Date</label>
+<input type="date" id="journalDate" required>
+
+<label for="journalTitle">Journal Title</label>
+<input type="text" id="journalTitle" placeholder="Give your thoughts a title..." required>
+
+<label for="journalText">Your Thoughts</label>
+<textarea id="journalText" placeholder="Dear diary, today I feel..." required></textarea>
+
+<button type="submit" class="primary-btn" id="saveBtn">Save My Journal ✨</button>
+<div class="status" id="status"></div>
+</form>
+</section>
+
+<section class="card">
+<h2>✧ My Journal Memories</h2>
+<input type="search" id="searchInput" class="search" placeholder="Search your journal...">
+<div id="journalList"></div>
+</section>
+
+<div class="footer">
+Your Mind Has Its Own Universe · Every thought has a place. 💜
+</div>
+
+</main>
+
+<script>
+const form=document.getElementById("journalForm");
+const dateInput=document.getElementById("journalDate");
+const titleInput=document.getElementById("journalTitle");
+const textInput=document.getElementById("journalText");
+const editId=document.getElementById("editId");
+const statusBox=document.getElementById("status");
+const list=document.getElementById("journalList");
+const searchInput=document.getElementById("searchInput");
+
+let journals=JSON.parse(localStorage.getItem("oh_journals"))||[];
+
+dateInput.value=new Date().toISOString().split("T")[0];
+
+function saveJournals(){
+localStorage.setItem("oh_journals",JSON.stringify(journals));
+}
+
+form.addEventListener("submit",function(e){
+e.preventDefault();
+
+const title=titleInput.value.trim();
+const content=textInput.value.trim();
+
+if(!title||!content){
+statusBox.textContent="Please complete your journal.";
+return;
+}
+
+if(editId.value){
+const index=journals.findIndex(j=>String(j.id)===editId.value);
+if(index!==-1){
+journals[index].date=dateInput.value;
+journals[index].title=title;
+journals[index].content=content;
+}
+statusBox.textContent="Your journal has been updated. ✨";
+}else{
+journals.push({
+id:Date.now(),
+date:dateInput.value,
+title:title,
+content:content
+});
+statusBox.textContent="Your journal has been saved. ✨";
+}
+
+saveJournals();
+form.reset();
+editId.value="";
+dateInput.value=new Date().toISOString().split("T")[0];
+document.getElementById("saveBtn").textContent="Save My Journal ✨";
+showJournals();
+});
+
+function editJournal(id){
+const item=journals.find(j=>String(j.id)===String(id));
+if(!item)return;
+
+editId.value=item.id;
+dateInput.value=item.date;
+titleInput.value=item.title;
+textInput.value=item.content;
+document.getElementById("saveBtn").textContent="Update My Journal ✨";
+
+window.scrollTo({top:0,behavior:"smooth"});
+}
+
+function deleteJournal(id){
+if(!confirm("Are you sure you want to delete this journal?"))return;
+
+journals=journals.filter(j=>String(j.id)!==String(id));
+saveJournals();
+showJournals();
+}
+
+function speakJournal(id){
+const item=journals.find(j=>String(j.id)===String(id));
+if(!item)return;
+
+if(!("speechSynthesis" in window)){
+alert("Voice reading is not supported in this browser.");
+return;
+}
+
+speechSynthesis.cancel();
+const speech=new SpeechSynthesisUtterance(item.title+". "+item.content);
+speech.lang="en-US";
+speechSynthesis.speak(speech);
+}
+
+function showJournals(){
+const search=searchInput.value.toLowerCase();
+
+const filtered=journals.slice().reverse().filter(item=>
+(item.title||"").toLowerCase().includes(search)||
+(item.content||"").toLowerCase().includes(search)
+);
+
+list.innerHTML="";
+
+if(filtered.length===0){
+list.innerHTML='<p class="empty">No journal entries found. Your diary is waiting for your first story.</p>';
+return;
+}
+
+filtered.forEach(item=>{
+const div=document.createElement("div");
+div.className="entry";
+
+const heading=document.createElement("h3");
+heading.textContent=item.title;
+
+const date=document.createElement("div");
+date.className="entry-date";
+date.textContent=item.date;
+
+const content=document.createElement("div");
+content.className="entry-content";
+content.textContent=item.content;
+
+const actions=document.createElement("div");
+actions.className="actions";
+
+const edit=document.createElement("button");
+edit.className="small-btn";
+edit.textContent="Edit";
+edit.addEventListener("click",()=>editJournal(item.id));
+
+const speak=document.createElement("button");
+speak.className="small-btn";
+speak.textContent="Listen";
+speak.addEventListener("click",()=>speakJournal(item.id));
+
+const remove=document.createElement("button");
+remove.className="small-btn delete-btn";
+remove.textContent="Delete";
+remove.addEventListener("click",()=>deleteJournal(item.id));
+
+actions.append(edit,speak,remove);
+div.append(heading,date,content,actions);
+list.appendChild(div);
+});
+}
+
+searchInput.addEventListener("input",showJournals);
+showJournals();
+</script>
+
+</body>
+</html>

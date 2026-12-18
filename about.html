@@ -1,0 +1,334 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>About | Overthinking Helper</title>
+
+<style>
+*{margin:0;padding:0;box-sizing:border-box}
+
+:root{
+--gold:#ffd978;
+--blue:#75d9ff;
+--purple:#bd9bff;
+}
+
+body{
+min-height:100vh;
+font-family:Georgia,serif;
+color:white;
+padding:22px;
+overflow-x:hidden;
+background:
+radial-gradient(ellipse at 15% 15%,#49316d,transparent 40%),
+radial-gradient(ellipse at 85% 75%,#07515b,transparent 40%),
+linear-gradient(135deg,#080d2c,#19113d,#071b36);
+}
+
+body:before{
+content:"";
+position:fixed;
+inset:0;
+z-index:-1;
+pointer-events:none;
+background-image:
+radial-gradient(2px 2px at 15% 25%,white,transparent),
+radial-gradient(2px 2px at 70% 15%,#ffe6a3,transparent),
+radial-gradient(2px 2px at 85% 65%,white,transparent),
+radial-gradient(2px 2px at 35% 80%,#b9a0ff,transparent);
+background-size:180px 180px;
+animation:stars 12s linear infinite;
+}
+
+@keyframes stars{
+from{transform:translateY(0)}
+to{transform:translateY(-180px)}
+}
+
+.moon{
+position:fixed;
+top:40px;
+right:8%;
+width:80px;
+height:80px;
+border-radius:50%;
+background:radial-gradient(circle at 35% 35%,#fff8d9,#e8c66c);
+box-shadow:0 0 35px #ffe49b,0 0 90px #d6b5ff;
+}
+
+.butterfly{
+position:fixed;
+font-size:25px;
+color:var(--gold);
+text-shadow:0 0 15px var(--gold);
+pointer-events:none;
+animation:fly 14s linear infinite;
+}
+
+.b1{top:25%;left:-30px}
+.b2{top:70%;left:-30px;animation-delay:6s}
+
+@keyframes fly{
+0%{transform:translateX(0) translateY(0)}
+50%{transform:translateX(55vw) translateY(-45px) rotate(20deg)}
+100%{transform:translateX(110vw) translateY(15px) rotate(-15deg)}
+}
+
+header{
+max-width:950px;
+margin:0 auto 30px;
+display:flex;
+justify-content:space-between;
+gap:15px;
+flex-wrap:wrap;
+}
+
+header a{
+color:var(--gold);
+text-decoration:none;
+border:1px solid var(--gold);
+padding:10px 17px;
+border-radius:25px;
+}
+
+.hero{
+text-align:center;
+padding:35px 15px;
+max-width:850px;
+margin:auto;
+}
+
+h1{
+color:var(--gold);
+font-size:clamp(32px,6vw,50px);
+text-shadow:0 0 20px #e4bd6b;
+margin-bottom:15px;
+}
+
+.hero p{
+color:#e4ddff;
+font-size:18px;
+line-height:1.8;
+}
+
+.container{max-width:900px;margin:auto}
+
+.card{
+background:rgba(255,255,255,.09);
+border:1px solid rgba(255,217,120,.45);
+border-radius:25px;
+padding:25px;
+margin-bottom:22px;
+backdrop-filter:blur(15px);
+box-shadow:0 0 30px rgba(121,104,255,.16);
+}
+
+.card h2{
+color:var(--gold);
+margin-bottom:16px;
+}
+
+.card p,.card li{
+color:#e6ddff;
+line-height:1.9;
+}
+
+.card ul{
+padding-left:22px;
+}
+
+.feature-grid{
+display:grid;
+grid-template-columns:repeat(auto-fit,minmax(200px,1fr));
+gap:13px;
+margin-top:15px;
+}
+
+.feature{
+background:rgba(255,255,255,.07);
+border:1px solid rgba(255,217,120,.25);
+border-radius:15px;
+padding:17px;
+line-height:1.6;
+}
+
+.feature strong{
+color:var(--gold);
+display:block;
+margin-bottom:5px;
+}
+
+.quote{
+text-align:center;
+font-size:21px;
+color:var(--gold);
+line-height:1.8;
+font-style:italic;
+}
+
+button{
+padding:13px 22px;
+border-radius:25px;
+border:1px solid #ffe29b;
+background:linear-gradient(120deg,#9b75dc,#246b80,#b88a36);
+color:white;
+font-size:15px;
+cursor:pointer;
+margin-top:18px;
+}
+
+footer{
+text-align:center;
+color:#c9c4e8;
+padding:25px 0;
+}
+
+@media(max-width:500px){
+body{padding:14px}
+.card{padding:19px}
+.moon{width:55px;height:55px;right:5%;top:100px}
+}
+</style>
+</head>
+
+<body>
+
+<div class="moon"></div>
+<div class="butterfly b1">✧</div>
+<div class="butterfly b2">✦</div>
+
+<header>
+<a href="dashboard.html">← Dashboard</a>
+<a href="index.html">Home</a>
+</header>
+
+<section class="hero">
+<h1>About Our Universe</h1>
+<p>
+OVERTHINKING HELPER<br>
+Your Mind Has Its Own Universe
+</p>
+</section>
+
+<main class="container">
+
+<section class="card">
+<h2>Welcome to Your Peaceful Universe</h2>
+<p>
+Overthinking Helper is a mental wellness support website designed to encourage
+self-reflection, emotional awareness and positive daily habits.
+</p>
+<p style="margin-top:12px">
+Sometimes our minds become full of thoughts, worries and questions.
+This platform provides a peaceful space where users can record their feelings,
+reflect on their thoughts and practise simple relaxation activities.
+</p>
+</section>
+
+<section class="card">
+<h2>Our Project Vision</h2>
+<p>
+Our vision is to create a friendly digital space where people can understand
+their emotions, take care of their wellbeing and develop healthier daily routines.
+</p>
+</section>
+
+<section class="card">
+<h2>Project Objectives</h2>
+<ul>
+<li>Encourage users to understand and record their emotions.</li>
+<li>Provide a daily journal for personal reflection.</li>
+<li>Help users monitor their sleep habits.</li>
+<li>Introduce simple breathing and relaxation exercises.</li>
+<li>Provide positive motivation and supportive messages.</li>
+<li>Encourage users to build healthy daily habits.</li>
+</ul>
+</section>
+
+<section class="card">
+<h2>Explore Our Features</h2>
+
+<div class="feature-grid">
+<div class="feature">
+<strong>Mood Tracker</strong>
+Record your daily feelings and emotions.
+</div>
+
+<div class="feature">
+<strong>Daily Journal</strong>
+Write down your thoughts and experiences.
+</div>
+
+<div class="feature">
+<strong>Sleep Tracker</strong>
+Record your sleeping and waking times.
+</div>
+
+<div class="feature">
+<strong>Breathing Sanctuary</strong>
+Practise guided breathing exercises.
+</div>
+
+<div class="feature">
+<strong>AI Companion</strong>
+Explore supportive AI-style conversations.
+</div>
+
+<div class="feature">
+<strong>Notifications</strong>
+Keep track of reminders and updates.
+</div>
+
+<div class="feature">
+<strong>Goals & Progress</strong>
+Build positive habits and monitor progress.
+</div>
+
+<div class="feature">
+<strong>Daily Motivation</strong>
+Find encouragement for your journey.
+</div>
+</div>
+</section>
+
+<section class="card">
+<h2>Technologies Used</h2>
+<ul>
+<li>HTML – Website structure.</li>
+<li>CSS – Design, layout and animations.</li>
+<li>JavaScript – Interactive features and functions.</li>
+<li>LocalStorage – Saving project data in the browser.</li>
+</ul>
+<p style="margin-top:12px">
+This is an educational web application prototype.
+Its LocalStorage data is stored in the user's browser.
+</p>
+</section>
+
+<section class="card">
+<h2>Our Message</h2>
+<p class="quote">
+"Your thoughts do not define your entire universe.
+You deserve peace, patience and kindness."
+</p>
+</section>
+
+<section class="card" style="text-align:center">
+<h2>Thank You for Visiting</h2>
+<p>
+Every small step matters. Be proud of yourself for trying.
+Your peaceful universe is always worth exploring.
+</p>
+<button onclick="location.href='index.html'">Return to Home</button>
+</section>
+
+</main>
+
+<footer>
+Your Mind Has Its Own Universe
+</footer>
+
+</body>
+</html>

@@ -1,0 +1,474 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Royal Mood Garden | Overthinking Helper</title>
+
+<style>
+*{margin:0;padding:0;box-sizing:border-box}
+
+:root{
+--gold:#ffdc91;
+--blue:#75d9ff;
+--purple:#c5a1ff;
+}
+
+body{
+min-height:100vh;
+font-family:Georgia,serif;
+color:white;
+padding:20px;
+background:
+radial-gradient(ellipse at 15% 20%,#49316f 0%,transparent 40%),
+radial-gradient(ellipse at 85% 75%,#064c54 0%,transparent 40%),
+linear-gradient(135deg,#050a25,#11133d,#071b36);
+overflow-x:hidden;
+}
+
+body:before{
+content:"";
+position:fixed;
+inset:0;
+pointer-events:none;
+background-image:
+radial-gradient(2px 2px at 10% 20%,white 90%,transparent),
+radial-gradient(2px 2px at 80% 30%,#ffe4a0 90%,transparent),
+radial-gradient(2px 2px at 60% 80%,white 90%,transparent),
+radial-gradient(3px 3px at 30% 70%,#a9dcff 90%,transparent);
+background-size:190px 190px;
+animation:stars 15s linear infinite;
+}
+
+@keyframes stars{
+to{transform:translateY(-100px)}
+}
+
+.moon{
+position:fixed;
+top:6%;
+right:8%;
+width:85px;
+height:85px;
+border-radius:50%;
+background:radial-gradient(circle at 35% 35%,#fffef0,#ffe3a0 60%,#d99c44);
+box-shadow:0 0 35px #ffdf9a,0 0 75px #b58aff;
+pointer-events:none;
+}
+
+.butterfly{
+position:fixed;
+color:var(--gold);
+font-size:26px;
+text-shadow:0 0 15px #ffda8c;
+animation:fly 12s ease-in-out infinite;
+pointer-events:none;
+}
+
+.b1{top:25%;left:5%}
+.b2{top:75%;right:6%;animation-delay:3s}
+.b3{top:48%;left:90%;animation-delay:6s}
+
+@keyframes fly{
+0%,100%{transform:translate(0,0) rotate(-15deg)}
+50%{transform:translate(30px,-40px) rotate(20deg)}
+}
+
+header{
+position:relative;
+z-index:2;
+max-width:1050px;
+margin:auto;
+display:flex;
+justify-content:space-between;
+align-items:center;
+gap:15px;
+flex-wrap:wrap;
+}
+
+.brand{
+font-size:21px;
+color:var(--gold);
+text-shadow:0 0 15px #ffda8c;
+}
+
+nav a{
+color:#dedcff;
+text-decoration:none;
+margin-left:13px;
+font-size:14px;
+}
+
+nav a:hover{color:var(--gold)}
+
+.container{
+position:relative;
+z-index:2;
+max-width:850px;
+margin:35px auto;
+}
+
+.hero{
+text-align:center;
+margin-bottom:25px;
+}
+
+.crown{
+font-size:48px;
+color:var(--gold);
+text-shadow:0 0 20px #ffdc91;
+}
+
+h1{
+font-size:32px;
+color:var(--gold);
+margin:8px 0;
+text-shadow:0 0 15px rgba(255,215,140,.65);
+}
+
+.hero p{
+color:#d9d7ff;
+font-size:14px;
+line-height:1.7;
+}
+
+.card{
+padding:25px;
+margin-bottom:22px;
+border:1px solid rgba(255,220,145,.55);
+border-radius:23px;
+background:linear-gradient(145deg,
+rgba(31,39,83,.85),
+rgba(13,45,65,.82),
+rgba(57,34,83,.83));
+backdrop-filter:blur(18px);
+box-shadow:0 0 25px rgba(255,207,117,.13),
+0 0 50px rgba(126,126,255,.18);
+}
+
+h2{
+color:var(--gold);
+font-size:21px;
+margin-bottom:18px;
+}
+
+.date{
+width:100%;
+padding:12px;
+border-radius:12px;
+border:1px solid var(--gold);
+background:#151d45;
+color:white;
+font-size:15px;
+margin-bottom:20px;
+}
+
+.mood-grid{
+display:grid;
+grid-template-columns:repeat(3,1fr);
+gap:13px;
+}
+
+.mood-option{
+padding:18px 8px;
+border:1px solid rgba(197,161,255,.4);
+border-radius:17px;
+background:rgba(8,20,53,.65);
+color:white;
+font-family:Georgia,serif;
+cursor:pointer;
+transition:.3s;
+}
+
+.mood-option:hover{
+transform:translateY(-5px);
+border-color:var(--gold);
+box-shadow:0 0 20px rgba(255,220,145,.3);
+}
+
+.mood-option.selected{
+border:2px solid var(--gold);
+background:rgba(113,85,154,.55);
+box-shadow:0 0 22px rgba(255,220,145,.4);
+}
+
+.mood-symbol{
+display:block;
+font-size:29px;
+margin-bottom:8px;
+}
+
+.mood-name{
+font-size:14px;
+}
+
+textarea{
+width:100%;
+min-height:120px;
+padding:14px;
+border-radius:14px;
+border:1px solid rgba(255,220,145,.55);
+background:rgba(5,12,38,.7);
+color:white;
+font-family:Georgia,serif;
+font-size:14px;
+resize:vertical;
+outline:none;
+}
+
+textarea::placeholder{color:#aaaac5}
+
+textarea:focus{
+border-color:var(--blue);
+box-shadow:0 0 15px rgba(117,217,255,.3);
+}
+
+.save-btn{
+width:100%;
+padding:15px;
+margin-top:17px;
+border:none;
+border-radius:30px;
+background:linear-gradient(100deg,#ffe5a5,#e8bd66,#fff1c8);
+color:#19203e;
+font-size:16px;
+font-weight:bold;
+cursor:pointer;
+transition:.3s;
+}
+
+.save-btn:hover{
+transform:translateY(-3px);
+box-shadow:0 0 25px rgba(255,220,145,.6);
+}
+
+.status{
+text-align:center;
+color:#a9ffd5;
+margin-top:13px;
+min-height:20px;
+}
+
+.history-item{
+padding:15px;
+margin:12px 0;
+border-radius:14px;
+background:rgba(5,12,38,.55);
+border:1px solid rgba(197,161,255,.3);
+line-height:1.7;
+overflow-wrap:anywhere;
+}
+
+.history-item strong{color:var(--gold)}
+
+.empty{
+color:#c8c5df;
+text-align:center;
+font-size:14px;
+}
+
+.footer{
+text-align:center;
+color:#bdbbd8;
+font-size:12px;
+margin:25px 0;
+}
+
+@media(max-width:550px){
+body{padding:13px}
+h1{font-size:26px}
+.card{padding:18px}
+.mood-grid{grid-template-columns:repeat(2,1fr)}
+.moon{width:65px;height:65px}
+nav a{margin-left:7px}
+}
+</style>
+</head>
+
+<body>
+
+<div class="moon"></div>
+<div class="butterfly b1">✧</div>
+<div class="butterfly b2">✦</div>
+<div class="butterfly b3">✧</div>
+
+<header>
+<div class="brand">♛ Overthinking Helper</div>
+<nav>
+<a href="index.html">Home</a>
+<a href="dashboard.html">Dashboard</a>
+<a href="journal.html">Journal</a>
+<a href="history.html">History</a>
+</nav>
+</header>
+
+<main class="container">
+
+<section class="hero">
+<div class="crown">♛</div>
+<h1>Your Royal Mood Garden</h1>
+<p>
+Every emotion deserves a place to bloom.<br>
+Take a moment to understand how you feel today. 💙
+</p>
+</section>
+
+<section class="card">
+<h2>✧ How are you feeling today?</h2>
+
+<input type="date" class="date" id="moodDate">
+
+<div class="mood-grid" id="moodGrid">
+
+<button class="mood-option" data-mood="Happy">
+<span class="mood-symbol">☀</span>
+<span class="mood-name">Happy</span>
+</button>
+
+<button class="mood-option" data-mood="Sad">
+<span class="mood-symbol">☁</span>
+<span class="mood-name">Sad</span>
+</button>
+
+<button class="mood-option" data-mood="Anxious">
+<span class="mood-symbol">✧</span>
+<span class="mood-name">Anxious</span>
+</button>
+
+<button class="mood-option" data-mood="Angry">
+<span class="mood-symbol">❋</span>
+<span class="mood-name">Angry</span>
+</button>
+
+<button class="mood-option" data-mood="Calm">
+<span class="mood-symbol">❀</span>
+<span class="mood-name">Calm</span>
+</button>
+
+<button class="mood-option" data-mood="Tired">
+<span class="mood-symbol">☾</span>
+<span class="mood-name">Tired</span>
+</button>
+
+<button class="mood-option" data-mood="Excited">
+<span class="mood-symbol">✦</span>
+<span class="mood-name">Excited</span>
+</button>
+
+<button class="mood-option" data-mood="Lonely">
+<span class="mood-symbol">☽</span>
+<span class="mood-name">Lonely</span>
+</button>
+
+<button class="mood-option" data-mood="Confused">
+<span class="mood-symbol">◇</span>
+<span class="mood-name">Confused</span>
+</button>
+
+</div>
+</section>
+
+<section class="card">
+<h2>✧ Tell us more about your feelings</h2>
+
+<textarea id="moodNote"
+placeholder="Write anything on your mind. You are free to express yourself..."></textarea>
+
+<button class="save-btn" id="saveMood">
+Save My Mood ✨
+</button>
+
+<div class="status" id="status"></div>
+</section>
+
+<section class="card">
+<h2>✧ Your Recent Mood Memories</h2>
+<div id="moodHistory">
+<p class="empty">Your mood memories will appear here.</p>
+</div>
+</section>
+
+<div class="footer">
+Your Mind Has Its Own Universe · Be gentle with yourself. 💙
+</div>
+
+</main>
+
+<script>
+const moodGrid=document.getElementById("moodGrid");
+const moodDate=document.getElementById("moodDate");
+const moodNote=document.getElementById("moodNote");
+const statusBox=document.getElementById("status");
+const moodHistory=document.getElementById("moodHistory");
+
+let selectedMood="";
+let moods=JSON.parse(localStorage.getItem("oh_moods"))||[];
+
+moodDate.value=new Date().toISOString().split("T")[0];
+
+document.querySelectorAll(".mood-option").forEach(button=>{
+button.addEventListener("click",()=>{
+document.querySelectorAll(".mood-option").forEach(b=>b.classList.remove("selected"));
+button.classList.add("selected");
+selectedMood=button.dataset.mood;
+});
+});
+
+document.getElementById("saveMood").addEventListener("click",()=>{
+if(!selectedMood){
+statusBox.style.color="#ffd0d0";
+statusBox.textContent="Please select your mood first.";
+return;
+}
+
+const entry={
+id:Date.now(),
+mood:selectedMood,
+date:moodDate.value,
+note:moodNote.value.trim(),
+createdAt:new Date().toISOString()
+};
+
+moods.push(entry);
+localStorage.setItem("oh_moods",JSON.stringify(moods));
+
+statusBox.style.color="#a9ffd5";
+statusBox.textContent="Your mood has been saved successfully. ✨";
+
+selectedMood="";
+moodNote.value="";
+document.querySelectorAll(".mood-option").forEach(b=>b.classList.remove("selected"));
+
+showHistory();
+});
+
+function showHistory(){
+if(moods.length===0){
+moodHistory.innerHTML='<p class="empty">Your mood memories will appear here.</p>';
+return;
+}
+
+moodHistory.innerHTML="";
+
+moods.slice().reverse().slice(0,10).forEach(item=>{
+const div=document.createElement("div");
+div.className="history-item";
+
+const heading=document.createElement("strong");
+heading.textContent=item.mood+" — "+item.date;
+
+const note=document.createElement("p");
+note.textContent=item.note||"No additional note.";
+
+div.appendChild(heading);
+div.appendChild(note);
+moodHistory.appendChild(div);
+});
+}
+
+showHistory();
+</script>
+
+</body>
+</html>

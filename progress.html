@@ -1,0 +1,177 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Progress Report | Overthinking Helper</title>
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+body{
+ min-height:100vh;padding:20px;font-family:Arial,sans-serif;color:white;
+ background:radial-gradient(circle at 15% 15%,#56328b,transparent 38%),
+ radial-gradient(circle at 85% 75%,#075d70,transparent 40%),
+ linear-gradient(135deg,#030b29,#171044,#061b40);
+}
+body:before{
+ content:"";position:fixed;inset:0;pointer-events:none;
+ background-image:radial-gradient(2px 2px at 20% 30%,white,transparent),
+ radial-gradient(2px 2px at 70% 60%,#ffe5a0,transparent);
+ background-size:150px 150px;animation:stars 15s linear infinite;
+}
+@keyframes stars{to{background-position:150px 150px}}
+header,main{position:relative;z-index:1}
+header{
+ max-width:950px;margin:0 auto 20px;display:flex;
+ justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap
+}
+header h2{color:#ffe4a0}
+a{color:white;text-decoration:none;border:1px solid #d8b45c;
+ padding:10px 15px;border-radius:20px;background:#ffffff12}
+main{
+ max-width:950px;margin:auto;padding:22px;border:1px solid #d8b45c;
+ border-radius:22px;background:#101b46df;backdrop-filter:blur(12px);
+ box-shadow:0 0 30px #8059df55
+}
+h1{text-align:center;color:#ffe5a2;margin-bottom:8px}
+.subtitle{text-align:center;color:#d0d9ff;margin-bottom:22px}
+h3{color:#ffe5a2;margin:22px 0 12px}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:12px}
+.card{
+ padding:20px;text-align:center;border:1px solid #a58ce3;
+ border-radius:16px;background:#ffffff10
+}
+.number{font-size:32px;color:#ffe5a2;font-weight:bold;margin:10px}
+.card p{color:#d3dcff}
+.panel{
+ padding:17px;border:1px solid #7770c4;border-radius:15px;
+ background:#ffffff0d;margin-top:12px;line-height:1.7
+}
+.bar{height:13px;background:#ffffff20;border-radius:20px;overflow:hidden;margin:8px 0 15px}
+.fill{height:100%;background:linear-gradient(90deg,#37d6bd,#e8c16b);width:0}
+button{
+ padding:12px 16px;border-radius:12px;border:1px solid #f0d17e;
+ background:linear-gradient(135deg,#6845ac,#087b83);
+ color:white;font-weight:bold;cursor:pointer;margin-top:15px
+}
+.note{color:#cdd7ff;font-size:13px;margin-top:15px;line-height:1.6}
+</style>
+</head>
+<body>
+
+<header>
+ <h2>🌌 Overthinking Helper</h2>
+ <a href="dashboard.html">← Dashboard</a>
+</header>
+
+<main>
+ <h1>🌟 My Progress Report</h1>
+ <p class="subtitle">Every small step is part of your journey. Celebrate your progress. 💜</p>
+
+ <div class="grid">
+  <div class="card">
+   <div>😊</div><div class="number" id="moodCount">0</div>
+   <p>Mood Records</p>
+  </div>
+  <div class="card">
+   <div>📖</div><div class="number" id="journalCount">0</div>
+   <p>Journal Entries</p>
+  </div>
+  <div class="card">
+   <div>😴</div><div class="number" id="sleepCount">0</div>
+   <p>Sleep Records</p>
+  </div>
+  <div class="card">
+   <div>🎯</div><div class="number" id="goalCount">0</div>
+   <p>Completed Goals</p>
+  </div>
+ </div>
+
+ <h3>🌷 Goal Completion</h3>
+ <div class="panel">
+  <p id="goalText">0% completed</p>
+  <div class="bar"><div class="fill" id="goalBar"></div></div>
+  <p id="goalMessage">Start with one small goal today. 💜</p>
+ </div>
+
+ <h3>💖 Your Wellbeing Summary</h3>
+ <div class="panel" id="summary">
+  Your progress summary will appear here.
+ </div>
+
+ <h3>🦋 A Message for You</h3>
+ <div class="panel" id="motivation">
+  You are growing, even when you cannot see it. Keep going. ✨
+ </div>
+
+ <button onclick="refreshReport()">🔄 Refresh Report</button>
+ <button onclick="window.print()">🖨️ Print Report</button>
+
+ <p class="note">
+ This report uses records stored in this browser. It is a simple activity summary, not a medical assessment or diagnosis.
+ </p>
+</main>
+
+<script>
+function getData(key){
+ try{
+  return JSON.parse(localStorage.getItem(key)||"[]");
+ }catch(e){
+  return [];
+ }
+}
+
+function refreshReport(){
+ const moods=getData("oh_moods");
+ const journals=getData("oh_journals");
+ const sleeps=getData("oh_sleeps");
+ const goals=getData("oh_goals");
+
+ const completed=goals.filter(g=>g.done).length;
+ const percentage=goals.length?Math.round(completed/goals.length*100):0;
+
+ document.getElementById("moodCount").textContent=moods.length;
+ document.getElementById("journalCount").textContent=journals.length;
+ document.getElementById("sleepCount").textContent=sleeps.length;
+ document.getElementById("goalCount").textContent=completed;
+
+ document.getElementById("goalText").textContent=
+  percentage+"% of your goals completed";
+
+ document.getElementById("goalBar").style.width=percentage+"%";
+
+ document.getElementById("goalMessage").textContent=
+  goals.length===0
+  ?"Add your first goal to start tracking progress."
+  :completed===goals.length
+  ?"Wonderful! You completed all your saved goals. 🌟"
+  :"Keep going. Every completed goal is a little achievement. 💜";
+
+ let messages=[];
+
+ messages.push("You have recorded "+moods.length+" mood entries.");
+ messages.push("You have written "+journals.length+" journal entries.");
+ messages.push("You have saved "+sleeps.length+" sleep records.");
+ messages.push("You have completed "+completed+" out of "+goals.length+" goals.");
+
+ if(moods.length===0)messages.push("Try recording your mood today.");
+ if(journals.length===0)messages.push("Writing a few thoughts in your journal may help you reflect.");
+ if(sleeps.length===0)messages.push("Try recording your sleep to understand your routine.");
+
+ document.getElementById("summary").textContent=messages.join(" ");
+
+ const encouragement=[
+  "You are doing better than you think. Keep taking small steps. 💜",
+  "Your journey is unique. Never compare your progress with someone else's. 🌸",
+  "Rest is also progress. Give yourself time. 🦋",
+  "Every day is another opportunity to care for yourself. ✨",
+  "You deserve patience, kindness and peace. 💖"
+ ];
+ const day=Math.floor(Date.now()/86400000)%encouragement.length;
+ document.getElementById("motivation").textContent=encouragement[day];
+}
+
+refreshReport();
+</script>
+</body>
+</html>

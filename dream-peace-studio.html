@@ -1,0 +1,434 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Dream Peace Studio | Overthinking Helper</title>
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+:root{
+--gold:#ffdc91;--purple:#bba0ff;--cyan:#78e9f5;
+--glass:rgba(19,25,66,.78);--text:#f8f5ff;
+}
+body{
+font-family:Arial,sans-serif;color:var(--text);min-height:100vh;
+background:radial-gradient(ellipse at top,#30336e 0%,#15183e 45%,#080c25 100%);
+overflow-x:hidden;
+}
+body:before{
+content:"";position:fixed;inset:0;pointer-events:none;
+background-image:
+radial-gradient(2px 2px at 20% 30%,#fff 50%,transparent),
+radial-gradient(2px 2px at 70% 20%,#ffe5a5 50%,transparent),
+radial-gradient(2px 2px at 45% 80%,#fff 50%,transparent),
+radial-gradient(2px 2px at 90% 65%,#bba0ff 50%,transparent);
+background-size:180px 180px;opacity:.65;z-index:-1;
+}
+header{text-align:center;padding:35px 15px 20px}
+header h1{color:var(--gold);font-size:clamp(27px,5vw,42px);text-shadow:0 0 20px #b18cff}
+header p{margin-top:12px;color:#ddd6ff;line-height:1.7}
+nav{display:flex;justify-content:center;gap:10px;flex-wrap:wrap;padding:12px}
+nav a{color:var(--gold);text-decoration:none;border:1px solid #8875c5;padding:10px 16px;border-radius:30px;background:#ffffff10}
+.container{max-width:1050px;margin:auto;padding:15px}
+.card{
+background:var(--glass);border:1px solid #b9a1ff55;
+border-radius:20px;padding:20px;margin:15px 0;
+box-shadow:0 10px 35px #0005,0 0 18px #9174ff17;
+backdrop-filter:blur(12px)
+}
+h2{color:var(--gold);margin-bottom:13px}
+h3{color:var(--cyan);margin:13px 0 8px}
+p{line-height:1.65}
+.small{font-size:13px;color:#c9c5e6}
+label{display:block;margin:12px 0 7px;color:#e8dcff}
+input,textarea,select{
+width:100%;padding:13px;border-radius:12px;
+border:1px solid #9b88d7;background:#101637;color:white;
+font-size:15px;outline:none
+}
+textarea{min-height:95px;resize:vertical}
+button{
+border:0;border-radius:12px;padding:12px 17px;margin:6px 4px 4px 0;
+background:linear-gradient(120deg,#8264d6,#4d76c9);
+color:white;font-weight:bold;cursor:pointer;
+box-shadow:0 4px 15px #0003
+}
+button:hover{filter:brightness(1.2);transform:translateY(-1px)}
+.gold{background:linear-gradient(120deg,#f5d58a,#bd8b38);color:#241638}
+.purple{background:linear-gradient(120deg,#986bda,#6253b4)}
+.danger{background:#a94f78}
+.option{
+display:inline-block;padding:10px 13px;margin:5px;
+border:1px solid #9b88d7;border-radius:25px;cursor:pointer;
+background:#ffffff0c
+}
+.option input{width:auto;margin-right:5px}
+.result{
+margin-top:13px;padding:15px;border-radius:14px;
+background:#ffffff10;border:1px solid #9d8ce255;line-height:1.7
+}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:12px}
+.stat{font-size:25px;color:var(--gold);font-weight:bold}
+hr{border:0;border-top:1px solid #ffffff22;margin:15px 0}
+footer{text-align:center;padding:30px;color:#c9c5e6;font-size:13px}
+.hidden{display:none}
+#toast{position:fixed;bottom:15px;left:50%;transform:translateX(-50%);background:#30265c;padding:12px 20px;border-radius:20px;display:none;z-index:10}
+</style>
+</head>
+<body>
+
+<header>
+<div style="font-size:42px">🌙 ✨ 🦋</div>
+<h1>Dream Peace Studio</h1>
+<p>Your dreams are experiences, not predictions.<br>
+Understand your feelings. Release your fears. Return to peace.</p>
+</header>
+
+<nav>
+<a href="index.html">Home</a>
+<a href="dashboard.html">Dashboard</a>
+<a href="#dream">My Dreams</a>
+<a href="#reality">Reality Check</a>
+<a href="#progress">My Progress</a>
+</nav>
+
+<main class="container">
+
+<section class="card">
+<h2>✨ Welcome to Your Dream Universe</h2>
+<p>Sometimes a dream stays in our mind even after we wake up. We may keep asking, "Why did I dream this?" or "What if it happens?"</p>
+<p>This studio helps you explore your feelings without treating dreams as facts or future predictions.</p>
+<div class="result">💜 Remember: A dream is not proof that something will happen in real life. You are here, in the present moment.</div>
+</section>
+
+<section class="card" id="dream">
+<h2>🌌 1. Dream Collection</h2>
+<label>Choose your dream type</label>
+<select id="dreamType">
+<option value="Good Dream">🌞 Good Dream</option>
+<option value="Bad Dream">🌙 Bad Dream / Nightmare</option>
+<option value="Confusing Dream">☁️ Confusing Dream</option>
+<option value="Repeated Dream">🔁 Repeated Dream</option>
+</select>
+
+<label>What feeling did you experience?</label>
+<select id="dreamEmotion">
+<option>Happy</option><option>Peaceful</option><option>Scared</option>
+<option>Sad</option><option>Confused</option><option>Lonely</option>
+<option>Angry</option><option>Worried</option><option>Surprised</option>
+</select>
+
+<label>How strong is the feeling now?</label>
+<input type="range" id="intensity" min="1" max="10" value="5">
+<p class="small">Feeling intensity: <span id="intensityValue">5</span>/10</p>
+
+<label>Describe your dream (optional)</label>
+<textarea id="dreamText" placeholder="You can write a few words. You do not need to share private details."></textarea>
+
+<button class="gold" onclick="saveDream()">Save My Dream</button>
+<button onclick="dreamReflection()">Understand My Feelings</button>
+<div id="dreamResult" class="result hidden"></div>
+</section>
+
+<section class="card">
+<h2>🪞 2. Dream vs Reality Checker</h2>
+<p>Are you worried that your dream might come true? Let's separate the dream from real-life facts.</p>
+<label>What are you afraid might happen?</label>
+<textarea id="fearText" placeholder="Example: I dreamed something bad would happen to my friend."></textarea>
+<label>What real-life evidence do you have right now?</label>
+<textarea id="factText" placeholder="Example: I have no real evidence. It was a dream."></textarea>
+<button class="gold" onclick="realityCheck()">Check My Thoughts</button>
+<div id="realityResult" class="result hidden"></div>
+</section>
+
+<section class="card">
+<h2>🦋 3. Nightmare Fear Detector</h2>
+<p>Select what you felt after your nightmare.</p>
+<div id="fearOptions">
+<label class="option"><input type="checkbox" value="Fear">Fear</label>
+<label class="option"><input type="checkbox" value="Losing someone">Losing someone</label>
+<label class="option"><input type="checkbox" value="Being chased">Being chased</label>
+<label class="option"><input type="checkbox" value="Failure">Failure</label>
+<label class="option"><input type="checkbox" value="Being judged">Being judged</label>
+<label class="option"><input type="checkbox" value="Being alone">Being alone</label>
+<label class="option"><input type="checkbox" value="Unknown danger">Unknown danger</label>
+<label class="option"><input type="checkbox" value="Confusion">Confusion</label>
+</div>
+<button onclick="detectFear()">Explore My Feelings</button>
+<div id="fearResult" class="result hidden"></div>
+</section>
+
+<section class="card">
+<h2>🔁 4. Dream Replay Breaker</h2>
+<p>Is the same dream playing again and again in your mind?</p>
+<label>What thought keeps repeating?</label>
+<textarea id="replayText" placeholder="Example: Why did I see that dream?"></textarea>
+<button class="gold" onclick="breakReplay()">Help Me Stop Replaying</button>
+<div id="replayResult" class="result hidden"></div>
+</section>
+
+<section class="card">
+<h2>🌷 5. Fear to Comfort Converter</h2>
+<label>Choose your current worry</label>
+<select id="comfortFear">
+<option value="Something bad will happen">Something bad will happen</option>
+<option value="I cannot stop thinking about the dream">I cannot stop thinking about the dream</option>
+<option value="I feel unsafe">I feel unsafe</option>
+<option value="I am afraid to sleep">I am afraid to sleep</option>
+<option value="I feel confused">I feel confused</option>
+<option value="I am worried about someone">I am worried about someone</option>
+</select>
+<button onclick="comfortConvert()">Give Me Comfort</button>
+<div id="comfortResult" class="result hidden"></div>
+</section>
+
+<section class="card">
+<h2>🌈 6. Dream Ending Changer</h2>
+<p>Imagine a different ending to a frightening dream. This is a creative calming exercise, not a claim about what the dream means.</p>
+<label>Choose a peaceful ending</label>
+<select id="ending">
+<option>You find a safe and beautiful place.</option>
+<option>A kind person helps you.</option>
+<option>You discover that you are safe in the present.</option>
+<option>You gain confidence and walk away.</option>
+<option>The scary scene becomes a peaceful garden.</option>
+<option>You close the dream and wake up calmly.</option>
+</select>
+<button class="gold" onclick="changeEnding()">Create My New Ending</button>
+<div id="endingResult" class="result hidden"></div>
+</section>
+
+<section class="card">
+<h2>🌙 7. Sleep Worry Parking</h2>
+<p>Temporarily put a worry aside so you can focus on resting. You can return to it tomorrow if it still needs attention.</p>
+<label>What is on your mind?</label>
+<textarea id="parkText" placeholder="Write one short worry or leave it blank."></textarea>
+<button onclick="parkWorry()">Park This Worry</button>
+<div id="parkResult" class="result hidden"></div>
+</section>
+
+<section class="card">
+<h2>☀️ 8. Morning Reality Reset</h2>
+<p>After waking up from a disturbing dream, try this short grounding activity.</p>
+<div class="grid">
+<div class="result"><h3>5 things</h3><p>Notice five things you can see.</p></div>
+<div class="result"><h3>4 things</h3><p>Notice four things you can feel.</p></div>
+<div class="result"><h3>3 things</h3><p>Notice three sounds you can hear.</p></div>
+<div class="result"><h3>2 things</h3><p>Notice two things you can smell.</p></div>
+<div class="result"><h3>1 thing</h3><p>Notice one thing you appreciate right now.</p></div>
+</div>
+<button class="gold" onclick="completeReset()">I Completed My Reset</button>
+<div id="resetResult" class="result hidden"></div>
+</section>
+
+<section class="card">
+<h2>💗 9. Emotional Reflection</h2>
+<label>How do you feel before this activity?</label>
+<select id="beforeFeeling">
+<option>Very worried</option><option>Scared</option><option>Confused</option>
+<option>Sad</option><option>Neutral</option><option>Peaceful</option>
+</select>
+<label>How do you feel now?</label>
+<select id="afterFeeling">
+<option>Peaceful</option><option>Better</option><option>Still worried</option>
+<option>Scared</option><option>Confused</option><option>Neutral</option>
+</select>
+<button onclick="saveReflection()">Save My Reflection</button>
+<div id="reflectionResult" class="result hidden"></div>
+</section>
+
+<section class="card">
+<h2>📊 10. My Dream Progress</h2>
+<div class="grid">
+<div class="result"><div class="stat" id="dreamCount">0</div><p>Dreams saved</p></div>
+<div class="result"><div class="stat" id="resetCount">0</div><p>Resets completed</p></div>
+<div class="result"><div class="stat" id="reflectionCount">0</div><p>Reflections saved</p></div>
+</div>
+<button onclick="showHistory()">View My Dream History</button>
+<button onclick="exportData()">Export My Data</button>
+<button class="danger" onclick="deleteData()">Delete All My Data</button>
+<div id="historyResult" class="result hidden"></div>
+</section>
+
+<section class="card">
+<h2>🦋 A Gentle Reminder</h2>
+<p id="dailyMessage">You are safe in this moment. You do not need to solve every thought tonight.</p>
+<button onclick="newMessage()">Another Comfort Message</button>
+</section>
+
+</main>
+
+<footer>
+Dream Peace Studio · Overthinking Helper<br>
+Your feelings matter. Take your time. 💜
+</footer>
+<div id="toast"></div>
+
+<script>
+const KEY="oh_dream_peace_v1";
+const RESET="oh_dream_reset_v1";
+const REFLECT="oh_dream_reflections_v1";
+
+function getData(key){
+try{return JSON.parse(localStorage.getItem(key))||[]}
+catch(e){return []}
+}
+function putData(key,data){
+localStorage.setItem(key,JSON.stringify(data));
+}
+function show(id,message){
+const el=document.getElementById(id);
+el.innerHTML=message;
+el.classList.remove("hidden");
+}
+function safe(value){
+return String(value).replace(/[&<>"']/g,c=>({
+"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"
+}[c]));
+}
+function toast(message){
+const el=document.getElementById("toast");
+el.textContent=message;el.style.display="block";
+setTimeout(()=>el.style.display="none",2300);
+}
+document.getElementById("intensity").addEventListener("input",e=>{
+document.getElementById("intensityValue").textContent=e.target.value;
+});
+
+function saveDream(){
+const type=document.getElementById("dreamType").value;
+const emotion=document.getElementById("dreamEmotion").value;
+const text=document.getElementById("dreamText").value.trim();
+let data=getData(KEY);
+data.unshift({type,emotion,text,intensity:document.getElementById("intensity").value,date:new Date().toLocaleString()});
+putData(KEY,data);
+updateStats();toast("Your dream has been saved privately on this device.");
+}
+function dreamReflection(){
+const type=document.getElementById("dreamType").value;
+const emotion=document.getElementById("dreamEmotion").value;
+let message=type==="Good Dream"
+?"This dream brought a "+emotion.toLowerCase()+" feeling. You can appreciate that feeling without needing to discover a hidden meaning."
+:type==="Bad Dream"
+?"A frightening dream can leave strong emotions behind. Feeling "+emotion.toLowerCase()+" does not mean the dream predicts anything."
+:type==="Repeated Dream"
+?"Seeing a similar dream again can feel confusing. It does not prove that something is going to happen. Notice how you feel and what helps you feel safe."
+:"A confusing dream does not need an immediate explanation. You can simply notice your feelings and let the uncertainty exist.";
+show("dreamResult","💜 <b>Your reflection:</b><br>"+message);
+}
+function realityCheck(){
+const fear=document.getElementById("fearText").value.trim();
+const fact=document.getElementById("factText").value.trim();
+if(!fear){toast("Please enter your worry first.");return}
+show("realityResult","<b>What your mind fears:</b><br>"+safe(fear)+
+"<br><br><b>What you know:</b><br>"+(safe(fact)||"You have not added any real-life evidence yet.")+
+"<br><br><b>Reality reminder:</b><br>A dream is not evidence or a prediction. Try asking: What do I actually know right now? Is there one practical action I need to take, or can I let this thought pass?");
+}
+function detectFear(){
+const selected=[...document.querySelectorAll("#fearOptions input:checked")].map(x=>x.value);
+if(!selected.length){toast("Select at least one feeling.");return}
+show("fearResult","<b>You selected:</b> "+selected.map(safe).join(", ")+
+"<br><br>These are feelings worth treating gently, not proof of a hidden dream meaning. Ask yourself: What would help me feel supported and safe right now?");
+}
+function breakReplay(){
+const thought=document.getElementById("replayText").value.trim();
+if(!thought){toast("Enter the thought that keeps repeating.");return}
+show("replayResult","<b>Your repeating thought:</b><br>"+safe(thought)+
+"<br><br><b>Replay Break:</b><br>1. Say: This was a dream, and it has ended.<br>2. Notice where you are right now.<br>3. Take three slow, comfortable breaths.<br>4. Ask: Is there a real-life problem I need to act on?<br>5. If not, give yourself permission to return to the present.<br><br>💜 You do not have to solve a dream.");
+}
+function comfortConvert(){
+const fear=document.getElementById("comfortFear").value;
+const messages={
+"Something bad will happen":"A frightening dream cannot tell the future. I can respond to real situations using real information.",
+"I cannot stop thinking about the dream":"My mind is revisiting something emotional. I can gently bring my attention back to today.",
+"I feel unsafe":"Let me look around, notice my surroundings and connect with someone I trust if I need support.",
+"I am afraid to sleep":"I can create a comfortable bedtime routine and take things one step at a time.",
+"I feel confused":"I do not need to understand every dream. It is okay to leave some questions unanswered.",
+"I am worried about someone":"I can care about someone without treating a dream as evidence. If needed, I can check in with them normally."
+};
+show("comfortResult","💗 <b>A kinder thought:</b><br>"+messages[fear]);
+}
+function changeEnding(){
+const ending=document.getElementById("ending").value;
+show("endingResult","✨ Imagine this new scene: "+safe(ending)+
+"<br><br>Take a moment to picture the safe ending. You are allowed to practise a different story in your imagination.");
+}
+function parkWorry(){
+const worry=document.getElementById("parkText").value.trim();
+show("parkResult","🌙 Your worry has a place to wait. "+(worry?"You identified one thought to revisit later.":"You chose not to write anything, and that is okay.")+
+"<br><br>Tell yourself: I do not have to work on this right now. I can rest and decide tomorrow whether it needs attention.");
+}
+function completeReset(){
+let data=getData(RESET);
+data.push({date:new Date().toLocaleDateString()});
+putData(RESET,data);updateStats();
+show("resetResult","🌟 Well done. You took a moment to reconnect with the present.");
+}
+function saveReflection(){
+let data=getData(REFLECT);
+data.unshift({
+before:document.getElementById("beforeFeeling").value,
+after:document.getElementById("afterFeeling").value,
+date:new Date().toLocaleString()
+});
+putData(REFLECT,data);updateStats();
+show("reflectionResult","Your reflection is saved. Every feeling deserves patience. 💜");
+}
+function updateStats(){
+document.getElementById("dreamCount").textContent=getData(KEY).length;
+document.getElementById("resetCount").textContent=getData(RESET).length;
+document.getElementById("reflectionCount").textContent=getData(REFLECT).length;
+}
+function showHistory(){
+const dreams=getData(KEY);
+const reflections=getData(REFLECT);
+let html="<h3>Saved Dreams</h3>";
+if(!dreams.length)html+="No dreams saved yet.";
+dreams.forEach((d,i)=>{
+html+=`<div class="result"><b>${safe(d.type)}</b> · ${safe(d.emotion)}<br>
+<span class="small">${safe(d.date)}</span><br>
+${safe(d.text||"No written description")}<br>
+<button class="danger" onclick="deleteDream(${i})">Delete this dream</button></div>`;
+});
+html+="<hr><h3>Recent Reflections</h3>";
+if(!reflections.length)html+="No reflections saved yet.";
+reflections.slice(0,10).forEach(r=>{
+html+=`<p>${safe(r.date)}: ${safe(r.before)} → ${safe(r.after)}</p>`;
+});
+show("historyResult",html);
+}
+function deleteDream(index){
+let data=getData(KEY);data.splice(index,1);putData(KEY,data);
+updateStats();showHistory();toast("Dream deleted.");
+}
+function exportData(){
+const data={dreams:getData(KEY),resets:getData(RESET),reflections:getData(REFLECT)};
+const blob=new Blob([JSON.stringify(data,null,2)],{type:"application/json"});
+const url=URL.createObjectURL(blob);
+const a=document.createElement("a");
+a.href=url;a.download="dream-peace-my-data.json";a.click();
+URL.revokeObjectURL(url);
+toast("Your export is ready.");
+}
+function deleteData(){
+if(!confirm("Delete all Dream Peace Studio data from this browser?"))return;
+[KEY,RESET,REFLECT].forEach(k=>localStorage.removeItem(k));
+updateStats();show("historyResult","All Dream Peace Studio data has been deleted from this browser.");
+toast("Your data has been deleted.");
+}
+const messages=[
+"You are more than the dreams you remember. 💜",
+"A dream cannot decide your future.",
+"You deserve a peaceful night and a gentle morning.",
+"You do not have to understand everything today.",
+"Let your mind rest. Tomorrow is a new day.",
+"You can notice a fear without believing it."
+];
+function newMessage(){
+document.getElementById("dailyMessage").textContent=messages[Math.floor(Math.random()*messages.length)];
+}
+updateStats();
+</script>
+</body>
+</html>

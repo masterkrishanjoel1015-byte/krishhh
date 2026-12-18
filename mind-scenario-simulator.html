@@ -1,0 +1,873 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" content="#101638">
+<title>Mind Scenario Simulator | Overthinking Helper</title>
+
+<style>
+*{margin:0;padding:0;box-sizing:border-box}
+:root{
+--gold:#ffdc91;--purple:#bba0ff;--cyan:#78e9f5;
+--glass:rgba(20,25,66,.82);--border:#b9a1ff66;
+}
+body{
+font-family:Arial,sans-serif;color:#f8f5ff;min-height:100vh;
+background:
+radial-gradient(ellipse at 15% 10%,#38366e 0%,transparent 40%),
+radial-gradient(ellipse at 85% 35%,#34245e 0%,transparent 40%),
+linear-gradient(145deg,#080d28,#15173e 55%,#080c25);
+overflow-x:hidden;
+}
+body:before{
+content:"";position:fixed;inset:0;pointer-events:none;z-index:-1;
+background-image:
+radial-gradient(2px 2px at 20% 30%,#fff 50%,transparent),
+radial-gradient(2px 2px at 70% 20%,#ffe5a5 50%,transparent),
+radial-gradient(2px 2px at 45% 80%,#fff 50%,transparent),
+radial-gradient(2px 2px at 90% 65%,#bba0ff 50%,transparent);
+background-size:180px 180px;opacity:.65;
+}
+header{text-align:center;padding:30px 15px 15px}
+.logo{font-size:48px;filter:drop-shadow(0 0 14px #bba0ff)}
+header h1{
+color:var(--gold);font-size:clamp(27px,5vw,43px);
+text-shadow:0 0 20px #a78bfa;margin:10px 0
+}
+header p{color:#ddd6ff;line-height:1.7}
+nav{display:flex;justify-content:center;gap:9px;flex-wrap:wrap;padding:14px}
+nav a{
+color:var(--gold);text-decoration:none;border:1px solid var(--border);
+padding:10px 15px;border-radius:30px;background:#ffffff0c;font-size:14px
+}
+.container{max-width:1100px;margin:auto;padding:12px}
+.card{
+background:var(--glass);border:1px solid var(--border);
+border-radius:20px;padding:20px;margin:15px 0;
+box-shadow:0 12px 35px #0005,0 0 18px #9174ff19;
+backdrop-filter:blur(12px)
+}
+h2{color:var(--gold);margin-bottom:13px;font-size:21px}
+h3{color:var(--cyan);margin:13px 0 8px}
+p{line-height:1.65}
+label{display:block;margin:12px 0 7px;color:#e8dcff}
+input,textarea,select{
+width:100%;padding:13px;border-radius:12px;
+border:1px solid #9b88d7;background:#101637;color:white;
+font-size:15px;outline:none
+}
+textarea{min-height:90px;resize:vertical}
+input[type=checkbox],input[type=radio]{width:auto}
+button{
+border:0;border-radius:12px;padding:12px 16px;margin:6px 4px 4px 0;
+background:linear-gradient(120deg,#8264d6,#4d76c9);
+color:white;font-weight:bold;cursor:pointer;transition:.2s;
+box-shadow:0 4px 15px #0003
+}
+button:hover{filter:brightness(1.2);transform:translateY(-2px)}
+.gold{background:linear-gradient(120deg,#f5d58a,#bd8b38);color:#241638}
+.green{background:linear-gradient(120deg,#168e91,#2766a5)}
+.red{background:linear-gradient(120deg,#a94f78,#75449b)}
+.option{
+display:inline-flex;align-items:center;gap:7px;
+padding:9px 13px;margin:5px;border:1px solid var(--border);
+border-radius:25px;background:#ffffff0c;cursor:pointer
+}
+.option input{width:auto}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:12px}
+.result{
+margin-top:12px;padding:15px;border-radius:14px;
+background:#ffffff10;border:1px solid #9d8ce255;line-height:1.75
+}
+.result strong{color:var(--gold)}
+.small{font-size:13px;color:#c9c5e6}
+.badge{
+display:inline-block;padding:6px 10px;border-radius:20px;
+background:#ffffff13;color:var(--cyan);font-size:12px;margin:3px
+}
+.stat{font-size:28px;color:var(--gold);font-weight:bold}
+hr{border:0;border-top:1px solid #ffffff22;margin:15px 0}
+.hidden{display:none!important}
+footer{text-align:center;padding:30px;color:#c9c5e6;font-size:13px}
+#toast{
+position:fixed;bottom:15px;left:50%;transform:translateX(-50%);
+background:#30265c;padding:12px 20px;border-radius:20px;
+display:none;z-index:10;max-width:90%;text-align:center
+}
+.outcome{min-height:130px}
+.timer{font-size:35px;color:var(--gold);font-weight:bold;text-align:center;padding:12px}
+@media(max-width:600px){
+.card{padding:15px}
+button{font-size:13px}
+}
+</style>
+</head>
+
+<body>
+<header>
+<div class="logo">🦚 ✨ 🦋</div>
+<h1>Mind Scenario Simulator</h1>
+<p>Stop Imagining the Worst. Start Preparing for Reality.<br>
+Explore possibilities. Generate solutions. Take one small step.</p>
+</header>
+
+<nav>
+<a href="index.html">Home</a>
+<a href="dashboard.html">Dashboard</a>
+<a href="#simulator">Simulator</a>
+<a href="#solutions">Solutions</a>
+<a href="#progress">Progress</a>
+</nav>
+
+<main class="container">
+
+<section class="card">
+<h2>🌌 Welcome to Your Mind Universe</h2>
+<p>Do you imagine negative situations before they happen? Do you repeatedly think, "What if something goes wrong?"</p>
+<p>This simulator helps you explore possibilities, separate facts from fears, practise responses and find practical solutions.</p>
+<div class="result">
+<strong>💜 Remember:</strong> A possibility is not a certainty. You cannot control every outcome, but you can prepare a helpful response.
+</div>
+
+<label>🌍 Choose Your Language</label>
+<select id="language" onchange="changeLanguage()">
+<option value="en">English</option>
+<option value="ta">தமிழ் (Tamil)</option>
+<option value="ms">Bahasa Melayu</option>
+<option value="zh">中文 (Chinese)</option>
+<option value="tl">Tanglish</option>
+</select>
+<p class="small" id="languageNote">The selected language changes the main instructions and generated guidance.</p>
+</section>
+
+<section class="card" id="simulator">
+<h2 data-i18n="choose">🧠 1. Choose Your Scenario</h2>
+
+<label data-i18n="category">Select a situation category</label>
+<select id="category" onchange="loadScenarioOptions()">
+<option value="college">College & Studies</option>
+<option value="friendship">Friendship & Social Life</option>
+<option value="presentation">Presentation & Public Speaking</option>
+<option value="family">Family & Relationships</option>
+<option value="mistake">Mistakes & Embarrassment</option>
+<option value="future">Future & Uncertainty</option>
+<option value="work">Work & Responsibilities</option>
+<option value="rejection">Rejection & Judgement</option>
+<option value="custom">My Own Situation</option>
+</select>
+
+<label data-i18n="scenario">Choose a scenario</label>
+<select id="scenario"></select>
+
+<label data-i18n="custom">Or describe your own situation</label>
+<textarea id="customScenario" placeholder="Example: I am afraid my lecturer will ask me a question and I won't know the answer."></textarea>
+
+<div>
+<button class="gold" onclick="generateScenario()" data-i18n="generate">✨ Generate Scenario</button>
+<button onclick="randomScenario()" data-i18n="random">🎲 Random Scenario</button>
+<button class="green" onclick="startVoice()" data-i18n="voice">🎙 Voice Input</button>
+</div>
+<p class="small" id="voiceStatus">Voice input availability depends on your browser and device language support.</p>
+
+<div id="scenarioOutput" class="result hidden"></div>
+
+<label data-i18n="fear">What is the worst thing you are imagining?</label>
+<textarea id="fear" placeholder="Example: Everyone will laugh at me."></textarea>
+
+<label data-i18n="intensity">How strong is this worry?</label>
+<input type="range" id="intensity" min="1" max="10" value="7">
+<p class="small">Worry level: <span id="intensityValue">7</span>/10</p>
+
+<button class="gold" onclick="runSimulation()" data-i18n="simulate">🚀 Simulate My Scenario</button>
+<div id="simulationOutput" class="hidden"></div>
+</section>
+
+<section class="card">
+<h2>🚪 2. Three Possible Reality Generator</h2>
+<p>Explore three possible outcomes. These are practice perspectives, not predictions.</p>
+<div class="grid">
+<div class="result outcome">
+<span class="badge">Worst-case possibility</span>
+<h3>🌧 What could go wrong?</h3>
+<p id="worst">Generate a scenario first.</p>
+</div>
+<div class="result outcome">
+<span class="badge">Best-case possibility</span>
+<h3>☀️ What could go well?</h3>
+<p id="best">Generate a scenario first.</p>
+</div>
+<div class="result outcome">
+<span class="badge">Realistic possibility</span>
+<h3>🌈 What might actually happen?</h3>
+<p id="realistic">Generate a scenario first.</p>
+</div>
+</div>
+<button onclick="generateOutcomes()">Generate Three Perspectives</button>
+</section>
+
+<section class="card" id="solutions">
+<h2>💡 3. Smart Solution Generator</h2>
+<p>Turn your worry into something you can handle.</p>
+<label>What kind of help do you need?</label>
+<select id="solutionType">
+<option value="prepare">Prepare for the situation</option>
+<option value="communicate">Communicate with someone</option>
+<option value="confidence">Build confidence</option>
+<option value="decision">Make a decision</option>
+<option value="recover">Recover from a mistake</option>
+<option value="calm">Calm my thoughts</option>
+<option value="control">Focus on what I can control</option>
+</select>
+<button class="gold" onclick="generateSolution()">✨ Generate My Solution</button>
+<div id="solutionOutput" class="result hidden"></div>
+</section>
+
+<section class="card">
+<h2>🛡️ 4. Plan A, B and C Builder</h2>
+<p>Prepare flexible responses instead of trying to predict everything.</p>
+<label>Plan A – What is your first helpful action?</label>
+<input id="planA" placeholder="Example: Practise my presentation.">
+<label>Plan B – If Plan A does not work?</label>
+<input id="planB" placeholder="Example: Use my notes and continue slowly.">
+<label>Plan C – If things become difficult?</label>
+<input id="planC" placeholder="Example: Ask for a moment and restart.">
+<button class="gold" onclick="savePlans()">Save My Plans</button>
+<div id="planOutput" class="result hidden"></div>
+</section>
+
+<section class="card">
+<h2>⚖️ 5. Fear vs Facts Detector</h2>
+<label>What is your fear or assumption?</label>
+<textarea id="assumption" placeholder="Example: My friends didn't reply, so they must hate me."></textarea>
+<label>What facts do you actually know?</label>
+<textarea id="evidence" placeholder="Example: They haven't replied yet. I don't know why."></textarea>
+<label>What else could explain the situation?</label>
+<textarea id="alternative" placeholder="Example: They may be busy or haven't seen my message."></textarea>
+<button onclick="checkFacts()">Check My Thinking</button>
+<div id="factOutput" class="result hidden"></div>
+</section>
+
+<section class="card">
+<h2>🎭 6. Future Conversation Practice</h2>
+<p>Practise a calm response before a difficult conversation.</p>
+<label>Choose a situation</label>
+<select id="conversationType">
+<option value="lecturer">Lecturer asks me a difficult question</option>
+<option value="friend">Friend misunderstands me</option>
+<option value="criticism">Someone criticises me</option>
+<option value="no">Someone asks me to do something I cannot do</option>
+<option value="mistake">I need to explain my mistake</option>
+<option value="group">I need to speak in a group</option>
+</select>
+<button class="gold" onclick="conversationPractice()">Practise My Response</button>
+<div id="conversationOutput" class="result hidden"></div>
+</section>
+
+<section class="card">
+<h2>🧩 7. Worst-Case Escape Room</h2>
+<p>Choose a fear and find a practical way to respond.</p>
+<label>What is the imagined problem?</label>
+<select id="escapeProblem">
+<option value="failure">I might fail.</option>
+<option value="judgement">People might judge me.</option>
+<option value="rejection">Someone might reject me.</option>
+<option value="mistake">I might make a mistake.</option>
+<option value="conflict">I might have a disagreement.</option>
+<option value="unknown">Something unexpected might happen.</option>
+</select>
+<button onclick="escapeRoom()">Find My Exit</button>
+<div id="escapeOutput" class="result hidden"></div>
+</section>
+
+<section class="card">
+<h2>🌱 8. What Can I Control?</h2>
+<p>Choose the things you can influence today.</p>
+<div id="controlOptions">
+<label class="option"><input type="checkbox" value="My preparation"> My preparation</label>
+<label class="option"><input type="checkbox" value="My words"> My words</label>
+<label class="option"><input type="checkbox" value="My actions"> My actions</label>
+<label class="option"><input type="checkbox" value="My boundaries"> My boundaries</label>
+<label class="option"><input type="checkbox" value="My effort"> My effort</label>
+<label class="option"><input type="checkbox" value="Other people's opinions"> Other people's opinions</label>
+<label class="option"><input type="checkbox" value="The future"> The future</label>
+<label class="option"><input type="checkbox" value="Other people's reactions"> Other people's reactions</label>
+</div>
+<button onclick="controlFilter()">Show My Control Map</button>
+<div id="controlOutput" class="result hidden"></div>
+</section>
+
+<section class="card">
+<h2>⚡ 9. Micro Solution Centre</h2>
+<p>No long writing needed. Choose a small activity.</p>
+<div class="grid">
+<button onclick="micro('reality')">10-Second Reality Check</button>
+<button onclick="micro('interrupt')">20-Second Thought Break</button>
+<button onclick="micro('response')">30-Second Calm Response</button>
+<button onclick="micro('action')">One-Minute Action</button>
+<button onclick="micro('decision')">One Small Decision</button>
+<button onclick="micro('release')">Let Go For Now</button>
+</div>
+<div id="microOutput" class="result hidden"></div>
+</section>
+
+<section class="card">
+<h2>🚪 10. Three Doors Challenge</h2>
+<p>Imagine you have three ways to respond. Choose one to explore.</p>
+<div class="grid">
+<button onclick="door('calm')">🚪 Door 1 – Calm Response</button>
+<button onclick="door('action')">🚪 Door 2 – Take Action</button>
+<button onclick="door('wait')">🚪 Door 3 – Wait and Observe</button>
+</div>
+<div id="doorOutput" class="result hidden"></div>
+</section>
+
+<section class="card">
+<h2>💎 11. Mistake Recovery Trainer</h2>
+<label>What mistake are you worried about?</label>
+<select id="mistakeType">
+<option value="forgot">I might forget what to say.</option>
+<option value="wrong">I might give a wrong answer.</option>
+<option value="awkward">I might do something awkward.</option>
+<option value="late">I might be late.</option>
+<option value="message">I might send the wrong message.</option>
+</select>
+<button onclick="mistakeHelp()">Give Me a Recovery Plan</button>
+<div id="mistakeOutput" class="result hidden"></div>
+</section>
+
+<section class="card">
+<h2>🪞 12. Future Self Advice</h2>
+<p>What would your calmer, wiser future self tell you?</p>
+<label>Choose a situation</label>
+<select id="futureAdvice">
+<option value="fear">I am afraid to try.</option>
+<option value="judgement">I am worried about people's opinions.</option>
+<option value="failure">I am afraid of failure.</option>
+<option value="uncertain">I don't know what will happen.</option>
+<option value="overload">I am thinking about too many things.</option>
+</select>
+<button onclick="futureSelf()">Give Me Future Self Advice</button>
+<div id="futureOutput" class="result hidden"></div>
+</section>
+
+<section class="card">
+<h2>⏳ 13. One-Minute Courage Challenge</h2>
+<p>Choose one tiny action. You don't need to solve your whole life today.</p>
+<div class="timer" id="timer">01:00</div>
+<button class="gold" onclick="startTimer()">Start Challenge</button>
+<button onclick="stopTimer()">Stop</button>
+<div id="timerMessage" class="result">Your challenge will appear here.</div>
+</section>
+
+<section class="card">
+<h2>📊 14. My Progress & History</h2>
+<div class="grid">
+<div class="result"><div class="stat" id="simCount">0</div><p>Simulations completed</p></div>
+<div class="result"><div class="stat" id="actionCount">0</div><p>Micro actions completed</p></div>
+<div class="result"><div class="stat" id="planCount">0</div><p>Plans saved</p></div>
+</div>
+<button onclick="showHistory()">View My History</button>
+<button onclick="exportData()">Export My Data</button>
+<button class="red" onclick="deleteHistory()">Delete My History</button>
+<div id="historyOutput" class="result hidden"></div>
+</section>
+
+<section class="card">
+<h2>💜 Your Daily Reminder</h2>
+<p id="dailyMessage">You do not need to prepare for every imaginary problem. Focus on the next real step.</p>
+<button onclick="newMessage()">Another Caring Message</button>
+</section>
+
+<section class="card">
+<h2>🔐 Privacy Reminder</h2>
+<p>Your practice history is saved in this browser using LocalStorage. It is not automatically sent to another person. Anyone with access to this browser profile may be able to view it, so avoid entering sensitive personal information on shared devices.</p>
+</section>
+
+</main>
+
+<footer>
+Mind Scenario Simulator · Overthinking Helper<br>
+Your mind can imagine many outcomes. You can choose your next step. 💙
+</footer>
+<div id="toast"></div>
+
+<script>
+const HISTORY_KEY="oh_mind_scenario_history_v1";
+const ACTION_KEY="oh_mind_scenario_actions_v1";
+const PLAN_KEY="oh_mind_scenario_plans_v1";
+
+let currentScenario="";
+let timerInterval=null;
+let secondsLeft=60;
+
+const scenarios={
+college:[
+"What if my lecturer asks me a question and I don't know the answer?",
+"What if I get a lower mark than I expected?",
+"What if my classmates understand the lesson faster than me?",
+"What if I make a mistake in my assignment?",
+"What if I cannot finish my work on time?"
+],
+friendship:[
+"What if my friend misunderstands my message?",
+"What if my friends don't invite me?",
+"What if someone suddenly becomes quiet with me?",
+"What if I say something awkward?",
+"What if I struggle to start a conversation?"
+],
+presentation:[
+"What if I forget my presentation points?",
+"What if my voice shakes while speaking?",
+"What if the audience asks a difficult question?",
+"What if I lose my place while explaining?",
+"What if I feel nervous in front of everyone?"
+],
+family:[
+"What if my family misunderstands my decision?",
+"What if we have a disagreement?",
+"What if I cannot explain my feelings?",
+"What if someone gets disappointed with me?"
+],
+mistake:[
+"What if I make an embarrassing mistake?",
+"What if I say the wrong thing?",
+"What if people remember my mistake?",
+"What if I cannot correct the situation immediately?"
+],
+future:[
+"What if my plans don't work out?",
+"What if I choose the wrong path?",
+"What if I am not ready for the future?",
+"What if something unexpected changes my plans?"
+],
+work:[
+"What if I cannot complete my task?",
+"What if someone gives me negative feedback?",
+"What if I misunderstand an instruction?",
+"What if I need help but feel nervous to ask?"
+],
+rejection:[
+"What if someone says no to me?",
+"What if people judge my opinion?",
+"What if someone doesn't like my idea?",
+"What if I am not accepted by a group?"
+]
+};
+
+const translations={
+en:{
+choose:"🧠 1. Choose Your Scenario",category:"Select a situation category",
+scenario:"Choose a scenario",custom:"Or describe your own situation",
+generate:"✨ Generate Scenario",random:"🎲 Random Scenario",voice:"🎙 Voice Input",
+fear:"What is the worst thing you are imagining?",intensity:"How strong is this worry?",
+simulate:"🚀 Simulate My Scenario"
+},
+ta:{
+choose:"🧠 1. உங்கள் சூழ்நிலையைத் தேர்ந்தெடுக்கவும்",
+category:"சூழ்நிலை வகையைத் தேர்ந்தெடுக்கவும்",
+scenario:"ஒரு சூழ்நிலையைத் தேர்ந்தெடுக்கவும்",
+custom:"அல்லது உங்கள் சொந்த சூழ்நிலையை எழுதுங்கள்",
+generate:"✨ சூழ்நிலையை உருவாக்கு",random:"🎲 சீரற்ற சூழ்நிலை",voice:"🎙 குரல் உள்ளீடு",
+fear:"நீங்கள் எதைப் பற்றி அதிகம் பயப்படுகிறீர்கள்?",
+intensity:"இந்தக் கவலை எவ்வளவு வலுவாக உள்ளது?",
+simulate:"🚀 என் சூழ்நிலையைப் பாருங்கள்"
+},
+ms:{
+choose:"🧠 1. Pilih Situasi Anda",category:"Pilih kategori situasi",
+scenario:"Pilih satu situasi",custom:"Atau terangkan situasi anda sendiri",
+generate:"✨ Jana Situasi",random:"🎲 Situasi Rawak",voice:"🎙 Input Suara",
+fear:"Apakah perkara paling buruk yang anda bayangkan?",
+intensity:"Sejauh manakah kebimbangan ini?",
+simulate:"🚀 Simulasikan Situasi Saya"
+},
+zh:{
+choose:"🧠 1. 选择你的情境",category:"选择情境类别",
+scenario:"选择一个情境",custom:"或描述你自己的情况",
+generate:"✨ 生成情境",random:"🎲 随机情境",voice:"🎙 语音输入",
+fear:"你正在想象的最糟糕情况是什么？",
+intensity:"这种担忧有多强烈？",
+simulate:"🚀 模拟我的情境"
+},
+tl:{
+choose:"🧠 1. Unoda Situation Select Pannu",category:"Situation category select pannu",
+scenario:"Oru scenario choose pannu",custom:"Illa unoda own situation sollu",
+generate:"✨ Scenario Generate Pannu",random:"🎲 Random Scenario",voice:"🎙 Voice Input",
+fear:"Nee imagine pannura worst situation enna?",
+intensity:"Intha worry evlo strong-ah irukku?",
+simulate:"🚀 En Scenario-va Simulate Pannu"
+}
+};
+
+function t(key){
+const lang=document.getElementById("language").value;
+return (translations[lang]||translations.en)[key]||translations.en[key]||key;
+}
+function changeLanguage(){
+document.querySelectorAll("[data-i18n]").forEach(el=>{
+el.textContent=t(el.dataset.i18n);
+});
+const lang=document.getElementById("language").value;
+const notes={
+en:"The selected language changes the main instructions and generated guidance.",
+ta:"தேர்ந்தெடுத்த மொழியில் முக்கிய வழிகாட்டுதல்கள் காட்டப்படும்.",
+ms:"Panduan utama akan dipaparkan dalam bahasa yang dipilih.",
+zh:"主要说明将以所选语言显示。",
+tl:"Nee select panna language-la main guidance display aagum."
+};
+document.getElementById("languageNote").textContent=notes[lang];
+}
+function loadScenarioOptions(){
+const category=document.getElementById("category").value;
+const select=document.getElementById("scenario");
+select.innerHTML="";
+if(category==="custom"){
+select.innerHTML='<option value="">Use your own situation below</option>';
+return;
+}
+scenarios[category].forEach(s=>{
+const op=document.createElement("option");
+op.value=s;op.textContent=s;select.appendChild(op);
+});
+}
+function toast(msg){
+const el=document.getElementById("toast");
+el.textContent=msg;el.style.display="block";
+setTimeout(()=>el.style.display="none",2400);
+}
+function show(id,html){
+const el=document.getElementById(id);
+el.innerHTML=html;el.classList.remove("hidden");
+}
+function safe(s){
+return String(s).replace(/[&<>"']/g,c=>({
+"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"
+}[c]));
+}
+function getData(key){
+try{return JSON.parse(localStorage.getItem(key))||[]}
+catch(e){return []}
+}
+function saveData(key,data){
+localStorage.setItem(key,JSON.stringify(data));
+}
+function record(type,detail){
+let data=getData(HISTORY_KEY);
+data.unshift({type,detail,date:new Date().toLocaleString()});
+saveData(HISTORY_KEY,data);
+updateStats();
+}
+function generateScenario(){
+const custom=document.getElementById("customScenario").value.trim();
+const selected=document.getElementById("scenario").value;
+currentScenario=custom||selected;
+if(!currentScenario){toast("Choose or enter a situation first.");return}
+show("scenarioOutput","<strong>✨ Your practice scenario</strong><br>"+safe(currentScenario)+
+"<br><br>Remember: This is a practice situation. It is not a prediction.");
+document.getElementById("fear").value="";
+document.getElementById("fear").placeholder="What is the worst thing you imagine about this situation?";
+generateOutcomes();
+}
+function randomScenario(){
+const keys=Object.keys(scenarios);
+const category=keys[Math.floor(Math.random()*keys.length)];
+document.getElementById("category").value=category;
+loadScenarioOptions();
+const list=scenarios[category];
+const selected=list[Math.floor(Math.random()*list.length)];
+document.getElementById("scenario").value=selected;
+document.getElementById("customScenario").value="";
+generateScenario();
+}
+function runSimulation(){
+const fear=document.getElementById("fear").value.trim();
+if(!currentScenario){
+generateScenario();
+if(!currentScenario)return;
+}
+const worry=fear||"Something may go wrong in this situation.";
+const level=document.getElementById("intensity").value;
+generateOutcomes();
+show("simulationOutput",
+'<div class="result"><strong>🧠 Your situation</strong><br>'+safe(currentScenario)+
+'<br><br><strong>Your worry:</strong><br>'+safe(worry)+
+'<br><br><strong>Worry intensity:</strong> '+level+'/10'+
+'<br><br><strong>Try this question:</strong><br>What do I know for sure, and what am I imagining?<br><br>'+
+'You do not have to solve every possible outcome. Start with what is real and useful today.</div>');
+record("Scenario simulation",currentScenario+" | "+worry);
+}
+function generateOutcomes(){
+if(!currentScenario){toast("Generate a scenario first.");return}
+document.getElementById("worst").textContent=
+"Something may not go as planned. You might feel uncomfortable, need extra time or ask for help. Even a difficult outcome can have a next step.";
+document.getElementById("best").textContent=
+"The situation may go more smoothly than expected. You might discover that you are more prepared or capable than you thought.";
+document.getElementById("realistic").textContent=
+"Some parts may go well and others may feel challenging. You can pause, adjust your response and learn as you go.";
+}
+const solutionTemplates={
+prepare:[
+"Break the preparation into three small tasks.",
+"Practise once in a quiet place.",
+"Prepare a simple backup plan."
+],
+communicate:[
+"Use a calm opening sentence.",
+"Explain what you know without blaming anyone.",
+"Ask one clear question and listen to the response."
+],
+confidence:[
+"Prepare one sentence you can say confidently.",
+"Focus on communicating, not being perfect.",
+"Give yourself permission to pause and think."
+],
+decision:[
+"Write down the actual choices.",
+"Compare the practical advantages and disadvantages.",
+"Choose the next reversible step if possible."
+],
+recover:[
+"Pause before reacting.",
+"Recognise what happened without insulting yourself.",
+"Correct what you can and learn one lesson."
+],
+calm:[
+"Relax your shoulders and breathe gently.",
+"Name the thought as a worry, not a fact.",
+"Look around and reconnect with the present."
+],
+control:[
+"Identify what is within your control.",
+"Choose one action you can take today.",
+"Allow other people's reactions and uncertain outcomes to remain outside your control."
+]
+};
+function generateSolution(){
+const type=document.getElementById("solutionType").value;
+const steps=solutionTemplates[type];
+const html="<strong>💡 Your practical solution</strong><ol>"+
+steps.map(s=>"<li>"+safe(s)+"</li>").join("")+
+"</ol><br><strong>Micro action:</strong> Choose the easiest step and try it for just two minutes.";
+show("solutionOutput",html);
+record("Solution generated",type);
+}
+function savePlans(){
+const a=document.getElementById("planA").value.trim();
+const b=document.getElementById("planB").value.trim();
+const c=document.getElementById("planC").value.trim();
+if(!a&&!b&&!c){toast("Add at least one plan.");return}
+const plans={a,b,c,date:new Date().toLocaleString()};
+let data=getData(PLAN_KEY);data.unshift(plans);saveData(PLAN_KEY,data);
+show("planOutput","<strong>🌟 Your flexible plans</strong><br>"+
+"<b>Plan A:</b> "+safe(a||"Not added")+
+"<br><b>Plan B:</b> "+safe(b||"Not added")+
+"<br><b>Plan C:</b> "+safe(c||"Not added")+
+"<br><br>Plans are options, not promises. You can adapt them when you learn more.");
+record("Plan saved","A: "+a+" | B: "+b+" | C: "+c);
+}
+function checkFacts(){
+const fear=document.getElementById("assumption").value.trim();
+const facts=document.getElementById("evidence").value.trim();
+const alt=document.getElementById("alternative").value.trim();
+if(!fear){toast("Enter your worry first.");return}
+show("factOutput","<strong>⚖️ Thought check</strong><br>"+
+"<b>Your fear:</b> "+safe(fear)+
+"<br><br><b>Facts you know:</b> "+safe(facts||"No facts added yet.")+
+"<br><br><b>Other explanations:</b> "+safe(alt||"There may be more than one explanation.")+
+"<br><br><strong>Balanced reminder:</strong> An assumption is not automatically a fact. Keep room for other explanations until you have more information.");
+record("Fear and facts check",fear);
+}
+const conversations={
+lecturer:"I am not completely sure, but I would like to try. Could I have a moment to think?",
+friend:"I think there may be a misunderstanding. Can we talk about it calmly?",
+criticism:"Thank you for telling me. Could you explain which part I can improve?",
+no:"I understand, but I am not able to do that right now. I hope you understand.",
+mistake:"I realise I made a mistake. I will try to correct it and learn from it.",
+group:"I would like to share one idea. Please give me a moment to explain."
+};
+function conversationPractice(){
+const type=document.getElementById("conversationType").value;
+show("conversationOutput","<strong>🎭 Practise this response</strong><br>"+
+safe(conversations[type])+
+"<br><br><b>Practice tip:</b> Read it slowly once. Then try saying it in your own natural words.");
+record("Conversation practice",type);
+}
+const escapePlans={
+failure:"A result may disappoint me. I can find out what went wrong, ask for feedback and choose my next learning step.",
+judgement:"Some people may have opinions. I can listen to useful feedback without allowing every opinion to define my worth.",
+rejection:"A no may hurt, but it does not define my value. I can respect the answer, look after myself and consider another option.",
+mistake:"I can pause, acknowledge the mistake, correct it if possible and learn from it. One mistake does not define my whole identity.",
+conflict:"I can listen, explain my view respectfully and set a boundary if needed. I do not have to solve a disagreement instantly.",
+unknown:"I may not know what happens next. I can focus on the information available and respond one step at a time."
+};
+function escapeRoom(){
+const type=document.getElementById("escapeProblem").value;
+show("escapeOutput","<strong>🚪 Your way out</strong><br>"+escapePlans[type]+
+"<br><br><b>Remember:</b> You do not need to feel completely fearless before taking a helpful step.");
+record("Escape room",type);
+}
+function controlFilter(){
+const selected=[...document.querySelectorAll("#controlOptions input:checked")].map(x=>x.value);
+const can=selected.filter(x=>!["Other people's opinions","The future","Other people's reactions"].includes(x));
+const cannot=selected.filter(x=>["Other people's opinions","The future","Other people's reactions"].includes(x));
+show("controlOutput","<strong>🌱 What you can influence</strong><br>"+
+(can.length?safe(can.join(", ")):"You haven't selected a controllable action yet.")+
+"<br><br><strong>What you cannot fully control</strong><br>"+
+(cannot.length?safe(cannot.join(", ")):"Some outcomes and other people's reactions may still be uncertain.")+
+"<br><br>Put your energy into your actions, preparation and boundaries.");
+record("Control map",selected.join(", "));
+}
+const microTasks={
+reality:"Ask yourself: What are three facts I know right now? What am I assuming? What information is still missing?",
+interrupt:"Pause. Look at one object around you. Name its colour, shape and texture. Bring your attention back to this moment.",
+response:"Try saying: I can handle this one step at a time. I do not need a perfect response.",
+action:"Choose one useful action that takes less than one minute. Open your notes, prepare one sentence or ask one clear question.",
+decision:"Choose one small decision that is safe and reversible. You do not need to decide everything today.",
+release:"Say: I have noticed this worry. I can return to it later if it still needs attention. Right now, I am allowed to rest."
+};
+function micro(type){
+show("microOutput","<strong>⚡ Your micro solution</strong><br>"+microTasks[type]+
+"<br><br>Complete this small exercise at your own pace.");
+let data=getData(ACTION_KEY);data.push({type,date:new Date().toLocaleString()});
+saveData(ACTION_KEY,data);updateStats();
+}
+const doors={
+calm:"Choose a calm response. Pause, notice your feelings and speak respectfully. This can help when you need time before acting.",
+action:"Choose one practical action. Prepare, ask for information or solve the part you can control. This can help when a useful step is available.",
+wait:"Choose to wait and observe. Not every worry needs an immediate response. This can help when information is missing and no urgent action is needed."
+};
+function door(type){
+show("doorOutput","<strong>🚪 Your chosen path</strong><br>"+doors[type]+
+"<br><br>Ask yourself: Is this response safe, respectful and useful for the situation?");
+record("Three doors challenge",type);
+}
+const mistakePlans={
+forgot:"Pause, take a breath and look at your notes if available. You can say, 'Let me check my next point.' Then continue.",
+wrong:"You can say, 'I think I need to correct that.' Give the accurate information if you know it, or ask to check.",
+awkward:"Give yourself a moment. A small awkward moment usually passes. You can smile, continue naturally or change the subject.",
+late:"Inform the person if appropriate, apologise briefly and focus on what you can do next.",
+message:"If needed, send a short clarification. Avoid sending many anxious follow-up messages before you know whether clarification is necessary."
+};
+function mistakeHelp(){
+const type=document.getElementById("mistakeType").value;
+show("mistakeOutput","<strong>💎 Recovery plan</strong><br>"+mistakePlans[type]+
+"<br><br>You are allowed to make mistakes and learn. Recovery matters more than perfection.");
+record("Mistake recovery",type);
+}
+const advice={
+fear:"You do not need to wait until fear disappears. Start with a small, manageable step.",
+judgement:"Other people's opinions are not a complete measure of who you are. Focus on respectful actions and useful feedback.",
+failure:"A difficult result can give you information. It does not decide your entire future.",
+uncertain:"You cannot know every outcome today. Work with the information you have and adjust when needed.",
+overload:"You do not need to solve ten things at once. Choose one priority and give yourself permission to pause the rest."
+};
+function futureSelf(){
+const type=document.getElementById("futureAdvice").value;
+show("futureOutput","<strong>🪞 A message from your calmer future self</strong><br>"+advice[type]+
+"<br><br>What is one kind thing you can do for yourself today?");
+record("Future self advice",type);
+}
+function startTimer(){
+stopTimer();secondsLeft=60;updateTimer();
+document.getElementById("timerMessage").textContent="Choose one tiny action. Start gently.";
+timerInterval=setInterval(()=>{
+secondsLeft--;updateTimer();
+if(secondsLeft<=0){
+stopTimer();
+document.getElementById("timerMessage").textContent="🌟 One minute completed. Well done for taking a small step.";
+record("One-minute courage challenge","Completed");
+}
+},1000);
+}
+function stopTimer(){
+if(timerInterval){clearInterval(timerInterval);timerInterval=null}
+}
+function updateTimer(){
+document.getElementById("timer").textContent=
+"00:"+String(secondsLeft).padStart(2,"0");
+}
+function startVoice(){
+const SpeechRecognition=window.SpeechRecognition||window.webkitSpeechRecognition;
+if(!SpeechRecognition){
+document.getElementById("voiceStatus").textContent="Voice input is not supported in this browser. You can type your situation instead.";
+return;
+}
+const langMap={en:"en-US",ta:"ta-IN",ms:"ms-MY",zh:"zh-CN",tl:"en-US"};
+const recognition=new SpeechRecognition();
+recognition.lang=langMap[document.getElementById("language").value]||"en-US";
+recognition.interimResults=false;
+recognition.onstart=()=>document.getElementById("voiceStatus").textContent="Listening... Speak now.";
+recognition.onresult=e=>{
+document.getElementById("customScenario").value=e.results[0][0].transcript;
+document.getElementById("voiceStatus").textContent="Voice input added. Press Generate Scenario.";
+};
+recognition.onerror=()=>document.getElementById("voiceStatus").textContent="Voice input could not start. Please type instead.";
+recognition.onend=()=>{};
+recognition.start();
+}
+function updateStats(){
+document.getElementById("simCount").textContent=
+getData(HISTORY_KEY).filter(x=>x.type==="Scenario simulation").length;
+document.getElementById("actionCount").textContent=getData(ACTION_KEY).length;
+document.getElementById("planCount").textContent=getData(PLAN_KEY).length;
+}
+function showHistory(){
+const data=getData(HISTORY_KEY);
+let html="<strong>📚 Your recent practice</strong>";
+if(!data.length)html+="<p>No history yet. Try your first scenario.</p>";
+data.slice(0,30).forEach((item,i)=>{
+html+=`<div class="result"><b>${safe(item.type)}</b><br>
+${safe(item.detail)}<br><span class="small">${safe(item.date)}</span>
+<button class="red" onclick="deleteOneHistory(${i})">Delete</button></div>`;
+});
+show("historyOutput",html);
+}
+function deleteOneHistory(index){
+let data=getData(HISTORY_KEY);data.splice(index,1);saveData(HISTORY_KEY,data);
+updateStats();showHistory();toast("History item deleted.");
+}
+function exportData(){
+const data={
+history:getData(HISTORY_KEY),
+microActions:getData(ACTION_KEY),
+plans:getData(PLAN_KEY)
+};
+const blob=new Blob([JSON.stringify(data,null,2)],{type:"application/json"});
+const url=URL.createObjectURL(blob);
+const a=document.createElement("a");
+a.href=url;a.download="mind-scenario-my-data.json";a.click();
+URL.revokeObjectURL(url);
+toast("Your data export is ready.");
+}
+function deleteHistory(){
+if(!confirm("Delete all Mind Scenario Simulator data from this browser?"))return;
+[HISTORY_KEY,ACTION_KEY,PLAN_KEY].forEach(k=>localStorage.removeItem(k));
+updateStats();
+show("historyOutput","Your Mind Scenario Simulator history has been deleted.");
+toast("History deleted.");
+}
+const messages=[
+"You do not need to prepare for every imaginary problem. 💜",
+"One difficult moment does not define your whole story.",
+"You can be nervous and still take a small step.",
+"Your worth does not depend on a perfect performance.",
+"Focus on what is real, useful and within your control.",
+"You are allowed to pause before responding.",
+"Not every thought needs an answer right now."
+];
+function newMessage(){
+document.getElementById("dailyMessage").textContent=
+messages[Math.floor(Math.random()*messages.length)];
+}
+
+document.getElementById("intensity").addEventListener("input",e=>{
+document.getElementById("intensityValue").textContent=e.target.value;
+});
+
+loadScenarioOptions();
+updateStats();
+changeLanguage();
+</script>
+</body>
+</html>

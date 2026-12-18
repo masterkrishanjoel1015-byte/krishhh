@@ -1,0 +1,522 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" content="#080d32">
+<title>Overthinking Helper | Your Mind Has Its Own Universe</title>
+
+<style>
+*{margin:0;padding:0;box-sizing:border-box}
+:root{
+ --gold:#f5d58a;
+ --goldlight:#fff0c2;
+ --purple:#a78bfa;
+ --cyan:#5ce9e5;
+ --glass:rgba(15,24,65,.72);
+}
+html{scroll-behavior:smooth}
+body{
+ min-height:100vh;
+ font-family:Georgia,'Times New Roman',serif;
+ color:#fff;
+ background:
+ radial-gradient(ellipse at 15% 20%,rgba(91,44,150,.65),transparent 40%),
+ radial-gradient(ellipse at 85% 35%,rgba(10,105,145,.45),transparent 40%),
+ radial-gradient(ellipse at 50% 100%,rgba(83,42,126,.4),transparent 50%),
+ linear-gradient(135deg,#030821,#111039,#071b3b,#080d32);
+ overflow-x:hidden;
+}
+body:before{
+ content:"";position:fixed;inset:0;pointer-events:none;z-index:0;opacity:.65;
+ background-image:
+ radial-gradient(2px 2px at 15% 20%,#fff,transparent),
+ radial-gradient(2px 2px at 45% 65%,#ffe6a3,transparent),
+ radial-gradient(2px 2px at 80% 25%,#fff,transparent),
+ radial-gradient(2px 2px at 65% 85%,#8deaff,transparent);
+ background-size:180px 180px;
+ animation:starMove 35s linear infinite;
+}
+@keyframes starMove{to{background-position:180px 180px}}
+body:after{
+ content:"";position:fixed;width:500px;height:500px;top:10%;left:30%;
+ background:radial-gradient(circle,rgba(113,79,202,.15),transparent 70%);
+ filter:blur(35px);pointer-events:none;z-index:0;
+ animation:nebula 9s ease-in-out infinite alternate;
+}
+@keyframes nebula{to{transform:translate(120px,80px) scale(1.3)}}
+main,header,footer{position:relative;z-index:2}
+a{color:inherit;text-decoration:none}
+header{
+ width:100%;padding:18px 6%;display:flex;align-items:center;
+ justify-content:space-between;gap:15px;flex-wrap:wrap;
+ border-bottom:1px solid rgba(245,213,138,.35);
+ background:rgba(3,9,34,.65);backdrop-filter:blur(15px);
+}
+.logo{color:var(--goldlight);font-size:21px;letter-spacing:1px;text-shadow:0 0 15px #d5a94c}
+nav{display:flex;gap:18px;align-items:center;flex-wrap:wrap;font-family:Arial,sans-serif;font-size:13px}
+nav a{color:#e6e9ff;transition:.3s}
+nav a:hover{color:var(--gold);text-shadow:0 0 12px var(--gold)}
+.nav-button{
+ border:1px solid var(--gold);padding:10px 18px;border-radius:25px;
+ background:linear-gradient(120deg,#7550a8,#075d79);box-shadow:0 0 14px #b28aef55;
+}
+.hero{
+ min-height:690px;padding:90px 20px 110px;display:flex;
+ align-items:center;justify-content:center;text-align:center;
+ position:relative;overflow:hidden;
+}
+.hero-content{max-width:850px;position:relative;z-index:3}
+.eyebrow{color:var(--gold);letter-spacing:5px;font-size:12px;text-transform:uppercase;margin-bottom:22px}
+.hero h1{
+ font-size:clamp(42px,8vw,85px);line-height:1.08;color:#fff1c5;
+ text-shadow:0 0 12px #f6d68b,0 0 30px #b78aff,0 0 55px #7352bd;
+ margin-bottom:20px;
+}
+.hero h1 span{display:block;font-size:.48em;color:#aeeef4;letter-spacing:5px;margin-top:14px}
+.hero p{
+ color:#e1e6ff;font-family:Arial,sans-serif;line-height:1.9;
+ font-size:16px;max-width:650px;margin:0 auto 30px;
+}
+.gold-line{
+ width:170px;height:2px;margin:20px auto;
+ background:linear-gradient(90deg,transparent,#fff0bd,#c49b4e,transparent);
+ box-shadow:0 0 15px #ffe6a0;
+}
+.primary-button{
+ display:inline-block;padding:15px 30px;border-radius:35px;
+ border:1px solid #ffe6a0;background:linear-gradient(120deg,#8a5cba,#075f78,#57428c);
+ color:white;font-family:Arial,sans-serif;font-weight:bold;letter-spacing:1px;
+ box-shadow:0 0 20px #a98aff77,inset 0 0 15px #ffffff22;transition:.3s;
+}
+.primary-button:hover{transform:translateY(-5px);box-shadow:0 0 35px #f5d58a99}
+.moon{
+ position:absolute;width:120px;height:120px;border-radius:50%;top:65px;right:12%;
+ background:radial-gradient(circle at 35% 35%,#fffde6,#f2dca1 45%,#a68b6a);
+ box-shadow:0 0 35px #fff2c0,0 0 100px #e8d6a555;
+ animation:moonGlow 4s infinite alternate;
+}
+.moon:after{
+ content:"";position:absolute;width:105px;height:105px;border-radius:50%;
+ background:#101039;top:-9px;left:28px;
+}
+@keyframes moonGlow{to{box-shadow:0 0 55px #fff2c0,0 0 120px #e8d6a588}}
+.bird{position:absolute;width:70px;height:35px;opacity:.9;animation:birdFly 13s linear infinite}
+.bird svg{width:100%;height:100%}
+.bird path{fill:none;stroke:#f6d78c;stroke-width:2.5;stroke-linecap:round;filter:drop-shadow(0 0 5px #ffe8a2)}
+.bird.one{top:24%;left:-100px}
+.bird.two{top:38%;left:-150px;animation-delay:5s}
+.bird.three{top:18%;left:-180px;animation-delay:9s}
+@keyframes birdFly{0%{translate:0 0}50%{translate:55vw -35px}100%{translate:120vw 10px}}
+.butterfly{
+ position:absolute;width:48px;height:40px;
+ animation:butterflyFloat 8s ease-in-out infinite;
+ filter:drop-shadow(0 0 10px #f6cf70);
+}
+.butterfly svg{width:100%;height:100%}
+.butterfly .wing{
+ fill:url(#goldWing);stroke:#fff0b5;stroke-width:1;
+ transform-box:fill-box;transform-origin:center;
+ animation:wingBeat .6s ease-in-out infinite alternate;
+}
+@keyframes wingBeat{to{transform:scaleX(.55)}}
+@keyframes butterflyFloat{50%{transform:translate(35px,-45px) rotate(15deg)}}
+.b1{left:8%;top:30%}.b2{right:12%;top:60%;animation-delay:2s}.b3{left:20%;bottom:14%;animation-delay:4s}
+.feather{
+ position:absolute;width:100px;height:260px;opacity:.8;
+ filter:drop-shadow(0 0 13px #42e5df);
+ animation:featherFloat 8s ease-in-out infinite;
+}
+.feather svg{width:100%;height:100%}
+.feather.left{left:2%;top:24%}
+.feather.right{right:2%;top:25%;animation-delay:3s}
+@keyframes featherFloat{0%,100%{translate:0 0}50%{translate:0 -22px}}
+.intro{
+ max-width:1050px;margin:-30px auto 80px;padding:35px 25px;text-align:center;
+ border:1px solid rgba(245,213,138,.55);border-radius:28px;
+ background:linear-gradient(135deg,rgba(28,28,83,.8),rgba(4,66,87,.65));
+ box-shadow:0 0 35px #7658bb55,inset 0 0 25px #ffffff0c;
+ backdrop-filter:blur(15px);
+}
+.intro h2{color:var(--goldlight);font-size:32px;margin-bottom:15px}
+.intro p{font-family:Arial,sans-serif;color:#dce7ff;line-height:1.9}
+.features{max-width:1150px;margin:0 auto;padding:0 22px 90px}
+.section-heading{text-align:center;margin-bottom:40px}
+.section-heading h2{color:var(--goldlight);font-size:clamp(30px,5vw,44px);text-shadow:0 0 20px #c7a2ff88}
+.section-heading p{font-family:Arial,sans-serif;color:#cbd9ff;margin-top:12px;line-height:1.7}
+.feature-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:20px}
+.feature{
+ min-height:190px;padding:27px 20px;text-align:center;
+ border:1px solid rgba(226,196,255,.48);border-radius:20px;
+ background:linear-gradient(145deg,rgba(44,42,104,.72),rgba(5,62,82,.65));
+ backdrop-filter:blur(12px);box-shadow:0 8px 25px #02061955,inset 0 0 20px #ffffff09;
+ transition:.4s;position:relative;overflow:hidden;
+}
+.feature:before{
+ content:"";position:absolute;top:-100%;left:-60%;width:50%;height:300%;
+ transform:rotate(25deg);background:linear-gradient(90deg,transparent,#ffffff18,transparent);transition:.7s;
+}
+.feature:hover:before{left:130%}
+.feature:hover{transform:translateY(-9px);border-color:var(--gold);box-shadow:0 0 28px #b997ed66,0 0 15px #ffe5a033}
+.feature-symbol{
+ width:48px;height:48px;margin:0 auto 17px;display:grid;place-items:center;
+ border-radius:50%;border:1px solid var(--gold);color:var(--goldlight);
+ font-size:24px;background:radial-gradient(circle,#7458a7,#13264c);
+ box-shadow:0 0 18px #d7b6ff55;
+}
+.feature h3{color:#ffe6ad;font-size:20px;margin-bottom:10px}
+.feature p{color:#d0dcf5;font-family:Arial,sans-serif;font-size:13px;line-height:1.6}
+.feature small{display:inline-block;margin-top:14px;color:#8de9e6;font-family:Arial,sans-serif;letter-spacing:1px}
+.new-label{
+ display:inline-block;margin-top:10px;padding:4px 10px;border-radius:20px;
+ background:#e7c77820;border:1px solid #e7c77899;color:#ffe6ad;
+ font-family:Arial,sans-serif;font-size:10px;letter-spacing:1px;
+}
+.motivation{
+ max-width:1000px;margin:0 auto 85px;padding:40px 25px;text-align:center;
+ border:1px solid #e8c77c;border-radius:26px;
+ background:radial-gradient(ellipse at center,#4d367caa,transparent 80%),linear-gradient(135deg,#111b48,#182b53,#302052);
+ box-shadow:0 0 40px #a987e966,inset 0 0 30px #ffffff0d;
+}
+.motivation .label{color:#f8d98f;letter-spacing:4px;font-size:12px;margin-bottom:18px}
+.motivation h2{color:#fff0c4;font-size:clamp(27px,5vw,40px);margin-bottom:15px}
+.motivation p{max-width:700px;margin:0 auto;font-family:Arial,sans-serif;color:#e3eaff;line-height:1.9;font-size:16px}
+.motivation .po{color:#b8e9ef;font-style:italic;margin-top:18px}
+.motivation button{
+ margin-top:22px;padding:12px 22px;border-radius:25px;border:1px solid var(--gold);
+ background:linear-gradient(120deg,#7452a4,#076d79);color:white;cursor:pointer;font-weight:bold;
+}
+.garden{height:210px;position:relative;overflow:hidden;margin-top:20px;background:linear-gradient(0deg,#071a36,transparent)}
+.garden svg{position:absolute;bottom:0;width:100%;height:100%}
+.garden-glow{position:absolute;bottom:15px;left:0;right:0;height:55px;background:linear-gradient(0deg,#0a483d88,transparent);filter:blur(15px)}
+footer{padding:30px 15px;text-align:center;border-top:1px solid #d9b86a55;background:#030922bb}
+footer p{color:#d6dffb;font-family:Arial,sans-serif;font-size:13px;line-height:2}
+footer strong{color:var(--goldlight)}
+@media(max-width:700px){
+ header{justify-content:center;text-align:center}
+ nav{justify-content:center}
+ .hero{min-height:620px;padding-top:110px}
+ .moon{width:75px;height:75px;right:8%;top:35px}
+ .moon:after{width:65px;height:65px}
+ .feather{width:65px;height:180px;opacity:.45}
+ .feather.left{left:-10px}.feather.right{right:-10px}
+ .hero p{font-size:14px}
+ .intro{margin:0 12px 65px}
+ .feature-grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
+ .feature{padding:20px 12px;min-height:185px}
+ .feature h3{font-size:16px}.feature p{font-size:12px}
+}
+@media(max-width:380px){.feature-grid{grid-template-columns:1fr}}
+</style>
+</head>
+<body>
+
+<svg width="0" height="0" style="position:absolute">
+ <defs>
+  <linearGradient id="goldWing" x1="0" y1="0" x2="1" y2="1">
+   <stop offset="0%" stop-color="#fff3b8"/>
+   <stop offset="50%" stop-color="#d8a642"/>
+   <stop offset="100%" stop-color="#8e5c25"/>
+  </linearGradient>
+  <linearGradient id="featherColor" x1="0" y1="0" x2="0" y2="1">
+   <stop offset="0%" stop-color="#6df7e9"/>
+   <stop offset="40%" stop-color="#147e9a"/>
+   <stop offset="75%" stop-color="#7653ba"/>
+   <stop offset="100%" stop-color="#e2bd70"/>
+  </linearGradient>
+ </defs>
+</svg>
+
+<header>
+ <div class="logo">ROYAL UNIVERSE</div>
+ <nav>
+  <a href="index.html">Home</a>
+  <a href="about.html">About</a>
+  <a href="login.html">Login</a>
+  <a class="nav-button" href="signup.html">Begin Your Journey</a>
+ </nav>
+</header>
+
+<main>
+<section class="hero">
+ <div class="moon"></div>
+
+ <div class="bird one"><svg viewBox="0 0 100 50"><path d="M5 30 Q25 0 48 29 Q70 0 95 25"/></svg></div>
+ <div class="bird two"><svg viewBox="0 0 100 50"><path d="M5 30 Q25 0 48 29 Q70 0 95 25"/></svg></div>
+ <div class="bird three"><svg viewBox="0 0 100 50"><path d="M5 30 Q25 0 48 29 Q70 0 95 25"/></svg></div>
+
+ <div class="butterfly b1">
+  <svg viewBox="0 0 60 50">
+   <path class="wing" d="M29 24 C3 -5 0 12 15 33 C22 42 28 34 29 24Z"/>
+   <path class="wing" d="M31 24 C57 -5 60 12 45 33 C38 42 32 34 31 24Z"/>
+   <path d="M30 17 L30 38" stroke="#fff0b5" stroke-width="2"/>
+  </svg>
+ </div>
+ <div class="butterfly b2">
+  <svg viewBox="0 0 60 50">
+   <path class="wing" d="M29 24 C3 -5 0 12 15 33 C22 42 28 34 29 24Z"/>
+   <path class="wing" d="M31 24 C57 -5 60 12 45 33 C38 42 32 34 31 24Z"/>
+   <path d="M30 17 L30 38" stroke="#fff0b5" stroke-width="2"/>
+  </svg>
+ </div>
+ <div class="butterfly b3">
+  <svg viewBox="0 0 60 50">
+   <path class="wing" d="M29 24 C3 -5 0 12 15 33 C22 42 28 34 29 24Z"/>
+   <path class="wing" d="M31 24 C57 -5 60 12 45 33 C38 42 32 34 31 24Z"/>
+   <path d="M30 17 L30 38" stroke="#fff0b5" stroke-width="2"/>
+  </svg>
+ </div>
+
+ <div class="feather left">
+  <svg viewBox="0 0 100 280">
+   <path d="M50 270 Q30 130 48 20" stroke="#d9b96d" stroke-width="3" fill="none"/>
+   <path d="M48 20 C-5 20 5 105 48 125 C95 105 105 20 48 20Z" fill="url(#featherColor)" stroke="#e9cf87" stroke-width="2"/>
+   <ellipse cx="48" cy="73" rx="24" ry="36" fill="#102a62" stroke="#f2d78b" stroke-width="2"/>
+   <ellipse cx="48" cy="73" rx="14" ry="25" fill="#16a4a2"/>
+   <ellipse cx="48" cy="73" rx="7" ry="15" fill="#6b4eb3"/>
+   <path d="M48 110 Q40 185 50 270" stroke="#b7e7d8" stroke-width="1.5" fill="none"/>
+  </svg>
+ </div>
+ <div class="feather right">
+  <svg viewBox="0 0 100 280">
+   <path d="M50 270 Q70 130 52 20" stroke="#d9b96d" stroke-width="3" fill="none"/>
+   <path d="M52 20 C105 20 95 105 52 125 C5 105 -5 20 52 20Z" fill="url(#featherColor)" stroke="#e9cf87" stroke-width="2"/>
+   <ellipse cx="52" cy="73" rx="24" ry="36" fill="#102a62" stroke="#f2d78b" stroke-width="2"/>
+   <ellipse cx="52" cy="73" rx="14" ry="25" fill="#16a4a2"/>
+   <ellipse cx="52" cy="73" rx="7" ry="15" fill="#6b4eb3"/>
+   <path d="M52 110 Q60 185 50 270" stroke="#b7e7d8" stroke-width="1.5" fill="none"/>
+  </svg>
+ </div>
+
+ <div class="hero-content">
+  <div class="eyebrow">A Sanctuary for Your Mind and Soul</div>
+  <h1>Welcome to Your<span>Peaceful Universe</span></h1>
+  <div class="gold-line"></div>
+  <p>
+   A magical space where your thoughts are heard, your feelings matter,
+   and every little step brings you closer to peace.
+   Discover your inner strength and let your mind bloom.
+  </p>
+  <a class="primary-button" href="signup.html">ENTER YOUR UNIVERSE</a>
+ </div>
+</section>
+
+<section class="intro">
+ <h2>Your Mind Has Its Own Universe</h2>
+ <div class="gold-line"></div>
+ <p>
+  Welcome to Overthinking Helper — a peaceful digital companion
+  designed to support emotional awareness, positive thinking,
+  relaxation and self-care. Explore your feelings without fear
+  of judgement. Your journey matters.
+ </p>
+</section>
+
+<section class="features" id="features">
+ <div class="section-heading">
+  <h2>Explore Your Royal Sanctuary</h2>
+  <p>Discover the tools that help you care for your mind, one day at a time.</p>
+ </div>
+
+ <div class="feature-grid">
+
+  <!-- ORIGINAL FEATURES -->
+
+  <a class="feature" href="ai-companion.html"><div class="feature-symbol">✧</div><h3>AI Companion</h3><p>A caring space to share your thoughts and receive gentle guidance.</p><small>EXPLORE</small></a>
+  <a class="feature" href="mood.html"><div class="feature-symbol">♡</div><h3>Mood Tracker</h3><p>Understand and record your daily feelings and emotions.</p><small>EXPLORE</small></a>
+  <a class="feature" href="history.html"><div class="feature-symbol">◷</div><h3>Mood History</h3><p>Look back at your recorded moods and emotional journey.</p><small>EXPLORE</small></a>
+  <a class="feature" href="journal.html"><div class="feature-symbol">✎</div><h3>Daily Journal</h3><p>Write your thoughts, feelings and personal reflections.</p><small>EXPLORE</small></a>
+  <a class="feature" href="sleep.html"><div class="feature-symbol">☾</div><h3>Sleep Tracker</h3><p>Record your sleeping routine and understand your rest.</p><small>EXPLORE</small></a>
+  <a class="feature" href="breathing.html"><div class="feature-symbol">❋</div><h3>Breathing Exercise</h3><p>Follow gentle breathing activities to relax your mind.</p><small>EXPLORE</small></a>
+  <a class="feature" href="goals.html"><div class="feature-symbol">◇</div><h3>Goals & Self-Care</h3><p>Set small goals and celebrate your daily achievements.</p><small>EXPLORE</small></a>
+  <a class="feature" href="progress.html"><div class="feature-symbol">✧</div><h3>Progress Report</h3><p>View your saved activities and personal progress.</p><small>EXPLORE</small></a>
+  <a class="feature" href="notifications.html"><div class="feature-symbol">♧</div><h3>Notifications</h3><p>Create gentle reminders for your daily wellbeing routine.</p><small>EXPLORE</small></a>
+  <a class="feature" href="settings.html"><div class="feature-symbol">⚙</div><h3>Settings</h3><p>Manage your preferences and personal settings.</p><small>EXPLORE</small></a>
+  <a class="feature" href="relaxation.html"><div class="feature-symbol">♫</div><h3>Relaxation Studio</h3><p>Enjoy calming sounds and peaceful relaxation activities.</p><small>EXPLORE</small></a>
+  <a class="feature" href="focus.html"><div class="feature-symbol">◎</div><h3>Thought Focus</h3><p>Reflect on negative thoughts and explore positive perspectives.</p><small>EXPLORE</small></a>
+  <a class="feature" href="motivation.html"><div class="feature-symbol">✦</div><h3>Daily Motivation</h3><p>Receive encouraging messages and caring reminders.</p><small>EXPLORE</small></a>
+  <a class="feature" href="about.html"><div class="feature-symbol">∞</div><h3>About Us</h3><p>Discover the purpose and vision behind this project.</p><small>EXPLORE</small></a>
+
+ </div>
+</section>
+
+<!-- NEW OVERTHINKING FEATURES -->
+
+<section class="features">
+ <div class="section-heading">
+  <h2>🦋 Discover Your Inner Universe</h2>
+  <p>Special interactive tools to understand your thoughts, practise confidence and find a calmer way forward.</p>
+ </div>
+
+ <div class="feature-grid">
+
+  <a class="feature" href="dream-peace-studio.html">
+   <div class="feature-symbol">🌙</div>
+   <h3>Dream Peace Studio</h3>
+   <p>Explore good dreams, difficult dreams, dream feelings and comforting endings.</p>
+   <span class="new-label">NEW EXPERIENCE</span>
+  </a>
+
+  <a class="feature" href="mind-scenario-simulator.html">
+   <div class="feature-symbol">🔮</div>
+   <h3>Mind Scenario Simulator</h3>
+   <p>Compare worst, best and realistic outcomes. Practise solutions instead of imagining the worst.</p>
+   <span class="new-label">REALITY PRACTICE</span>
+  </a>
+
+  <a class="feature" href="unsent-conversation.html">
+   <div class="feature-symbol">💌</div>
+   <h3>Unsent Conversation Room</h3>
+   <p>Practise expressing feelings privately without sending a message to anyone.</p>
+   <span class="new-label">PRIVATE EXPRESSION</span>
+  </a>
+
+  <a class="feature" href="mental-noise-cleaner.html">
+   <div class="feature-symbol">🧹</div>
+   <h3>Mental Noise Cleaner</h3>
+   <p>Sort repeated thoughts, separate facts from fears and focus on one thing at a time.</p>
+   <span class="new-label">MIND CLARITY</span>
+  </a>
+
+  <a class="feature" href="social-trainer.html">
+   <div class="feature-symbol">🗣️</div>
+   <h3>Social Situation Trainer</h3>
+   <p>Practise friendship, college, presentations, criticism and awkward situations.</p>
+   <span class="new-label">CONFIDENCE PRACTICE</span>
+  </a>
+
+  <a class="feature" href="happiness-garden.html">
+   <div class="feature-symbol">🌸</div>
+   <h3>Happiness Garden</h3>
+   <p>Complete small real-life activities and grow your own peaceful virtual garden.</p>
+   <span class="new-label">GROW YOUR HAPPINESS</span>
+  </a>
+
+  <a class="feature" href="worry-time-machine.html">
+   <div class="feature-symbol">⏳</div>
+   <h3>Worry Time Machine</h3>
+   <p>Separate past, present and future worries. Find one useful action for today.</p>
+   <span class="new-label">PRESENT MOMENT</span>
+  </a>
+
+  <a class="feature" href="mind-puzzle.html">
+   <div class="feature-symbol">🧩</div>
+   <h3>Mind Puzzle Challenge</h3>
+   <p>Try memory games, attention challenges, patterns and concentration activities.</p>
+   <span class="new-label">BRAIN CHALLENGE</span>
+  </a>
+
+  <a class="feature" href="self-talk-mirror.html">
+   <div class="feature-symbol">🪞</div>
+   <h3>Self-Talk Mirror</h3>
+   <p>Challenge harsh inner comments and practise a kinder, balanced inner voice.</p>
+   <span class="new-label">SELF-KINDNESS</span>
+  </a>
+
+ </div>
+</section>
+
+<section class="motivation">
+ <div class="label">A LITTLE LOVE FOR YOURSELF</div>
+ <h2>A Little Reminder for Yourself</h2>
+ <p id="Message">
+  Believe in yourself. You are stronger than your overthinking.
+  Take one small step today. Your journey matters.
+ </p>
+ <p class="po" id="positiveTheme">
+  Your feelings matter. Your progress matters. And you matter.
+ </p>
+ <button onclick="newPositiveMessage()">A New Motivation</button>
+</section>
+
+<div class="garden">
+ <div class="garden-glow"></div>
+ <svg viewBox="0 0 1200 220" preserveAspectRatio="xMidYMax slice">
+  <defs>
+   <linearGradient id="treeGold" x1="0" y1="0" x2="1" y2="1">
+    <stop offset="0%" stop-color="#e6c47a"/>
+    <stop offset="100%" stop-color="#5c9c8b"/>
+   </linearGradient>
+   <linearGradient id="flowerPink" x1="0" y1="0" x2="1" y2="1">
+    <stop offset="0%" stop-color="#fff0fa"/>
+    <stop offset="100%" stop-color="#db8dbb"/>
+   </linearGradient>
+  </defs>
+  <g fill="none" stroke="url(#treeGold)" stroke-width="7" stroke-linecap="round">
+   <path d="M90 220 Q100 130 80 65 M85 135 Q30 100 25 55 M85 115 Q140 90 160 45"/>
+   <path d="M1090 220 Q1080 125 1110 60 M1090 145 Q1030 100 1015 50 M1090 120 Q1150 95 1175 35"/>
+  </g>
+  <g fill="url(#flowerPink)" stroke="#ffe7ef" stroke-width="1">
+   <circle cx="25" cy="55" r="13"/><circle cx="45" cy="43" r="12"/>
+   <circle cx="65" cy="59" r="13"/><circle cx="42" cy="72" r="12"/>
+   <circle cx="160" cy="45" r="13"/><circle cx="140" cy="30" r="12"/>
+   <circle cx="125" cy="55" r="13"/><circle cx="1015" cy="50" r="13"/>
+   <circle cx="1035" cy="35" r="12"/><circle cx="1055" cy="60" r="13"/>
+   <circle cx="1175" cy="35" r="13"/><circle cx="1150" cy="55" r="12"/>
+  </g>
+  <g stroke="#79c6a2" stroke-width="3" fill="none">
+   <path d="M240 220 Q240 175 230 135 M280 220 Q280 180 295 135"/>
+   <path d="M890 220 Q880 180 870 130 M930 220 Q940 180 950 135"/>
+  </g>
+  <g fill="#bba0f2">
+   <circle cx="230" cy="135" r="5"/><circle cx="225" cy="145" r="5"/>
+   <circle cx="235" cy="150" r="5"/><circle cx="295" cy="135" r="5"/>
+   <circle cx="290" cy="145" r="5"/><circle cx="300" cy="155" r="5"/>
+   <circle cx="870" cy="130" r="5"/><circle cx="865" cy="143" r="5"/>
+   <circle cx="875" cy="153" r="5"/><circle cx="950" cy="135" r="5"/>
+   <circle cx="945" cy="145" r="5"/><circle cx="955" cy="155" r="5"/>
+  </g>
+  <g fill="#d987a9">
+   <circle cx="365" cy="188" r="9"/><circle cx="355" cy="182" r="7"/>
+   <circle cx="375" cy="180" r="7"/><circle cx="790" cy="190" r="9"/>
+   <circle cx="780" cy="183" r="7"/><circle cx="800" cy="181" r="7"/>
+  </g>
+  <g fill="#4d9a72">
+   <path d="M0 220 Q80 180 160 220 Q220 190 300 220 Q400 185 500 220 Q600 180 700 220 Q800 190 900 220 Q1000 185 1200 220Z"/>
+  </g>
+ </svg>
+</div>
+</main>
+
+<footer>
+ <p><strong>OVERTHINKING HELPER</strong></p>
+ <p>Your Mind Has Its Own Universe</p>
+ <p>Created with care for a more peaceful mind.</p>
+ <p>© 2026 Overthinking Helper. All rights reserved.</p>
+</footer>
+
+<script>
+const poMessages=[
+ {text:"Believe in yourself. You are stronger than your overthinking. Take one small step today. Your journey matters.",theme:"Your feelings matter. Your progress matters. And you matter."},
+ {text:"You do not need to have everything figured out today. Give yourself time to grow.",theme:"Be patient with yourself. Beautiful things take time."},
+ {text:"Your past does not define you. Every new day gives you another chance to begin again.",theme:"You deserve a fresh start and a peaceful heart."},
+ {text:"Stop comparing your journey with others. Your path is unique, and your progress is enough.",theme:"Celebrate your own little victories."},
+ {text:"A difficult day does not mean you have a difficult life. Rest, breathe and try again.",theme:"You are allowed to slow down. You are still growing."},
+ {text:"You are not behind in life. You are learning, growing and becoming stronger at your own pace.",theme:"Trust your own journey."},
+ {text:"You deserve the same kindness that you give to everyone else. Remember to love yourself too.",theme:"Self-love begins with how you treat yourself."},
+ {text:"Do not let one negative thought decide your whole day. There is still hope and beauty ahead.",theme:"Choose peace over unnecessary worry."},
+ {text:"You have survived difficult moments before. Remember the strength that lives within you.",theme:"You are stronger than you think."},
+ {text:"You do not have to be perfect to be worthy of love, respect and happiness.",theme:"You are enough, exactly as you are."},
+ {text:"Take a little break. Drink some water. Relax your mind. You deserve a moment of peace.",theme:"Taking care of yourself is never a waste of time."},
+ {text:"Small steps still move you forward. Never underestimate the power of trying again.",theme:"Every little effort counts."}
+];
+
+let poIndex=Math.floor(Date.now()/86400000)%poMessages.length;
+
+function showPoMessage(){
+ const message=document.getElementById("Message");
+ const theme=document.getElementById("positiveTheme");
+ if(message&&theme){
+  message.textContent=poMessages[poIndex].text;
+  theme.textContent=poMessages[poIndex].theme;
+ }
+}
+function newPositiveMessage(){
+ poIndex=(poIndex+1)%poMessages.length;
+ showPoMessage();
+}
+showPoMessage();
+</script>
+</body>
+</html>

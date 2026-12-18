@@ -1,0 +1,913 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" content="#080d32">
+<title>What If? Reality Simulator | Overthinking Helper</title>
+
+<style>
+*{margin:0;padding:0;box-sizing:border-box}
+
+:root{
+--gold:#f5d58a;
+--gold2:#fff0c2;
+--purple:#a78bfa;
+--cyan:#5ce9e5;
+--glass:rgba(15,24,65,.78);
+}
+
+body{
+font-family:Arial,sans-serif;
+color:#fff;
+min-height:100vh;
+background:
+radial-gradient(ellipse at 15% 20%,#30205d 0%,transparent 45%),
+radial-gradient(ellipse at 85% 75%,#102d60 0%,transparent 45%),
+linear-gradient(135deg,#05091f,#10153c,#090d2b);
+overflow-x:hidden;
+}
+
+body:before{
+content:"";
+position:fixed;
+inset:0;
+pointer-events:none;
+background-image:
+radial-gradient(2px 2px at 20% 30%,white,transparent),
+radial-gradient(2px 2px at 70% 20%,#ffe5a3,transparent),
+radial-gradient(2px 2px at 50% 80%,white,transparent),
+radial-gradient(2px 2px at 90% 60%,#b8a0ff,transparent);
+background-size:190px 190px;
+opacity:.6;
+animation:stars 12s linear infinite;
+}
+
+@keyframes stars{
+from{transform:translateY(0)}
+to{transform:translateY(-100px)}
+}
+
+header{
+position:relative;
+text-align:center;
+padding:35px 15px 20px;
+}
+
+header h1{
+color:var(--gold2);
+font-size:clamp(27px,5vw,43px);
+text-shadow:0 0 20px #e7b95d;
+margin-bottom:10px;
+}
+
+header p{
+color:#d7d8ff;
+line-height:1.7;
+max-width:750px;
+margin:auto;
+}
+
+.back{
+display:inline-block;
+margin:15px;
+color:var(--gold2);
+text-decoration:none;
+border:1px solid #d8b76b;
+padding:10px 17px;
+border-radius:25px;
+background:#ffffff12;
+}
+
+.container{
+width:min(1100px,94%);
+margin:auto;
+position:relative;
+}
+
+.card{
+background:var(--glass);
+border:1px solid #b9a2ff55;
+border-radius:20px;
+padding:22px;
+margin:18px 0;
+box-shadow:0 10px 35px #0005,0 0 18px #8e78ff16;
+backdrop-filter:blur(14px);
+}
+
+h2{
+color:var(--gold);
+font-size:21px;
+margin-bottom:14px;
+}
+
+h3{
+color:#d9ceff;
+margin-bottom:9px;
+}
+
+p{
+line-height:1.7;
+color:#e3e5ff;
+}
+
+.small{
+font-size:13px;
+color:#c4c9ed;
+}
+
+label{
+display:block;
+color:#e6dcff;
+margin:12px 0 7px;
+font-size:14px;
+}
+
+input,textarea,select{
+width:100%;
+padding:13px;
+border:1px solid #9f91d9;
+border-radius:12px;
+background:#080e30;
+color:white;
+font-size:15px;
+outline:none;
+}
+
+textarea{
+min-height:85px;
+resize:vertical;
+}
+
+input:focus,textarea:focus,select:focus{
+border-color:var(--gold);
+box-shadow:0 0 12px #f5d58a55;
+}
+
+button{
+border:none;
+border-radius:12px;
+padding:12px 17px;
+margin:5px 4px 5px 0;
+font-weight:bold;
+cursor:pointer;
+color:#10102b;
+background:linear-gradient(135deg,#fff0bd,#d9ac52);
+transition:.25s;
+}
+
+button:hover{
+transform:translateY(-2px);
+box-shadow:0 0 16px #f5d58a77;
+}
+
+.secondary{
+background:linear-gradient(135deg,#c9b4ff,#8e7bdf);
+}
+
+.cyan{
+background:linear-gradient(135deg,#a5fff3,#55cfc9);
+}
+
+.danger{
+background:linear-gradient(135deg,#ffb4c1,#e77d9a);
+}
+
+.grid{
+display:grid;
+grid-template-columns:repeat(auto-fit,minmax(210px,1fr));
+gap:12px;
+}
+
+.choice{
+border:1px solid #a99bdf88;
+border-radius:13px;
+padding:15px;
+background:#ffffff0b;
+cursor:pointer;
+transition:.2s;
+}
+
+.choice:hover,.choice.active{
+border-color:var(--gold);
+background:#d7b65c20;
+box-shadow:0 0 13px #d7b65c33;
+}
+
+.choice strong{
+display:block;
+color:var(--gold2);
+margin-bottom:6px;
+}
+
+.result{
+display:none;
+background:#ffffff0b;
+border:1px solid #b7a4f477;
+padding:16px;
+border-radius:15px;
+margin-top:14px;
+line-height:1.8;
+}
+
+.result.show{display:block}
+
+.result ul{
+padding-left:20px;
+margin:8px 0;
+}
+
+.result li{margin:5px 0}
+
+.tag{
+display:inline-block;
+padding:5px 10px;
+border-radius:20px;
+background:#a78bfa25;
+color:#e2d7ff;
+font-size:12px;
+margin:3px;
+}
+
+.meter{
+height:13px;
+background:#ffffff20;
+border-radius:20px;
+overflow:hidden;
+margin:12px 0;
+}
+
+.meter div{
+height:100%;
+width:50%;
+background:linear-gradient(90deg,#63e6d6,#f5d58a);
+transition:.3s;
+}
+
+.range{
+width:100%;
+accent-color:#f5d58a;
+}
+
+.history-item{
+border:1px solid #ffffff25;
+padding:13px;
+border-radius:12px;
+margin:10px 0;
+background:#ffffff09;
+}
+
+footer{
+text-align:center;
+padding:25px;
+color:#c4c9ed;
+font-size:13px;
+}
+
+.hidden{display:none!important}
+
+@media(max-width:600px){
+.card{padding:16px}
+header{padding-top:25px}
+button{padding:11px 13px}
+}
+</style>
+</head>
+
+<body>
+
+<a class="back" href="dashboard.html">← Back to Dashboard</a>
+
+<header>
+<h1>✨ What If? Reality Simulator</h1>
+<p>Explore your fears. Discover realistic possibilities. Prepare solutions.
+Your thoughts are not predictions of your future.</p>
+</header>
+
+<main class="container">
+
+<section class="card">
+<h2>🌙 1. Choose Your What If Thought</h2>
+<p>Which thought is disturbing your peace right now?</p>
+
+<div class="grid" id="choices">
+<div class="choice" data-thought="What if I fail?"><strong>🎓 Failure Fear</strong><span class="small">What if I fail?</span></div>
+<div class="choice" data-thought="What if people judge me?"><strong>👀 Judgement Fear</strong><span class="small">What will people think?</span></div>
+<div class="choice" data-thought="What if they reject me?"><strong>💔 Rejection Fear</strong><span class="small">What if they don't accept me?</span></div>
+<div class="choice" data-thought="What if I embarrass myself?"><strong>🌸 Embarrassment</strong><span class="small">What if I make a mistake?</span></div>
+<div class="choice" data-thought="What if my future goes wrong?"><strong>🌌 Future Fear</strong><span class="small">What if my future is bad?</span></div>
+<div class="choice" data-thought="What if I make the wrong decision?"><strong>🧭 Decision Fear</strong><span class="small">What if I choose wrongly?</span></div>
+<div class="choice" data-thought="What if I lose someone important?"><strong>🫂 Relationship Fear</strong><span class="small">What if I lose someone?</span></div>
+<div class="choice" data-thought="What if I am not good enough?"><strong>🦋 Self-Doubt</strong><span class="small">What if I am not enough?</span></div>
+</div>
+
+<label>Or write your own worry</label>
+<textarea id="customThought" placeholder="Example: What if I cannot explain my answer in class?"></textarea>
+
+<label>How strongly is this worry affecting you?</label>
+<input class="range" type="range" id="fearLevel" min="1" max="10" value="7">
+<p class="small">Fear intensity: <strong id="fearValue">7/10</strong></p>
+
+<button onclick="startSimulation()">Explore My Thought ✨</button>
+
+<div class="result" id="thoughtResult"></div>
+</section>
+
+<section class="card">
+<h2>🔮 2. Three Possible Realities</h2>
+<p>One fear does not mean only one outcome is possible.</p>
+
+<div class="grid">
+<div class="choice">
+<strong>🌧️ Worst Case</strong>
+<p class="small">What is the difficult outcome you fear?</p>
+</div>
+<div class="choice">
+<strong>🌷 Best Case</strong>
+<p class="small">What could go better than expected?</p>
+</div>
+<div class="choice">
+<strong>🌤️ Realistic Case</strong>
+<p class="small">What is a balanced outcome, including uncertainty?</p>
+</div>
+</div>
+
+<div id="outcomes" class="result"></div>
+<button class="secondary" onclick="generateReality()">Generate My Three Realities</button>
+</section>
+
+<section class="card">
+<h2>⚖️ 3. Fear vs Facts Detector</h2>
+<p>Let's check whether your mind is assuming something without enough evidence.</p>
+
+<label>What is your mind telling you?</label>
+<textarea id="fearStory" placeholder="Example: Everyone will laugh at me if I make a mistake."></textarea>
+
+<label>What facts support this thought?</label>
+<textarea id="supportFacts" placeholder="Write only what you actually know."></textarea>
+
+<label>What facts do not support this thought?</label>
+<textarea id="againstFacts" placeholder="Example: I have seen other students make mistakes and continue."></textarea>
+
+<button onclick="checkFacts()">Check My Thinking</button>
+<div class="result" id="factsResult"></div>
+</section>
+
+<section class="card">
+<h2>📊 4. Possibility Meter</h2>
+<p>How likely do you think the feared outcome is? This is your personal estimate, not a scientific prediction.</p>
+
+<label>My estimated likelihood</label>
+<input class="range" type="range" min="0" max="100" value="50" id="likelihood">
+<h3><span id="likelihoodValue">50</span>% estimated likelihood</h3>
+<div class="meter"><div id="likelihoodBar"></div></div>
+<p id="likelihoodMessage" class="small">A worry can feel certain even when the outcome is uncertain.</p>
+
+<label>What evidence would help me make a more balanced estimate?</label>
+<textarea id="evidence"></textarea>
+</section>
+
+<section class="card">
+<h2>🛡️ 5. Control vs No-Control Map</h2>
+<p>Spend your energy on what you can influence.</p>
+
+<div class="grid">
+<div>
+<h3>💚 I Can Control</h3>
+<textarea id="canControl" placeholder="My preparation, effort, response, practice..."></textarea>
+</div>
+<div>
+<h3>🌙 I Cannot Fully Control</h3>
+<textarea id="cannotControl" placeholder="Other people's opinions, unexpected events..."></textarea>
+</div>
+</div>
+
+<button onclick="makeControlPlan()">Create My Control Plan</button>
+<div class="result" id="controlResult"></div>
+</section>
+
+<section class="card">
+<h2>🧰 6. My Backup Plan – Plan B</h2>
+<p>Even if something does not go as expected, you can prepare a next step.</p>
+
+<label>If the difficult outcome happens, what might happen?</label>
+<textarea id="problem" placeholder="Describe the possible challenge..."></textarea>
+
+<label>What could I do next?</label>
+<textarea id="backup" placeholder="Example: Ask for feedback, practise again, seek support..."></textarea>
+
+<label>Who or what could support me?</label>
+<input id="support" placeholder="A friend, lecturer, family member, helpful resource...">
+
+<button onclick="makeBackup()">Build My Backup Plan</button>
+<div class="result" id="backupResult"></div>
+</section>
+
+<section class="card">
+<h2>💡 7. Practical Solution Finder</h2>
+<p>Choose your situation to get a small action idea.</p>
+
+<select id="category">
+<option value="study">Study / Exam / Presentation</option>
+<option value="relationship">Relationship / Friendship</option>
+<option value="confidence">Confidence / Self-Doubt</option>
+<option value="decision">Making a Decision</option>
+<option value="future">Future / Career</option>
+<option value="social">Social Situations</option>
+<option value="general">General Overthinking</option>
+</select>
+
+<label>What is the main problem?</label>
+<textarea id="solutionProblem" placeholder="Explain your situation in a few words..."></textarea>
+
+<button onclick="findSolution()">Find My Next Step</button>
+<div class="result" id="solutionResult"></div>
+</section>
+
+<section class="card">
+<h2>💗 8. What Would You Tell a Friend?</h2>
+<p>Imagine your close friend has exactly the same worry. What kind words would you tell them?</p>
+
+<textarea id="friendAdvice" placeholder="I would tell my friend..."></textarea>
+
+<button onclick="friendReflection()">Reflect With Kindness</button>
+<div class="result" id="friendResult"></div>
+</section>
+
+<section class="card">
+<h2>🦋 9. Small Courage Challenge</h2>
+<p>You don't have to solve your whole life today. Choose one small step.</p>
+
+<div class="grid">
+<div class="choice" onclick="chooseChallenge('Practise for five minutes.')">📚 Practise for 5 minutes</div>
+<div class="choice" onclick="chooseChallenge('Ask one question.')">🙋 Ask one question</div>
+<div class="choice" onclick="chooseChallenge('Take one small step towards my goal.')">🌱 Take one small step</div>
+<div class="choice" onclick="chooseChallenge('Speak kindly to myself today.')">💗 Speak kindly to myself</div>
+<div class="choice" onclick="chooseChallenge('Take a short break and return calmly.')">🌙 Take a mindful break</div>
+<div class="choice" onclick="chooseChallenge('Talk to someone I trust.')">🫂 Reach out for support</div>
+</div>
+
+<div id="challengeResult" class="result"></div>
+</section>
+
+<section class="card">
+<h2>🌸 10. Calm-Down Corner</h2>
+<p>Pause before solving the problem. Try this simple grounding exercise.</p>
+
+<h3 id="groundingStep">Look around and name 5 things you can see.</h3>
+<p class="small" id="groundingCount">Step 1 of 5</p>
+<button onclick="nextGrounding()">Next Grounding Step</button>
+<button class="secondary" onclick="resetGrounding()">Start Again</button>
+</section>
+
+<section class="card">
+<h2>🪞 11. Reality Reminder</h2>
+<div class="result show">
+<h3>Remember these truths:</h3>
+<ul>
+<li>A thought is not a fact.</li>
+<li>A possibility is not a guarantee.</li>
+<li>You cannot predict every future event.</li>
+<li>Mistakes can become learning experiences.</li>
+<li>You can prepare without punishing yourself with worry.</li>
+<li>You only need to take the next manageable step.</li>
+</ul>
+</div>
+<button onclick="randomReminder()">Give Me Another Reminder 💛</button>
+<div id="reminder" class="result"></div>
+</section>
+
+<section class="card">
+<h2>📖 12. Save My Reality Journey</h2>
+<label>What did I learn from this exercise?</label>
+<textarea id="lesson" placeholder="Today I learned that..."></textarea>
+
+<label>What is my next small action?</label>
+<input id="nextAction" placeholder="My next step is...">
+
+<button onclick="saveJourney()">Save My Journey 💾</button>
+<div id="saveResult" class="result"></div>
+</section>
+
+<section class="card">
+<h2>📚 13. My Saved Reality Journeys</h2>
+<div id="historyList"></div>
+<button class="secondary" onclick="exportHistory()">Export My Journeys</button>
+<button class="danger" onclick="clearHistory()">Clear All History</button>
+</section>
+
+<section class="card">
+<h2>🌟 14. My Progress</h2>
+<div class="grid">
+<div class="choice">
+<strong id="totalCount">0</strong>
+<p class="small">Journeys saved</p>
+</div>
+<div class="choice">
+<strong id="actionCount">0</strong>
+<p class="small">Actions planned</p>
+</div>
+<div class="choice">
+<strong id="practiceCount">0</strong>
+<p class="small">Courage challenges</p>
+</div>
+</div>
+<p class="small">Progress is about practising, not being perfect.</p>
+</section>
+
+<section class="card">
+<h2>💌 A Gentle Message</h2>
+<div class="result show" id="gentleMessage">
+You don't have to know exactly how everything will turn out.
+You can prepare, adapt and ask for help when needed.
+Your future is not decided by one anxious thought. 💙
+</div>
+<button class="secondary" onclick="speakMessage()">🔊 Read Message</button>
+<button onclick="newMessage()">New Caring Message</button>
+</section>
+
+</main>
+
+<footer>
+Overthinking Helper · Your Mind Has Its Own Universe ✨
+<p>These exercises offer self-reflection support, not a prediction or professional mental health diagnosis.</p>
+</footer>
+
+<script>
+const KEY="oh_what_if_simulator_v1";
+let selectedThought="";
+let currentChallenge="";
+let groundIndex=0;
+
+const $=id=>document.getElementById(id);
+
+function getData(){
+try{return JSON.parse(localStorage.getItem(KEY))||{history:[],challenges:[]}}
+catch(e){return {history:[],challenges:[]}}
+}
+
+function setData(data){
+localStorage.setItem(KEY,JSON.stringify(data));
+}
+
+function show(id,html){
+$(id).innerHTML=html;
+$(id).classList.add("show");
+}
+
+document.querySelectorAll(".choice[data-thought]").forEach(item=>{
+item.addEventListener("click",()=>{
+document.querySelectorAll(".choice[data-thought]").forEach(x=>x.classList.remove("active"));
+item.classList.add("active");
+selectedThought=item.dataset.thought;
+$("customThought").value="";
+});
+});
+
+$("fearLevel").addEventListener("input",()=>{
+$("fearValue").textContent=$("fearLevel").value+"/10";
+});
+
+$("likelihood").addEventListener("input",()=>{
+let n=Number($("likelihood").value);
+$("likelihoodValue").textContent=n;
+$("likelihoodBar").style.width=n+"%";
+
+$("likelihoodMessage").textContent=
+n<30?"Your estimate is low. Notice whether fear is making the outcome feel bigger than the evidence.":
+n<70?"There is uncertainty. Consider preparing calmly instead of repeatedly predicting.":
+"Your estimate is high. Check what evidence supports it and what other outcomes remain possible.";
+});
+
+function getThought(){
+return $("customThought").value.trim()||selectedThought;
+}
+
+function startSimulation(){
+let thought=getThought();
+
+if(!thought){
+alert("Please select or write a What If thought first.");
+return;
+}
+
+show("thoughtResult",`
+<h3>💙 Your Thought</h3>
+<p>${escapeHTML(thought)}</p>
+<p>Your mind is trying to prepare you for uncertainty. Let's explore possibilities instead of treating this thought as a fact.</p>
+<p><span class="tag">Fear intensity: ${$("fearLevel").value}/10</span></p>
+`);
+generateReality();
+}
+
+function generateReality(){
+let thought=getThought();
+if(!thought){
+alert("Select or write your worry first.");
+return;
+}
+
+let category=$("category").value;
+let sets={
+study:{
+worst:"You may find a question difficult, make a mistake or receive a result below your expectation.",
+best:"You may understand more than expected, answer confidently or receive helpful feedback.",
+real:"You may experience a mixture of things. Some parts may go well and others may need more practice."
+},
+relationship:{
+worst:"There may be a misunderstanding or someone may not respond as you hoped.",
+best:"You may communicate openly and understand each other better.",
+real:"The other person may have their own feelings and circumstances. A calm conversation may clarify things."
+},
+confidence:{
+worst:"You may feel nervous or struggle to express yourself.",
+best:"You may discover that you can do more than you expected.",
+real:"You may feel nervous at first but become more comfortable with practice."
+},
+decision:{
+worst:"Your choice may not work exactly as expected.",
+best:"Your choice may create a useful opportunity.",
+real:"You may learn from the decision and adjust your direction if necessary."
+},
+future:{
+worst:"A plan may change or take longer than expected.",
+best:"New opportunities may appear.",
+real:"Your future will likely involve a mixture of progress, challenges and changes."
+},
+social:{
+worst:"A conversation may feel awkward.",
+best:"You may connect with someone and enjoy the interaction.",
+real:"Some moments may be comfortable and others awkward. That is normal."
+},
+general:{
+worst:"The situation may be difficult or disappointing.",
+best:"Things may work out better than expected.",
+real:"The outcome may be mixed, uncertain or different from what you imagined."
+}
+};
+
+let s=sets[category]||sets.general;
+
+show("outcomes",`
+<h3>🌧️ Worst-Case Possibility</h3>
+<p>${s.worst}</p>
+<h3>🌷 Best-Case Possibility</h3>
+<p>${s.best}</p>
+<h3>🌤️ A Balanced Possibility</h3>
+<p>${s.real}</p>
+<hr style="border-color:#ffffff30;margin:14px 0">
+<h3>💛 Reality Reminder</h3>
+<p>Even if the difficult outcome happens, it does not mean you have no options. You can pause, seek support and decide your next step.</p>
+`);
+}
+
+function checkFacts(){
+let fear=$("fearStory").value.trim();
+let support=$("supportFacts").value.trim();
+let against=$("againstFacts").value.trim();
+
+if(!fear){alert("Write the thought you want to examine.");return;}
+
+show("factsResult",`
+<h3>🔍 Your Thinking Check</h3>
+<p><b>Your worry:</b> ${escapeHTML(fear)}</p>
+<p><b>Evidence supporting it:</b> ${escapeHTML(support||"No evidence added yet.")}</p>
+<p><b>Evidence against it:</b> ${escapeHTML(against||"No alternative evidence added yet.")}</p>
+<h3>🌷 Balanced Question</h3>
+<p>What else could happen? What would I say if I were looking at this situation calmly?</p>
+<p>Try replacing certainty with: "I am worried this might happen, but I do not know the outcome yet."</p>
+`);
+}
+
+function makeControlPlan(){
+let yes=$("canControl").value.trim();
+let no=$("cannotControl").value.trim();
+
+show("controlResult",`
+<h3>💚 Your Control Plan</h3>
+<p><b>Things you can influence:</b> ${escapeHTML(yes||"Identify one small action you can take.")}</p>
+<p><b>Things outside your full control:</b> ${escapeHTML(no||"Allow some uncertainty to remain.")}</p>
+<p><b>Your focus:</b> Choose one controllable action. Release the expectation that you must control every result.</p>
+`);
+}
+
+function makeBackup(){
+let problem=$("problem").value.trim();
+let backup=$("backup").value.trim();
+let support=$("support").value.trim();
+
+if(!problem){alert("Describe the possible challenge first.");return;}
+
+show("backupResult",`
+<h3>🛡️ Your Plan B</h3>
+<p><b>If this happens:</b> ${escapeHTML(problem)}</p>
+<p><b>My next response:</b> ${escapeHTML(backup||"Pause, understand what happened and choose one helpful next step.")}</p>
+<p><b>My support:</b> ${escapeHTML(support||"Someone I trust or a suitable support resource.")}</p>
+<p>You do not need to solve every possible problem in advance. A simple backup plan is enough.</p>
+`);
+}
+
+function findSolution(){
+let cat=$("category").value;
+let problem=$("solutionProblem").value.trim();
+
+let solutions={
+study:["Break the task into one small section.","Practise explaining one answer aloud.","Ask a lecturer or classmate about one unclear point."],
+relationship:["Avoid assuming you know what the other person thinks.","Give yourself time before replying.","If appropriate, communicate calmly and respectfully."],
+confidence:["Start with a small action instead of waiting to feel fully confident.","Practise once in a safe environment.","Notice effort, not only the result."],
+decision:["Write down your options.","Compare the benefits, risks and practical limits.","Choose a reasonable next step and review it later."],
+future:["Identify one skill or task you can work on now.","Break a large goal into smaller steps.","Ask someone experienced for guidance."],
+social:["Prepare one simple sentence to begin the conversation.","Focus on listening instead of judging yourself.","Remember that small awkward moments are normal."],
+general:["Name the worry clearly.","Separate facts from assumptions.","Choose one helpful action you can take today."]
+};
+
+show("solutionResult",`
+<h3>💡 Your Situation</h3>
+<p>${escapeHTML(problem||"You want to manage an overthinking moment.")}</p>
+<h3>🌱 Three Small Solutions</h3>
+<ol>${solutions[cat].map(x=>"<li>"+x+"</li>").join("")}</ol>
+<p><b>Remember:</b> Pick only one step to begin. You do not need to do everything at once.</p>
+`);
+}
+
+function friendReflection(){
+let advice=$("friendAdvice").value.trim();
+if(!advice){alert("Write one kind message to your friend first.");return;}
+
+show("friendResult",`
+<h3>💗 Now Give Those Words to Yourself</h3>
+<p>"${escapeHTML(advice)}"</p>
+<p>You deserve the same patience, understanding and kindness that you would offer someone you care about.</p>
+`);
+}
+
+function chooseChallenge(value){
+currentChallenge=value;
+show("challengeResult",`
+<h3>🦋 Your Courage Challenge</h3>
+<p>${escapeHTML(value)}</p>
+<p>Try it at your own pace. Small actions count.</p>
+<button onclick="completeChallenge()">I Completed This Challenge ✓</button>
+`);
+}
+
+function completeChallenge(){
+if(!currentChallenge)return;
+let data=getData();
+data.challenges.push({task:currentChallenge,date:new Date().toLocaleString()});
+setData(data);
+show("challengeResult","<h3>🌟 Well done!</h3><p>You took a small step. Progress does not need to be perfect.</p>");
+updateStats();
+}
+
+const grounding=[
+"Look around and name 5 things you can see.",
+"Notice 4 things you can physically feel.",
+"Listen carefully and name 3 things you can hear.",
+"Notice 2 things you can smell, or two scents you enjoy.",
+"Notice 1 thing you appreciate about this moment."
+];
+
+function nextGrounding(){
+groundIndex++;
+if(groundIndex>=grounding.length){
+groundIndex=0;
+$("groundingStep").textContent="You completed the grounding exercise. Take a gentle breath.";
+$("groundingCount").textContent="Completed ✨";
+return;
+}
+$("groundingStep").textContent=grounding[groundIndex];
+$("groundingCount").textContent="Step "+(groundIndex+1)+" of 5";
+}
+
+function resetGrounding(){
+groundIndex=0;
+$("groundingStep").textContent=grounding[0];
+$("groundingCount").textContent="Step 1 of 5";
+}
+
+const reminders=[
+"A difficult possibility is not a guaranteed future.",
+"You can be nervous and still take a small step.",
+"You are allowed to learn as you go.",
+"Your worth is not decided by one result.",
+"You do not need to solve tomorrow today.",
+"Uncertainty is uncomfortable, but it is part of life."
+];
+
+function randomReminder(){
+show("reminder","💛 "+reminders[Math.floor(Math.random()*reminders.length)]);
+}
+
+function saveJourney(){
+let thought=getThought();
+if(!thought){alert("Select or write a thought before saving.");return;}
+
+let data=getData();
+data.history.unshift({
+thought:thought,
+lesson:$("lesson").value.trim(),
+action:$("nextAction").value.trim(),
+date:new Date().toLocaleString()
+});
+
+data.history=data.history.slice(0,100);
+setData(data);
+
+show("saveResult","<h3>💾 Journey Saved!</h3><p>Your reflection is saved on this device.</p>");
+renderHistory();
+updateStats();
+}
+
+function renderHistory(){
+let data=getData();
+let list=$("historyList");
+
+if(!data.history.length){
+list.innerHTML='<p class="small">No saved journeys yet. Your first reflection can start here.</p>';
+return;
+}
+
+list.innerHTML=data.history.map((item,i)=>`
+<div class="history-item">
+<strong style="color:#f5d58a">${escapeHTML(item.thought)}</strong>
+<p class="small">${escapeHTML(item.date)}</p>
+<p><b>What I learned:</b> ${escapeHTML(item.lesson||"Not added")}</p>
+<p><b>My next action:</b> ${escapeHTML(item.action||"Not added")}</p>
+<button class="secondary" onclick="deleteJourney(${i})">Delete</button>
+</div>
+`).join("");
+}
+
+function deleteJourney(i){
+let data=getData();
+data.history.splice(i,1);
+setData(data);
+renderHistory();
+updateStats();
+}
+
+function clearHistory(){
+if(!confirm("Delete all saved journeys from this device?"))return;
+let data=getData();
+data.history=[];
+setData(data);
+renderHistory();
+updateStats();
+}
+
+function updateStats(){
+let data=getData();
+$("totalCount").textContent=data.history.length;
+$("actionCount").textContent=data.history.filter(x=>x.action).length;
+$("practiceCount").textContent=data.challenges.length;
+}
+
+function exportHistory(){
+let data=getData();
+if(!data.history.length){alert("No journeys to export yet.");return;}
+
+let textData=data.history.map((x,i)=>
+"Journey "+(i+1)+"\nDate: "+x.date+
+"\nThought: "+x.thought+
+"\nLesson: "+x.lesson+
+"\nNext action: "+x.action+"\n"
+).join("\n-------------------\n");
+
+let blob=new Blob([textData],{type:"text/plain"});
+let url=URL.createObjectURL(blob);
+let a=document.createElement("a");
+a.href=url;
+a.download="my-reality-journeys.txt";
+a.click();
+URL.revokeObjectURL(url);
+}
+
+function newMessage(){
+$("gentleMessage").textContent=reminders[Math.floor(Math.random()*reminders.length)]+" 💙";
+}
+
+function speakMessage(){
+if(!("speechSynthesis" in window)){
+alert("Voice reading is not supported in this browser.");
+return;
+}
+let msg=new SpeechSynthesisUtterance($("gentleMessage").textContent);
+msg.lang="en-US";
+speechSynthesis.cancel();
+speechSynthesis.speak(msg);
+}
+
+function escapeHTML(value){
+return String(value).replace(/[&<>"']/g,char=>({
+"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"
+}[char]));
+}
+
+renderHistory();
+updateStats();
+</script>
+
+</body>
+</html>

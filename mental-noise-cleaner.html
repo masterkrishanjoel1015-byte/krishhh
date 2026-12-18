@@ -1,0 +1,652 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" content="#080d32">
+<title>Mental Noise Cleaner | Overthinking Helper</title>
+
+<style>
+*{margin:0;padding:0;box-sizing:border-box}
+:root{
+--gold:#f5d58a;
+--goldlight:#fff0c2;
+--purple:#a78bfa;
+--cyan:#5ce9e5;
+--glass:rgba(15,24,65,.78);
+--text:#f7f3ff;
+}
+body{
+font-family:Arial,sans-serif;
+color:var(--text);
+min-height:100vh;
+background:
+radial-gradient(ellipse at 15% 20%,#392b75 0%,transparent 38%),
+radial-gradient(ellipse at 85% 80%,#123e64 0%,transparent 40%),
+linear-gradient(135deg,#05091f,#11133d,#080d32);
+overflow-x:hidden;
+}
+body:before{
+content:"";
+position:fixed;inset:0;pointer-events:none;
+background-image:
+radial-gradient(2px 2px at 20% 30%,#fff 50%,transparent),
+radial-gradient(2px 2px at 70% 20%,#f5d58a 50%,transparent),
+radial-gradient(2px 2px at 50% 80%,#fff 50%,transparent),
+radial-gradient(2px 2px at 90% 60%,#bca5ff 50%,transparent);
+background-size:190px 170px;
+opacity:.65;
+animation:stars 12s linear infinite;
+}
+@keyframes stars{to{background-position:190px 170px}}
+header{
+position:relative;text-align:center;padding:38px 15px 25px;
+}
+header h1{
+font-size:clamp(27px,5vw,42px);
+color:var(--goldlight);
+text-shadow:0 0 18px #e8c46b;
+}
+header p{margin-top:12px;color:#d9d6f7;line-height:1.6}
+.moon{
+font-size:38px;
+filter:drop-shadow(0 0 15px #f5d58a);
+margin-bottom:10px;
+}
+.container{width:min(1100px,94%);margin:auto;position:relative}
+.card{
+background:var(--glass);
+border:1px solid rgba(245,213,138,.35);
+border-radius:20px;padding:20px;margin:17px 0;
+backdrop-filter:blur(14px);
+box-shadow:0 8px 30px #0005,0 0 18px #8c70ff12;
+}
+h2{color:var(--goldlight);font-size:20px;margin-bottom:13px}
+h3{color:#e9dfff;margin-bottom:10px}
+p{line-height:1.6}
+.small{font-size:13px;color:#c6c4e8}
+button,select,input,textarea{font:inherit}
+button{
+border:1px solid #f5d58a88;
+border-radius:12px;padding:11px 15px;
+background:linear-gradient(135deg,#51428d,#252c68);
+color:white;cursor:pointer;margin:5px;
+transition:.25s;
+}
+button:hover{
+transform:translateY(-2px);
+box-shadow:0 0 16px #f5d58a55;
+}
+button.active{
+background:linear-gradient(135deg,#9873d9,#347d94);
+border-color:var(--gold);
+}
+.primary{
+background:linear-gradient(135deg,#b68a36,#7854b4);
+color:#fff;font-weight:bold;
+}
+.danger{border-color:#ff9baf;background:#612b54}
+input,select,textarea{
+width:100%;padding:12px;margin:7px 0;
+border-radius:10px;border:1px solid #a99be080;
+background:#10183e;color:white;
+}
+textarea{min-height:90px;resize:vertical}
+select option{background:#10183e}
+.grid{
+display:grid;
+grid-template-columns:repeat(auto-fit,minmax(210px,1fr));
+gap:12px;
+}
+.choice{
+width:100%;text-align:left;min-height:48px;
+}
+.result{
+padding:15px;border-radius:13px;
+background:#26315b;border:1px solid #8b83c477;
+margin-top:12px;line-height:1.7;
+}
+.score{
+font-size:34px;color:var(--goldlight);
+font-weight:bold;text-shadow:0 0 12px #e5bd67;
+}
+.bar{
+height:12px;background:#252b54;border-radius:20px;overflow:hidden;
+margin:10px 0;
+}
+.bar span{
+display:block;height:100%;width:0%;
+background:linear-gradient(90deg,#5ce9e5,#a78bfa,#f5d58a);
+transition:width .5s;
+}
+.tag{
+display:inline-block;padding:6px 10px;
+border:1px solid #b9a6ee66;border-radius:20px;
+margin:4px;font-size:12px;color:#e8dfff;
+}
+footer{text-align:center;padding:25px;color:#c7c2e9;font-size:13px}
+.hidden{display:none}
+.center{text-align:center}
+hr{border:0;border-top:1px solid #ffffff22;margin:15px 0}
+</style>
+</head>
+
+<body>
+
+<header>
+<div class="moon">☾</div>
+<h1>MENTAL NOISE CLEANER</h1>
+<p>Your mind deserves space, clarity and peace.<br>
+A little cleaning for a busy mind. ✨</p>
+</header>
+
+<main class="container">
+
+<section class="card center">
+<h2>🌌 Welcome to Your Mind Cleaning Space</h2>
+<p>Too many thoughts? Feeling confused? Let's organise your mind one thought at a time.</p>
+<div style="margin-top:15px">
+<span class="tag">Thought Sorting</span>
+<span class="tag">Fear vs Facts</span>
+<span class="tag">Mental Reset</span>
+<span class="tag">Solution Finder</span>
+</div>
+</section>
+
+<section class="card">
+<h2>1. 🧠 Mind Noise Scanner</h2>
+<p>How noisy does your mind feel right now?</p>
+<div class="grid" id="noiseChoices">
+<button class="choice" data-score="1">🌿 Very quiet</button>
+<button class="choice" data-score="2">✨ A little busy</button>
+<button class="choice" data-score="3">🌙 Quite noisy</button>
+<button class="choice" data-score="4">🌪️ Very noisy</button>
+<button class="choice" data-score="5">💭 Too many thoughts</button>
+</div>
+<div id="noiseResult" class="result">Choose one option to check your mental noise.</div>
+</section>
+
+<section class="card">
+<h2>2. 🗂️ Thought Sorting Machine</h2>
+<p>Select the thoughts currently bothering you. You don't need to write everything.</p>
+<div class="grid" id="thoughtChoices">
+<button class="choice" data-thought="Fear of being judged" data-type="Fear">Fear of being judged</button>
+<button class="choice" data-thought="Thinking about the past" data-type="Regret">Thinking about the past</button>
+<button class="choice" data-thought="Worrying about the future" data-type="Future worry">Worrying about the future</button>
+<button class="choice" data-thought="College or study pressure" data-type="Stress">College or study pressure</button>
+<button class="choice" data-thought="Friendship problems" data-type="Relationship">Friendship problems</button>
+<button class="choice" data-thought="Feeling misunderstood" data-type="Emotional">Feeling misunderstood</button>
+<button class="choice" data-thought="Making a wrong decision" data-type="Confusion">Making a wrong decision</button>
+<button class="choice" data-thought="Comparing myself with others" data-type="Self-doubt">Comparing myself with others</button>
+<button class="choice" data-thought="Fear of failure" data-type="Fear">Fear of failure</button>
+<button class="choice" data-thought="Too many responsibilities" data-type="Stress">Too many responsibilities</button>
+<button class="choice" data-thought="Feeling lonely" data-type="Emotional">Feeling lonely</button>
+<button class="choice" data-thought="Something I cannot control" data-type="Uncontrollable">Something I cannot control</button>
+</div>
+<button class="primary" onclick="sortThoughts()">Organise My Thoughts</button>
+<div id="sortingResult" class="result">Your selected thoughts will appear here.</div>
+</section>
+
+<section class="card">
+<h2>3. 🔁 Repeated Thought Detector</h2>
+<p>Which thought keeps coming back again and again?</p>
+<input id="repeatThought" placeholder="Example: What if everyone laughs at me?">
+<button class="primary" onclick="detectRepeat()">Check Repeated Thought</button>
+<div id="repeatResult" class="result">Let's understand your repeated thought.</div>
+</section>
+
+<section class="card">
+<h2>4. ⚖️ Fact or Fear?</h2>
+<p>Choose what best describes your thought.</p>
+<input id="factThought" placeholder="What are you thinking?">
+<select id="factType">
+<option value="fear">I am imagining something bad may happen</option>
+<option value="fact">I have evidence that this happened</option>
+<option value="uncertain">I am not sure whether it is true</option>
+</select>
+<button class="primary" onclick="checkFact()">Check My Thought</button>
+<div id="factResult" class="result">Let's separate facts from assumptions.</div>
+</section>
+
+<section class="card">
+<h2>5. 🚦 Urgent or Not?</h2>
+<p>Does this thought need your attention right now?</p>
+<input id="urgentThought" placeholder="Enter a worry or task">
+<select id="urgentChoice">
+<option value="now">Yes, it needs action now</option>
+<option value="later">It can wait until later</option>
+<option value="outside">It is outside my control</option>
+<option value="unsure">I am not sure</option>
+</select>
+<button class="primary" onclick="checkUrgent()">Sort My Priority</button>
+<div id="urgentResult" class="result">Let's decide what deserves your attention.</div>
+</section>
+
+<section class="card">
+<h2>6. 🧹 Keep or Release?</h2>
+<p>Select a thought and decide what you want to do with it.</p>
+<input id="keepThought" placeholder="Enter a thought you want to organise">
+<div class="grid">
+<button onclick="keepRelease('keep')">💎 Keep this thought</button>
+<button onclick="keepRelease('release')">🕊️ Release this worry</button>
+</div>
+<div id="keepResult" class="result">You are allowed to choose which thoughts deserve your energy.</div>
+</section>
+
+<section class="card">
+<h2>7. 🗑️ Mental Dustbin</h2>
+<p>Choose a worry you are ready to stop carrying for this exercise.</p>
+<div class="grid" id="dustChoices">
+<button class="choice">Fear of others' opinions</button>
+<button class="choice">Past mistakes I cannot change</button>
+<button class="choice">Trying to please everyone</button>
+<button class="choice">Imagining every possible problem</button>
+<button class="choice">Comparing my journey</button>
+<button class="choice">Expecting perfection</button>
+</div>
+<button class="primary" onclick="releaseDust()">Release Selected Worries</button>
+<div id="dustResult" class="result">Select any worries you want to put down for now.</div>
+</section>
+
+<section class="card">
+<h2>8. 🎯 One Thought at a Time</h2>
+<p>Choose the single thought you want to focus on first.</p>
+<select id="oneThought">
+<option>My studies</option>
+<option>My friendship</option>
+<option>My confidence</option>
+<option>My future</option>
+<option>My personal feelings</option>
+<option>Something else</option>
+</select>
+<button class="primary" onclick="oneFocus()">Start One-Thought Focus</button>
+<div id="oneResult" class="result">You don't have to solve everything at once.</div>
+</section>
+
+<section class="card">
+<h2>9. 🧭 Control Filter</h2>
+<p>What can you do about this situation?</p>
+<input id="controlThought" placeholder="Describe your situation">
+<select id="controlChoice">
+<option value="control">I can take some action</option>
+<option value="partial">I can control only part of it</option>
+<option value="none">I cannot control this situation</option>
+</select>
+<button class="primary" onclick="controlFilter()">Find My Control</button>
+<div id="controlResult" class="result">Let's focus on what is within your control.</div>
+</section>
+
+<section class="card">
+<h2>10. 💡 Positive Replacement</h2>
+<p>Choose a negative thought and find a kinder, more balanced alternative.</p>
+<select id="negativeThought">
+<option value="fail">I am going to fail.</option>
+<option value="judged">Everyone will judge me.</option>
+<option value="alone">Nobody understands me.</option>
+<option value="perfect">I must be perfect.</option>
+<option value="late">I am behind everyone.</option>
+<option value="mistake">I made a mistake, so I am useless.</option>
+<option value="future">My future will be terrible.</option>
+</select>
+<button class="primary" onclick="replaceThought()">Give Me a Balanced Thought</button>
+<div id="replacementResult" class="result">A thought is not automatically a fact.</div>
+</section>
+
+<section class="card">
+<h2>11. 🛠️ Solution Finder</h2>
+<p>What is the main problem you want to work on?</p>
+<input id="problemInput" placeholder="Example: I am scared to speak in class">
+<button class="primary" onclick="findSolution()">Find a Small Solution</button>
+<div id="solutionResult" class="result">One small step is enough to begin.</div>
+</section>
+
+<section class="card">
+<h2>12. 🧘 Overthinking Stop Button</h2>
+<p>Try this short reset when your thoughts feel overwhelming.</p>
+<div class="center">
+<div class="score" id="timerDisplay">30</div>
+<p id="timerMessage">Take a gentle breath. You don't need to fight every thought.</p>
+<button class="primary" id="timerButton" onclick="startReset()">Start 30-Second Reset</button>
+<button onclick="stopReset()">Stop</button>
+</div>
+</section>
+
+<section class="card">
+<h2>13. 🌸 Quiet Mind Challenge</h2>
+<p>For 60 seconds, gently bring your attention to the present. Notice your breathing, sounds and surroundings.</p>
+<div class="center">
+<div class="score" id="quietDisplay">60</div>
+<button class="primary" onclick="startQuiet()">Start Quiet Challenge</button>
+<button onclick="stopQuiet()">Stop</button>
+<p id="quietResult" class="result">No need to force your mind to be empty. Just return to the present gently.</p>
+</div>
+</section>
+
+<section class="card">
+<h2>14. 🌿 Daily Mind Reset</h2>
+<p>Complete these small activities to give your mind a little breathing space.</p>
+<div id="dailyTasks">
+<label><input type="checkbox" value="1"> Take a short break</label><br><br>
+<label><input type="checkbox" value="2"> Drink a glass of water</label><br><br>
+<label><input type="checkbox" value="3"> Step away from the screen</label><br><br>
+<label><input type="checkbox" value="4"> Focus on one small task</label><br><br>
+<label><input type="checkbox" value="5"> Say something kind to yourself</label><br><br>
+</div>
+<button class="primary" onclick="saveDaily()">Save Today's Reset</button>
+<div id="dailyResult" class="result">Every small action counts.</div>
+</section>
+
+<section class="card">
+<h2>15. 💗 Mental Clarity Score</h2>
+<p>Compare how clear your mind feels before and after this activity.</p>
+<label>Before cleaning (1 = unclear, 10 = very clear)</label>
+<input type="range" id="beforeScore" min="1" max="10" value="3" oninput="updateScores()">
+<p>Before: <span id="beforeValue">3</span>/10</p>
+<label>After cleaning</label>
+<input type="range" id="afterScore" min="1" max="10" value="6" oninput="updateScores()">
+<p>After: <span id="afterValue">6</span>/10</p>
+<div class="bar"><span id="scoreBar"></span></div>
+<button class="primary" onclick="saveSession()">Save My Cleaning Session</button>
+<div id="scoreResult" class="result">Your progress is personal. There is no perfect score.</div>
+</section>
+
+<section class="card">
+<h2>16. 📚 Cleaning History</h2>
+<p>See your saved mental cleaning sessions.</p>
+<div id="historyResult" class="result">No sessions saved yet.</div>
+<button onclick="showHistory()">Refresh History</button>
+<button onclick="exportHistory()">Export History</button>
+<button class="danger" onclick="clearHistory()">Clear History</button>
+</section>
+
+<section class="card center">
+<h2>🦋 A Gentle Reminder</h2>
+<p id="kindMessage">You do not have to solve every thought today. Give yourself permission to pause. You deserve kindness too.</p>
+<button onclick="newMessage()">New Kind Reminder</button>
+</section>
+
+<section class="card center">
+<h2>🌙 Your Mind Deserves Peace</h2>
+<p>Cleaning your thoughts doesn't mean ignoring your feelings. It means giving each feeling the attention it deserves, without letting every worry control your day.</p>
+</section>
+
+</main>
+
+<footer>
+Overthinking Helper | Mental Noise Cleaner<br>
+Made with care for your peaceful universe ✨
+</footer>
+
+<script>
+const selectedThoughts=[];
+const dustSelected=[];
+let resetInterval=null,quietInterval=null;
+let resetTime=30,quietTime=60;
+
+const $=id=>document.getElementById(id);
+
+document.querySelectorAll('#noiseChoices button').forEach(btn=>{
+btn.addEventListener('click',()=>{
+document.querySelectorAll('#noiseChoices button').forEach(b=>b.classList.remove('active'));
+btn.classList.add('active');
+let n=Number(btn.dataset.score);
+$('noiseResult').innerHTML=
+n<=2?'🌿 Your mind feels fairly calm. Keep giving yourself gentle breaks.':
+n===3?'🌙 Your mind has several thoughts. Let’s organise them one by one.':
+n===4?'🌪️ Your mind feels busy. Try focusing on one small thing at a time.':
+'💗 That sounds overwhelming. You do not need to solve everything right now. Try one gentle step.';
+});
+});
+
+document.querySelectorAll('#thoughtChoices button').forEach(btn=>{
+btn.addEventListener('click',()=>{
+btn.classList.toggle('active');
+let t=btn.dataset.thought;
+if(selectedThoughts.includes(t)){
+selectedThoughts.splice(selectedThoughts.indexOf(t),1);
+}else{selectedThoughts.push(t)}
+});
+});
+
+function sortThoughts(){
+if(!selectedThoughts.length){
+$('sortingResult').innerHTML='Please select at least one thought first.';
+return;
+}
+let groups={};
+document.querySelectorAll('#thoughtChoices button.active').forEach(b=>{
+let type=b.dataset.type;
+groups[type]=groups[type]||[];
+groups[type].push(b.dataset.thought);
+});
+let output='<h3>Your Thought Groups</h3>';
+Object.keys(groups).forEach(k=>{
+output+='<p><b>'+k+':</b> '+groups[k].join(', ')+'</p>';
+});
+output+='<hr><p>You have identified '+selectedThoughts.length+' thoughts. You can work through them one at a time. You do not need to solve all of them today.</p>';
+$('sortingResult').innerHTML=output;
+}
+
+function detectRepeat(){
+let t=$('repeatThought').value.trim();
+if(!t){$('repeatResult').innerText='Enter a repeated thought first.';return}
+$('repeatResult').innerHTML=
+'<b>Your thought:</b> '+escapeHTML(t)+
+'<hr>This thought may be repeating because your mind is looking for certainty or a solution.<br><br>'+
+'<b>Try asking yourself:</b><br>1. Is there new information?<br>2. Can I take one useful action?<br>3. If not, can I allow this thought to pass for now?';
+}
+
+function checkFact(){
+let t=$('factThought').value.trim();
+let type=$('factType').value;
+if(!t){$('factResult').innerText='Please enter your thought.';return}
+let messages={
+fear:'This is a possibility you are imagining, not proof that it will happen. What other realistic outcomes are possible?',
+fact:'You believe you have evidence. Look at what the evidence actually says and decide what practical action may help.',
+uncertain:'It is okay not to know yet. Avoid treating uncertainty as proof of something bad.'
+};
+$('factResult').innerHTML='<b>'+escapeHTML(t)+'</b><hr>'+messages[type]+'<br><br>Remember: a thought can feel strong without being completely true.';
+}
+
+function checkUrgent(){
+let t=$('urgentThought').value.trim();
+if(!t){$('urgentResult').innerText='Enter a worry or task first.';return}
+let v=$('urgentChoice').value;
+let m={
+now:'Give it attention now. Choose one safe, practical action you can take.',
+later:'Write down when you will return to it. You are allowed to pause until then.',
+outside:'You may not control the outcome. Focus on your response and what is within your control.',
+unsure:'Ask: Is anyone in immediate danger? Is there a deadline? What happens if I wait?'
+};
+$('urgentResult').innerHTML='<b>'+escapeHTML(t)+'</b><hr>'+m[v];
+}
+
+function keepRelease(mode){
+let t=$('keepThought').value.trim();
+if(!t){$('keepResult').innerText='Enter a thought first.';return}
+if(mode==='keep'){
+$('keepResult').innerHTML='💎 <b>Thought kept:</b> '+escapeHTML(t)+'<hr>This thought may be useful. Keep it as a reminder, not as pressure.';
+}else{
+$('keepResult').innerHTML='🕊️ <b>Release practice:</b> '+escapeHTML(t)+'<hr>You can put this worry down for now. Releasing a worry does not mean pretending your feelings do not matter.';
+}
+}
+
+document.querySelectorAll('#dustChoices button').forEach(btn=>{
+btn.addEventListener('click',()=>{
+btn.classList.toggle('active');
+let t=btn.textContent;
+if(dustSelected.includes(t))dustSelected.splice(dustSelected.indexOf(t),1);
+else dustSelected.push(t);
+});
+});
+
+function releaseDust(){
+if(!dustSelected.length){$('dustResult').innerText='Select at least one worry.';return}
+$('dustResult').innerHTML='🕊️ You chose to put these worries down for now:<br><br>'+dustSelected.map(escapeHTML).join('<br>')+'<hr>You deserve a break from carrying everything at once.';
+document.querySelectorAll('#dustChoices button').forEach(b=>b.classList.remove('active'));
+dustSelected.length=0;
+}
+
+function oneFocus(){
+let t=$('oneThought').value;
+$('oneResult').innerHTML='🎯 <b>Your focus:</b> '+escapeHTML(t)+'<hr>For the next few minutes, give attention to this one area. Other thoughts can wait. Choose one small action and begin.';
+}
+
+function controlFilter(){
+let t=$('controlThought').value.trim();
+if(!t){$('controlResult').innerText='Describe your situation first.';return}
+let v=$('controlChoice').value;
+let m={
+control:'You have some influence here. Identify one action you can take today.',
+partial:'Separate the part you can influence from the part you cannot. Work on your part only.',
+none:'You may not be able to change this outcome. Give yourself permission to stop trying to control everything.'
+};
+$('controlResult').innerHTML='<b>'+escapeHTML(t)+'</b><hr>'+m[v];
+}
+
+function replaceThought(){
+let replies={
+fail:'I may face difficulties, but I can prepare, learn and ask for help. One result does not define my whole future.',
+judged:'I cannot know what everyone thinks. I can focus on expressing myself respectfully.',
+alone:'I feel misunderstood right now, but support may be available from someone I trust.',
+perfect:'I am allowed to learn through mistakes. Progress matters more than perfection.',
+late:'My journey has its own pace. I can take one step without comparing my timeline.',
+mistake:'Making a mistake does not make me useless. I can learn and decide what to do next.',
+future:'I cannot predict everything. I can prepare for what is within my control today.'
+};
+$('replacementResult').innerHTML='💗 <b>A kinder alternative:</b><hr>'+replies[$('negativeThought').value];
+}
+
+function findSolution(){
+let p=$('problemInput').value.trim();
+if(!p){$('solutionResult').innerText='Enter a problem first.';return}
+$('solutionResult').innerHTML='<b>Your problem:</b> '+escapeHTML(p)+
+'<hr><b>Try this small solution plan:</b><br>1. Describe the actual problem in one sentence.<br>2. Identify what you can control.<br>3. Choose the smallest useful action.<br>4. Ask a trusted person for help if needed.<br>5. Review the result instead of repeatedly imagining every outcome.';
+}
+
+function startReset(){
+stopReset();resetTime=30;
+$('timerDisplay').innerText=resetTime;
+$('timerMessage').innerText='Breathe gently. Relax your shoulders.';
+$('timerButton').disabled=true;
+resetInterval=setInterval(()=>{
+resetTime--;
+$('timerDisplay').innerText=resetTime;
+if(resetTime===20)$('timerMessage').innerText='Notice your surroundings. You are here, in this moment.';
+if(resetTime===10)$('timerMessage').innerText='Let your thoughts pass without chasing them.';
+if(resetTime<=0){
+stopReset();
+$('timerDisplay').innerText='✓';
+$('timerMessage').innerText='You completed your reset. Well done for taking a pause.';
+}
+},1000);
+}
+function stopReset(){
+clearInterval(resetInterval);resetInterval=null;
+$('timerButton').disabled=false;
+}
+
+function startQuiet(){
+stopQuiet();quietTime=60;
+$('quietDisplay').innerText=quietTime;
+quietInterval=setInterval(()=>{
+quietTime--;
+$('quietDisplay').innerText=quietTime;
+if(quietTime<=0){
+stopQuiet();
+$('quietDisplay').innerText='✓';
+$('quietResult').innerText='🌸 Challenge completed! You gave yourself one minute of gentle attention.';
+}
+},1000);
+}
+function stopQuiet(){
+clearInterval(quietInterval);quietInterval=null;
+}
+
+function saveDaily(){
+let checks=[...document.querySelectorAll('#dailyTasks input:checked')];
+let count=checks.length;
+$('dailyResult').innerHTML='🌟 You completed '+count+' out of 5 activities today. '+(count===5?'Wonderful!': 'Every little effort matters. You can continue at your own pace.');
+localStorage.setItem('oh_mnc_daily_'+new Date().toDateString(),count);
+}
+
+function updateScores(){
+let b=Number($('beforeScore').value),a=Number($('afterScore').value);
+$('beforeValue').innerText=b;
+$('afterValue').innerText=a;
+$('scoreBar').style.width=(a*10)+'%';
+}
+updateScores();
+
+function getHistory(){
+try{return JSON.parse(localStorage.getItem('oh_mental_noise_history')||'[]')}
+catch(e){return []}
+}
+
+function saveSession(){
+let b=Number($('beforeScore').value);
+let a=Number($('afterScore').value);
+let item={
+date:new Date().toLocaleString(),
+before:b,after:a,
+thoughts:selectedThoughts.slice()
+};
+let h=getHistory();
+h.unshift(item);
+localStorage.setItem('oh_mental_noise_history',JSON.stringify(h.slice(0,100)));
+$('scoreResult').innerHTML='💗 Your session has been saved!<br>Before: '+b+'/10<br>After: '+a+'/10<br><br>Remember, scores are only personal reflections, not a mental health measurement.';
+showHistory();
+}
+
+function showHistory(){
+let h=getHistory();
+if(!h.length){$('historyResult').innerText='No sessions saved yet.';return}
+$('historyResult').innerHTML=h.map((x,i)=>
+'<div class="result"><b>Session '+(i+1)+'</b><br>'+escapeHTML(x.date)+
+'<br>Before: '+x.before+'/10 | After: '+x.after+'/10<br>'+
+'Thoughts: '+(x.thoughts.length?x.thoughts.map(escapeHTML).join(', '):'Not recorded')+'</div>'
+).join('');
+}
+
+function exportHistory(){
+let h=getHistory();
+if(!h.length){alert('No history to export yet.');return}
+let blob=new Blob([JSON.stringify(h,null,2)],{type:'application/json'});
+let url=URL.createObjectURL(blob);
+let a=document.createElement('a');
+a.href=url;a.download='mental-noise-cleaning-history.json';
+a.click();URL.revokeObjectURL(url);
+}
+
+function clearHistory(){
+if(confirm('Are you sure you want to clear your cleaning history?')){
+localStorage.removeItem('oh_mental_noise_history');
+showHistory();
+}
+}
+
+function newMessage(){
+let messages=[
+'You are allowed to rest without feeling guilty.',
+'You do not need to have every answer today.',
+'Your feelings matter, even when they are difficult to explain.',
+'One difficult moment does not define your whole life.',
+'You deserve the same kindness you give to others.',
+'Slow progress is still progress.',
+'You can pause, breathe and begin again.',
+'You are more than your worries.'
+];
+$('kindMessage').innerText=messages[Math.floor(Math.random()*messages.length)];
+}
+
+function escapeHTML(str){
+return String(str).replace(/[&<>"']/g,c=>({
+'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'
+}[c]));
+}
+
+showHistory();
+</script>
+</body>
+</html>

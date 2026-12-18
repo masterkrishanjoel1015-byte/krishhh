@@ -1,0 +1,619 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Worry Time Machine | Overthinking Helper</title>
+
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+:root{--gold:#f5d58a;--purple:#a78bfa;--cyan:#5ce9e5}
+body{
+font-family:Arial,sans-serif;color:white;min-height:100vh;
+background:radial-gradient(circle at 15% 20%,#49316d,transparent 40%),
+radial-gradient(circle at 85% 65%,#123e65,transparent 45%),
+linear-gradient(135deg,#080d32,#17113f,#071c39);
+}
+.stars{position:fixed;inset:0;pointer-events:none;z-index:-1;
+background-image:radial-gradient(2px 2px at 20% 30%,white,transparent),
+radial-gradient(2px 2px at 70% 20%,#ffe5a2,transparent),
+radial-gradient(2px 2px at 40% 80%,#a78bfa,transparent),
+radial-gradient(2px 2px at 90% 60%,white,transparent);
+background-size:180px 180px;opacity:.6;animation:stars 10s linear infinite}
+@keyframes stars{to{transform:translateY(-60px)}}
+header{text-align:center;padding:28px 14px 18px}
+header h1{font-size:29px;color:var(--gold);text-shadow:0 0 20px var(--gold)}
+header p{margin-top:10px;color:#ddd6ff;line-height:1.6}
+.back{display:inline-block;margin-top:15px;padding:10px 20px;
+border:1px solid var(--gold);border-radius:30px;color:var(--gold);text-decoration:none}
+.container{width:min(950px,93%);margin:10px auto 45px}
+.card{background:rgba(15,24,65,.84);border:1px solid #f5d58a66;
+border-radius:21px;padding:21px;margin-bottom:19px;
+box-shadow:0 0 25px #a78bfa22;backdrop-filter:blur(12px)}
+h2{color:var(--gold);font-size:21px;margin-bottom:13px}
+h3{color:#d9c7ff;margin:13px 0 8px}
+p{line-height:1.65}
+.small{font-size:13px;color:#c7c1e9;margin-top:8px}
+label{display:block;margin:12px 0 7px;color:#e6ddff}
+input,select,textarea{width:100%;padding:13px;border-radius:12px;
+border:1px solid #8f80c9;background:#111b46;color:white;font-size:15px}
+textarea{min-height:90px;resize:vertical}
+button{padding:11px 16px;border:0;border-radius:24px;
+background:linear-gradient(100deg,#f5d58a,#c69bff);
+color:#17113f;font-weight:bold;cursor:pointer;margin:7px 5px 0 0}
+button.secondary{background:#a78bfa22;border:1px solid #a78bfa;color:white}
+button.danger{background:#ff809522;border:1px solid #ff9aaa;color:white}
+button:disabled{opacity:.45;cursor:not-allowed}
+.hero{text-align:center;background:linear-gradient(135deg,#48316d88,#123e6588)}
+.clock{font-size:50px;color:var(--gold);text-shadow:0 0 25px var(--gold);margin:12px}
+.timeline{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin-top:16px}
+.timebox{padding:17px 10px;text-align:center;border:1px solid #ffffff33;
+border-radius:15px;background:#ffffff0c}
+.timebox strong{display:block;color:var(--gold);margin-bottom:8px}
+.result{background:#5ce9e511;border:1px solid #5ce9e566;
+border-radius:13px;padding:16px;margin-top:13px;line-height:1.75;white-space:pre-wrap}
+.step{padding:13px;margin:9px 0;background:#a78bfa15;
+border-left:3px solid var(--gold);border-radius:10px;line-height:1.6}
+.grid{display:grid;grid-template-columns:repeat(2,1fr);gap:12px}
+.tile{padding:15px;background:#ffffff0c;border:1px solid #ffffff22;border-radius:14px}
+.tile strong{display:block;color:var(--gold);margin-bottom:8px}
+.check{display:flex;gap:10px;align-items:flex-start;padding:11px;
+background:#ffffff0b;border-radius:11px;margin:8px 0;line-height:1.5}
+.check input{width:auto;margin-top:4px}
+.bar{height:12px;background:#ffffff20;border-radius:20px;overflow:hidden;margin:10px 0}
+.fill{height:100%;width:0;background:linear-gradient(90deg,#5ce9e5,#f5d58a);transition:.3s}
+.entry{padding:14px;margin:10px 0;background:#ffffff0c;border:1px solid #ffffff22;border-radius:13px}
+footer{text-align:center;color:#b9b1dc;padding:25px}
+@media(max-width:600px){
+header h1{font-size:24px}.card{padding:16px}
+.timeline{grid-template-columns:1fr}
+.grid{grid-template-columns:1fr}
+button{font-size:13px}
+}
+</style>
+</head>
+
+<body>
+<div class="stars"></div>
+
+<header>
+<h1>✧ Worry Time Machine ✧</h1>
+<p>Understand your past. Take control of your present. Prepare for your future.</p>
+<a href="dashboard.html" class="back">← Back to Dashboard</a>
+</header>
+
+<main class="container">
+
+<section class="card hero">
+<div class="clock">⌛</div>
+<h2>Welcome to Your Time Journey</h2>
+<p>You cannot change yesterday. You cannot control everything tomorrow. But you can choose one helpful step today.</p>
+<p class="small">No pressure to solve everything at once. Let's take one thought at a time.</p>
+</section>
+
+<section class="card">
+<h2>1. Time Thought Scanner</h2>
+<p>First, identify where your worry belongs.</p>
+
+<label for="timeType">When does this thought belong?</label>
+<select id="timeType">
+<option value="past">Past – Something already happened</option>
+<option value="present">Present – Something happening now</option>
+<option value="future">Future – Something I am afraid might happen</option>
+<option value="mixed">Mixed – I keep thinking about everything</option>
+</select>
+
+<label for="mainWorry">What is going around in your mind?</label>
+<textarea id="mainWorry" placeholder="Example: I keep remembering what I said in class..."></textarea>
+
+<label for="intensity">How strong does this worry feel? (1–10)</label>
+<input type="range" id="intensity" min="1" max="10" value="5"
+oninput="document.getElementById('intensityValue').textContent=this.value+'/10'">
+<p class="small" id="intensityValue">5/10</p>
+
+<button onclick="analyseWorry()">Analyse My Thought ✨</button>
+<button class="secondary" onclick="clearScanner()">Clear</button>
+
+<div id="analysisResult" class="result">Your thought analysis will appear here.</div>
+</section>
+
+<section class="card">
+<h2>2. Past – Present – Future Map</h2>
+<p>Separate your thoughts instead of letting them mix together.</p>
+
+<div class="timeline">
+<div class="timebox">
+<strong>🕰️ PAST</strong>
+<p>What happened?</p>
+<p class="small">Learn, repair if possible, release what cannot be changed.</p>
+</div>
+<div class="timebox">
+<strong>🌱 PRESENT</strong>
+<p>What is happening now?</p>
+<p class="small">Find one action you can take today.</p>
+</div>
+<div class="timebox">
+<strong>🔮 FUTURE</strong>
+<p>What am I imagining?</p>
+<p class="small">Prepare realistically without predicting everything.</p>
+</div>
+</div>
+
+<label for="pastThought">Past thoughts</label>
+<textarea id="pastThought" placeholder="Something I regret or remember..."></textarea>
+
+<label for="presentThought">Present situation</label>
+<textarea id="presentThought" placeholder="What is actually happening now..."></textarea>
+
+<label for="futureThought">Future worries</label>
+<textarea id="futureThought" placeholder="What I am afraid might happen..."></textarea>
+
+<button onclick="mapTimeline()">Organise My Timeline</button>
+<div id="timelineResult" class="result">Your timeline will appear here.</div>
+</section>
+
+<section class="card">
+<h2>3. Regret Recovery Room</h2>
+<p>Past mistake-ai punish pannama, lesson-ah convert panna practice pannalaam.</p>
+
+<label for="regret">What do you regret?</label>
+<textarea id="regret" placeholder="Describe what happened without insulting yourself..."></textarea>
+
+<label for="repair">Can anything be repaired now?</label>
+<select id="repair">
+<option value="yes">Yes, I can take a helpful action.</option>
+<option value="partial">I can repair only part of it.</option>
+<option value="no">No, it cannot be changed now.</option>
+<option value="unsure">I am not sure.</option>
+</select>
+
+<button onclick="recoverRegret()">Find My Learning & Next Step</button>
+<div id="regretResult" class="result">Your recovery plan will appear here.</div>
+</section>
+
+<section class="card">
+<h2>4. Future Fear Simulator</h2>
+<p>Overthinking often makes the worst possibility feel certain. Let's compare possibilities fairly.</p>
+
+<label for="fear">What are you afraid might happen?</label>
+<textarea id="fear" placeholder="Example: What if I fail my exam?"></textarea>
+
+<button onclick="simulateFuture()">Explore My Possibilities</button>
+
+<div id="futureResult" class="result">Your future possibilities will appear here.</div>
+</section>
+
+<section class="card">
+<h2>5. Control vs No-Control Map</h2>
+<p>Separate your responsibility from things you cannot control.</p>
+
+<label for="controlWorry">Enter your concern</label>
+<input type="text" id="controlWorry" placeholder="Example: What people think about me...">
+
+<label for="controlChoice">Which part can you influence?</label>
+<select id="controlChoice">
+<option value="yes">I can take action.</option>
+<option value="part">I can influence only part of it.</option>
+<option value="no">I cannot control this.</option>
+</select>
+
+<button onclick="controlPlan()">Create My Control Map</button>
+<div id="controlResult" class="result">Your control map will appear here.</div>
+</section>
+
+<section class="card">
+<h2>6. Present Action Generator</h2>
+<p>When your mind keeps going around in circles, choose one small real-world action.</p>
+
+<label for="problemCategory">What kind of problem is it?</label>
+<select id="problemCategory">
+<option value="study">Study or college</option>
+<option value="relationship">Friendship or relationships</option>
+<option value="confidence">Confidence or fear</option>
+<option value="work">Work or responsibility</option>
+<option value="decision">Making a decision</option>
+<option value="general">General worry</option>
+</select>
+
+<button onclick="generateAction()">Give Me One Small Action</button>
+<div id="actionResult" class="result">Your next action will appear here.</div>
+<button class="secondary" onclick="saveAction()">Save This Action</button>
+</section>
+
+<section class="card">
+<h2>7. Repeated Thought Breaker</h2>
+<p>Repeated thoughts can feel like new problems, even when nothing new has happened.</p>
+
+<label for="repeatThought">What thought keeps coming back?</label>
+<textarea id="repeatThought" placeholder="Write the thought that keeps repeating..."></textarea>
+
+<label for="repeatCount">How often does it return?</label>
+<select id="repeatCount">
+<option>Once in a while</option>
+<option>Several times a day</option>
+<option>Almost every hour</option>
+<option>It is difficult to stop</option>
+</select>
+
+<button onclick="breakLoop()">Help Me Break This Loop</button>
+<div id="loopResult" class="result">Your thought-loop guide will appear here.</div>
+</section>
+
+<section class="card">
+<h2>8. Decision Clarity Assistant</h2>
+<p>When you keep thinking about which option is correct, compare them simply.</p>
+
+<label for="optionA">Option A</label>
+<input id="optionA" type="text" placeholder="First choice">
+
+<label for="optionB">Option B</label>
+<input id="optionB" type="text" placeholder="Second choice">
+
+<label for="priority">What matters most?</label>
+<select id="priority">
+<option>Peace of mind</option>
+<option>Time</option>
+<option>Learning and growth</option>
+<option>Safety</option>
+<option>Long-term benefit</option>
+</select>
+
+<button onclick="compareChoices()">Compare My Choices</button>
+<div id="decisionResult" class="result">Your decision comparison will appear here.</div>
+</section>
+
+<section class="card">
+<h2>9. Worry Parking Lot</h2>
+<p>Save a worry to revisit at a chosen time instead of repeatedly checking it all day.</p>
+
+<label for="parkWorry">What do you want to park?</label>
+<textarea id="parkWorry" placeholder="A concern I will revisit later..."></textarea>
+
+<label for="revisit">When would you like to revisit it?</label>
+<select id="revisit">
+<option>Later today</option>
+<option>Tomorrow</option>
+<option>This weekend</option>
+<option>When I have more information</option>
+</select>
+
+<button onclick="parkConcern()">Park This Worry</button>
+<div id="parkingList"></div>
+<p class="small">Parking a worry is not ignoring an urgent problem. If something needs immediate attention, take a safe action now.</p>
+</section>
+
+<section class="card">
+<h2>10. Present Moment Focus Challenge</h2>
+<p>Bring your attention back to what is around you right now.</p>
+
+<div class="grid">
+<div class="tile"><strong>👀 5 Things</strong>Notice five things you can see.</div>
+<div class="tile"><strong>✋ 4 Things</strong>Notice four things you can feel.</div>
+<div class="tile"><strong>👂 3 Sounds</strong>Notice three things you can hear.</div>
+<div class="tile"><strong>🌸 2 Smells</strong>Notice two things you can smell, if possible.</div>
+<div class="tile"><strong>💧 1 Taste</strong>Notice one thing you can taste, if possible.</div>
+</div>
+
+<p class="small">You can skip any step. This is a grounding activity, not a test.</p>
+<button onclick="groundingDone()">I Completed My Grounding</button>
+</section>
+
+<section class="card">
+<h2>11. My Time Journey Practice</h2>
+<p>Practise one small action to help you move forward.</p>
+
+<div id="practiceTasks">
+<label class="check"><input type="checkbox"> I identified whether my thought belongs to the past, present or future.</label>
+<label class="check"><input type="checkbox"> I separated facts from assumptions.</label>
+<label class="check"><input type="checkbox"> I identified one thing I can control.</label>
+<label class="check"><input type="checkbox"> I chose one practical action.</label>
+<label class="check"><input type="checkbox"> I allowed one uncertain thought to remain unanswered for now.</label>
+</div>
+
+<div class="bar"><div class="fill" id="practiceBar"></div></div>
+<p id="practiceText" class="small">0 of 5 steps completed.</p>
+<button onclick="savePractice()">Save My Practice</button>
+</section>
+
+<section class="card">
+<h2>12. My Journey History</h2>
+<p>Review your saved actions and learn from your progress.</p>
+<div id="history"></div>
+<button class="secondary" onclick="exportHistory()">Download My Journey</button>
+</section>
+
+<section class="card">
+<h2>13. My Journey Statistics</h2>
+<div class="grid">
+<div class="tile"><strong id="statActions">0</strong>Actions saved</div>
+<div class="tile"><strong id="statWorries">0</strong>Worries parked</div>
+<div class="tile"><strong id="statPractice">0</strong>Practice sessions</div>
+<div class="tile"><strong id="statGround">0</strong>Grounding activities</div>
+</div>
+<p class="small">These numbers show your use of this tool. They are not a measurement of your mental health.</p>
+</section>
+
+<section class="card">
+<h2>💛 A Message for Your Journey</h2>
+<div class="result" id="kindMessage">
+You do not have to fix your entire past or predict your entire future. One gentle step in the present is enough to begin.
+</div>
+<button onclick="newMessage()">New Caring Message</button>
+<button class="secondary" onclick="speakMessage()">🔊 Listen</button>
+<button class="secondary" onclick="stopVoice()">Stop Voice</button>
+</section>
+
+</main>
+
+<footer>
+Your Mind Has Its Own Universe ✨<br>
+Overthinking Helper
+</footer>
+
+<script>
+const STORAGE="oh_time_machine_v1";
+
+function initial(){
+return {actions:[],worries:[],practice:0,ground:0,messages:[]};
+}
+function load(){
+try{return JSON.parse(localStorage.getItem(STORAGE))||initial()}
+catch(e){return initial()}
+}
+let state=load();
+let lastAction="";
+
+function save(){
+localStorage.setItem(STORAGE,JSON.stringify(state));
+renderStats();
+renderHistory();
+renderParking();
+}
+
+function addAction(title,detail){
+state.actions.push({date:new Date().toLocaleString(),title,detail});
+lastAction=title;
+save();
+}
+
+function analyseWorry(){
+let type=document.getElementById("timeType").value;
+let worry=document.getElementById("mainWorry").value.trim();
+let intensity=document.getElementById("intensity").value;
+if(!worry){alert("Please enter your thought first.");return}
+
+const advice={
+past:"This belongs to something that has already happened. You cannot rewrite the event, but you may be able to learn, apologise, repair something or treat yourself more fairly.",
+present:"This belongs to your current situation. Let's identify what is happening and one small step you can take now.",
+future:"This is about something that may happen. A possibility is not a certainty. You can prepare reasonably without trying to predict every outcome.",
+mixed:"Your mind may be combining memories, current problems and future fears. Separate them before trying to solve anything."
+};
+
+let result="YOUR THOUGHT:\n"+worry+
+"\n\nTIME CATEGORY: "+type.toUpperCase()+
+"\n\nYOUR WORRY INTENSITY: "+intensity+"/10"+
+"\n\nUNDERSTANDING YOUR THOUGHT:\n"+advice[type]+
+"\n\nNEXT STEP:\nAsk yourself: What is one useful thing I can do in the present?";
+
+document.getElementById("analysisResult").textContent=result;
+addAction("Thought Scanner",type+": "+worry);
+}
+
+function clearScanner(){
+document.getElementById("mainWorry").value="";
+document.getElementById("analysisResult").textContent="Your thought analysis will appear here.";
+}
+
+function mapTimeline(){
+let past=document.getElementById("pastThought").value.trim();
+let present=document.getElementById("presentThought").value.trim();
+let future=document.getElementById("futureThought").value.trim();
+if(!past&&!present&&!future){alert("Enter at least one thought.");return}
+let result="PAST:\n"+(past||"Nothing entered.")+
+"\n\nPRESENT:\n"+(present||"Nothing entered.")+
+"\n\nFUTURE:\n"+(future||"Nothing entered.")+
+"\n\nYOUR GUIDE:\nPast: Identify a lesson or repair if possible.\nPresent: Choose an action you can take now.\nFuture: Identify a realistic preparation step, then allow uncertainty.";
+document.getElementById("timelineResult").textContent=result;
+addAction("Timeline Map","Organised past, present and future thoughts.");
+}
+
+function recoverRegret(){
+let regret=document.getElementById("regret").value.trim();
+let repair=document.getElementById("repair").value;
+if(!regret){alert("Describe your regret first.");return}
+let advice={
+yes:"Consider one responsible repair action. For example, apologise sincerely, correct an error or make a practical change.",
+partial:"Choose the part you can reasonably repair. You are not responsible for controlling every outcome.",
+no:"You cannot change what happened. You can still learn from it and decide how you want to act next time.",
+unsure:"Give yourself time to understand what happened. Ask a trusted person for perspective if needed."
+};
+document.getElementById("regretResult").textContent=
+"WHAT HAPPENED:\n"+regret+
+"\n\nYOUR NEXT STEP:\n"+advice[repair]+
+"\n\nKIND REMINDER:\nTaking responsibility does not require repeatedly punishing yourself.";
+addAction("Regret Recovery",regret);
+}
+
+function simulateFuture(){
+let fear=document.getElementById("fear").value.trim();
+if(!fear){alert("Enter your future fear first.");return}
+document.getElementById("futureResult").textContent=
+"YOUR FEAR:\n"+fear+
+"\n\nWORST-CASE POSSIBILITY:\nWhat is the difficult outcome you are imagining? What would you do to seek support or manage it if it happened?\n\nBEST-CASE POSSIBILITY:\nWhat is a hopeful outcome that could also happen?\n\nMOST REALISTIC POSSIBILITY:\nWhat do you actually know now? What evidence supports your prediction, and what is still uncertain?\n\nPREPARATION:\nChoose one reasonable step you can take. You do not need to prepare for every imagined possibility.";
+addAction("Future Fear Simulator",fear);
+}
+
+function controlPlan(){
+let worry=document.getElementById("controlWorry").value.trim();
+let choice=document.getElementById("controlChoice").value;
+if(!worry){alert("Enter a concern first.");return}
+let advice=choice==="yes"?
+"Identify one practical action and decide when you will take it.":
+choice==="part"?
+"Separate your part from other people's choices or outside circumstances. Focus on your part.":
+"Recognise that you cannot control this. Choose where to direct your attention instead.";
+document.getElementById("controlResult").textContent=
+"YOUR CONCERN:\n"+worry+"\n\nYOUR CONTROL PLAN:\n"+advice+
+"\n\nREMEMBER:\nLetting go of control does not mean you do not care. It means recognising your limits.";
+addAction("Control Map",worry);
+}
+
+const actionIdeas={
+study:["Study one small topic for ten minutes.","Ask your lecturer one question you need answered.","Organise your study materials for your next class."],
+relationship:["Send a calm and respectful message if something needs discussing.","Give the other person reasonable space instead of repeatedly checking for a reply.","Speak with someone you trust about how you feel."],
+confidence:["Practise saying one sentence aloud.","Try one small activity you usually avoid.","Write down one skill you are learning."],
+work:["Choose the most important task and start with its first step.","Ask for clarification about something unclear.","Break a large responsibility into three small tasks."],
+decision:["Write down your available choices.","Identify the most important factor in this decision.","Choose what information you still need before deciding."],
+general:["Drink some water and return to one simple task.","Step away from repeated checking for a short while.","Choose one small action that supports your wellbeing."]
+};
+
+function generateAction(){
+let type=document.getElementById("problemCategory").value;
+let list=actionIdeas[type];
+let pick=list[Math.floor(Math.random()*list.length)];
+lastAction=pick;
+document.getElementById("actionResult").textContent=
+"YOUR SMALL ACTION:\n"+pick+
+"\n\nHOW TO START:\n1. Give yourself a manageable amount of time.\n2. Begin with the first small step.\n3. Notice your effort rather than demanding perfection.";
+}
+
+function saveAction(){
+if(!lastAction){alert("Generate an action first.");return}
+addAction("Present Action",lastAction);
+alert("Your action has been saved. One step at a time! 🌱");
+}
+
+function breakLoop(){
+let thought=document.getElementById("repeatThought").value.trim();
+let frequency=document.getElementById("repeatCount").value;
+if(!thought){alert("Enter your repeated thought.");return}
+document.getElementById("loopResult").textContent=
+"REPEATED THOUGHT:\n"+thought+
+"\n\nFREQUENCY:\n"+frequency+
+"\n\nTRY THIS:\n1. Ask whether anything new has happened since you last considered this thought.\n2. If nothing has changed, remind yourself that repeating the thought may not create a new solution.\n3. If an action is possible, write down one next step.\n4. If no action is possible now, park the concern and return to your current activity.\n\nGENTLE REMINDER:\nYou do not need to argue with every thought. You can notice it and choose where to place your attention.";
+addAction("Repeated Thought Breaker",thought);
+}
+
+function compareChoices(){
+let a=document.getElementById("optionA").value.trim();
+let b=document.getElementById("optionB").value.trim();
+let priority=document.getElementById("priority").value;
+if(!a||!b){alert("Enter both options.");return}
+document.getElementById("decisionResult").textContent=
+"OPTION A:\n"+a+
+"\n\nOPTION B:\n"+b+
+"\n\nYOUR PRIORITY:\n"+priority+
+"\n\nCOMPARE:\nWhich option better supports your priority?\nWhat are the realistic benefits and risks of each?\nWhat information is still missing?\n\nNEXT STEP:\nChoose a reasonable option based on what you know now. For major or irreversible decisions, take time to gather information and seek trusted advice.";
+addAction("Decision Assistant",a+" / "+b);
+}
+
+function parkConcern(){
+let worry=document.getElementById("parkWorry").value.trim();
+let revisit=document.getElementById("revisit").value;
+if(!worry){alert("Enter a worry first.");return}
+state.worries.push({text:worry,time:revisit,date:new Date().toLocaleString()});
+document.getElementById("parkWorry").value="";
+save();
+alert("Your worry has been parked. Remember to revisit it if action is needed.");
+}
+
+function renderParking(){
+let box=document.getElementById("parkingList");
+if(!state.worries.length){box.innerHTML='<p class="small">No parked worries yet.</p>';return}
+box.innerHTML=state.worries.map((w,i)=>
+'<div class="entry"><strong>'+escapeHTML(w.time)+'</strong><p>'+escapeHTML(w.text)+'</p><p class="small">'+escapeHTML(w.date)+'</p><button class="danger" onclick="removeWorry('+i+')">Remove</button></div>'
+).join("");
+}
+
+function removeWorry(i){
+state.worries.splice(i,1);save();
+}
+
+function groundingDone(){
+state.ground++;
+addAction("Grounding Activity","Completed a present-moment grounding exercise.");
+alert("Well done! You brought your attention back to the present. 💙");
+}
+
+function updatePractice(){
+let checks=[...document.querySelectorAll("#practiceTasks input")];
+let count=checks.filter(c=>c.checked).length;
+document.getElementById("practiceBar").style.width=(count/checks.length*100)+"%";
+document.getElementById("practiceText").textContent=count+" of "+checks.length+" steps completed.";
+}
+
+function savePractice(){
+let checks=[...document.querySelectorAll("#practiceTasks input")];
+let count=checks.filter(c=>c.checked).length;
+if(!count){alert("Complete at least one practice step.");return}
+state.practice++;
+addAction("Journey Practice",count+" of 5 practice steps completed.");
+alert("Your practice progress is saved. Good effort!");
+}
+
+document.querySelectorAll("#practiceTasks input").forEach(c=>c.addEventListener("change",updatePractice));
+
+const messages=[
+"You do not have to solve your entire life today. One useful step is enough.",
+"Your past is part of your story, not the whole of your identity.",
+"Uncertainty is uncomfortable, but you can still take a thoughtful next step.",
+"You deserve patience while learning how to manage difficult thoughts.",
+"Not every thought needs an answer right now. You can return to the present.",
+"Progress can be quiet and small. It still counts."
+];
+
+function newMessage(){
+document.getElementById("kindMessage").textContent=
+messages[Math.floor(Math.random()*messages.length)];
+}
+
+function speakMessage(){
+if(!("speechSynthesis" in window)){alert("Voice is not supported.");return}
+speechSynthesis.cancel();
+let msg=new SpeechSynthesisUtterance(document.getElementById("kindMessage").textContent);
+msg.lang="en-US";msg.rate=.9;speechSynthesis.speak(msg);
+}
+
+function stopVoice(){
+if("speechSynthesis" in window)speechSynthesis.cancel();
+}
+
+function escapeHTML(s){
+return String(s).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+}
+
+function renderHistory(){
+let box=document.getElementById("history");
+if(!state.actions.length){box.innerHTML='<p class="small">Your saved journey actions will appear here.</p>';return}
+box.innerHTML=state.actions.slice(-15).reverse().map(a=>
+'<div class="entry"><strong>'+escapeHTML(a.title)+'</strong><p>'+escapeHTML(a.detail)+'</p><p class="small">'+escapeHTML(a.date)+'</p></div>'
+).join("");
+}
+
+function renderStats(){
+document.getElementById("statActions").textContent=state.actions.length;
+document.getElementById("statWorries").textContent=state.worries.length;
+document.getElementById("statPractice").textContent=state.practice;
+document.getElementById("statGround").textContent=state.ground;
+}
+
+function exportHistory(){
+let content="WORRY TIME MACHINE JOURNEY\n\n"+
+state.actions.map(a=>a.date+" | "+a.title+" | "+a.detail).join("\n")+
+"\n\nPARKED WORRIES\n"+
+state.worries.map(w=>w.text+" | Revisit: "+w.time).join("\n");
+let blob=new Blob([content],{type:"text/plain"});
+let url=URL.createObjectURL(blob);
+let link=document.createElement("a");
+link.href=url;link.download="my-time-machine-journey.txt";
+link.click();URL.revokeObjectURL(url);
+}
+
+renderStats();
+renderHistory();
+renderParking();
+updatePractice();
+</script>
+</body>
+</html>

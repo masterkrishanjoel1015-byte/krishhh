@@ -1,0 +1,694 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" content="#080d32">
+<title>Unsent Conversation Room | Overthinking Helper</title>
+
+<style>
+*{margin:0;padding:0;box-sizing:border-box}
+:root{
+--gold:#f5d58a;--purple:#a78bfa;--cyan:#5ce9e5;
+--glass:rgba(15,24,65,.82);--white:#f8f5ff;
+}
+body{
+font-family:Arial,sans-serif;color:var(--white);min-height:100vh;
+background:
+radial-gradient(ellipse at 15% 15%,#403078 0%,transparent 40%),
+radial-gradient(ellipse at 85% 80%,#124365 0%,transparent 40%),
+linear-gradient(135deg,#05091f,#15143d,#080d32);
+overflow-x:hidden;
+}
+body:before{
+content:"";position:fixed;inset:0;pointer-events:none;
+background-image:
+radial-gradient(2px 2px at 20% 30%,white 50%,transparent),
+radial-gradient(2px 2px at 70% 20%,#f5d58a 50%,transparent),
+radial-gradient(2px 2px at 50% 80%,white 50%,transparent),
+radial-gradient(2px 2px at 90% 60%,#bca5ff 50%,transparent);
+background-size:180px 160px;animation:stars 15s linear infinite;
+}
+@keyframes stars{to{background-position:180px 160px}}
+header{text-align:center;padding:35px 15px 20px;position:relative}
+header h1{
+font-size:clamp(27px,5vw,42px);color:#fff0c2;
+text-shadow:0 0 18px #e8c46b;
+}
+header p{margin-top:12px;line-height:1.7;color:#d8d4f6}
+.moon{font-size:40px;margin-bottom:10px;filter:drop-shadow(0 0 15px gold)}
+.container{width:min(1000px,94%);margin:auto;position:relative}
+.card{
+background:var(--glass);border:1px solid #f5d58a55;
+border-radius:19px;padding:20px;margin:17px 0;
+backdrop-filter:blur(13px);box-shadow:0 8px 30px #0005;
+}
+h2{font-size:20px;color:#fff0c2;margin-bottom:13px}
+h3{color:#e4d9ff;margin-bottom:10px}
+p{line-height:1.65}
+.small{font-size:13px;color:#c9c4e9}
+button,input,textarea,select{font:inherit}
+button{
+border:1px solid #f5d58a77;border-radius:11px;padding:11px 14px;
+background:linear-gradient(135deg,#51428d,#252c68);
+color:white;cursor:pointer;margin:5px;transition:.2s;
+}
+button:hover{transform:translateY(-2px);box-shadow:0 0 15px #f5d58a55}
+button.active{background:linear-gradient(135deg,#9873d9,#347d94);border-color:gold}
+.primary{background:linear-gradient(135deg,#b68a36,#7854b4);font-weight:bold}
+.danger{background:#642c51;border-color:#ff9baf}
+input,textarea,select{
+width:100%;padding:12px;margin:7px 0;border-radius:10px;
+border:1px solid #a99be080;background:#10183e;color:white;
+}
+textarea{min-height:115px;resize:vertical;line-height:1.6}
+select option{background:#10183e}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(145px,1fr));gap:8px}
+.choice{width:100%;min-height:45px}
+.result{
+background:#26315b;border:1px solid #8b83c477;
+padding:15px;border-radius:12px;margin-top:12px;line-height:1.7;
+}
+.tag{display:inline-block;border:1px solid #b9a6ee77;border-radius:20px;padding:6px 10px;margin:4px;font-size:12px}
+.chat{display:flex;flex-direction:column;gap:10px;margin-top:15px}
+.bubble{padding:13px;border-radius:15px;max-width:90%;line-height:1.6}
+.me{align-self:flex-end;background:#55438a;border:1px solid #b99bff}
+.other{align-self:flex-start;background:#174c60;border:1px solid #5ce9e588}
+.center{text-align:center}
+.hidden{display:none!important}
+hr{border:0;border-top:1px solid #ffffff22;margin:15px 0}
+footer{text-align:center;padding:25px;color:#c7c2e9;font-size:13px}
+label{line-height:2}
+</style>
+</head>
+
+<body>
+<header>
+<div class="moon">☾ 💌</div>
+<h1>UNSENT CONVERSATION ROOM</h1>
+<p>A safe little universe for the words you never said.<br>
+Express your feelings. Practise your words. No need to send anything. 🦋</p>
+</header>
+
+<main class="container">
+
+<section class="card center">
+<h2>Welcome to Your Private Conversation Space</h2>
+<p>Sometimes we have so much to say but don't know how to express it. Here, you can practise privately without pressure or judgement.</p>
+<div>
+<span class="tag">Private Practice</span>
+<span class="tag">Emotional Expression</span>
+<span class="tag">Confidence</span>
+<span class="tag">Self-Respect</span>
+</div>
+</section>
+
+<section class="card">
+<h2>1. 💌 Choose Your Person</h2>
+<p>Who would you like to talk to?</p>
+<div class="grid" id="personChoices">
+<button class="choice">Friend</button>
+<button class="choice">Family Member</button>
+<button class="choice">Lecturer</button>
+<button class="choice">Classmate</button>
+<button class="choice">Partner</button>
+<button class="choice">Myself</button>
+<button class="choice">Someone else</button>
+</div>
+<p class="small" id="personResult">No one will be contacted.</p>
+</section>
+
+<section class="card">
+<h2>2. 🌙 Choose Your Situation</h2>
+<div class="grid" id="situationChoices">
+<button class="choice">Misunderstanding</button>
+<button class="choice">Argument</button>
+<button class="choice">Feeling ignored</button>
+<button class="choice">Missing someone</button>
+<button class="choice">Apologising</button>
+<button class="choice">Appreciation</button>
+<button class="choice">Setting boundaries</button>
+<button class="choice">Fear of judgement</button>
+<button class="choice">Expressing disappointment</button>
+<button class="choice">Asking for help</button>
+<button class="choice">Saying no</button>
+<button class="choice">Unspoken feelings</button>
+</div>
+</section>
+
+<section class="card">
+<h2>3. 💗 Select Your Emotion</h2>
+<p>What are you feeling right now?</p>
+<div class="grid" id="emotionChoices">
+<button class="choice">Sad</button>
+<button class="choice">Angry</button>
+<button class="choice">Nervous</button>
+<button class="choice">Lonely</button>
+<button class="choice">Confused</button>
+<button class="choice">Disappointed</button>
+<button class="choice">Grateful</button>
+<button class="choice">Scared</button>
+<button class="choice">Hurt</button>
+<button class="choice">Relieved</button>
+<button class="choice">Happy</button>
+<button class="choice">Overwhelmed</button>
+</div>
+</section>
+
+<section class="card">
+<h2>4. 🗣️ What Do You Want to Express?</h2>
+<p>Choose a sentence that matches your feelings.</p>
+<div class="grid" id="expressionChoices">
+<button class="choice">I wish you understood me.</button>
+<button class="choice">I felt hurt by what happened.</button>
+<button class="choice">I wanted to explain my side.</button>
+<button class="choice">I miss how things used to be.</button>
+<button class="choice">I need some personal space.</button>
+<button class="choice">I am afraid of being judged.</button>
+<button class="choice">I want to say thank you.</button>
+<button class="choice">I am sorry for my mistake.</button>
+<button class="choice">I want to be treated with respect.</button>
+<button class="choice">I need someone to listen.</button>
+<button class="choice">I cannot agree with everything.</button>
+<button class="choice">I want to move forward peacefully.</button>
+</div>
+</section>
+
+<section class="card">
+<h2>5. ✍️ Unspoken Feelings Box</h2>
+<p>Write whatever is in your heart. This is a private practice space.</p>
+<textarea id="feelings" placeholder="I wanted to tell you that..."></textarea>
+<div class="grid">
+<button onclick="insertPrompt('What I wish you understood is...')">What I wish you understood</button>
+<button onclick="insertPrompt('What hurt me was...')">What hurt me</button>
+<button onclick="insertPrompt('What I need right now is...')">What I need</button>
+<button onclick="insertPrompt('What I could not say was...')">What I could not say</button>
+</div>
+<p class="small">Your writing stays in this browser unless you choose to save it.</p>
+</section>
+
+<section class="card">
+<h2>6. 🌸 No-Writing Mode</h2>
+<p>Don't feel like writing? Select what you want to express.</p>
+<div class="grid" id="noWriteChoices">
+<button class="choice">I feel unheard</button>
+<button class="choice">I need understanding</button>
+<button class="choice">I need space</button>
+<button class="choice">I feel nervous</button>
+<button class="choice">I want to explain</button>
+<button class="choice">I want peace</button>
+</div>
+<button class="primary" onclick="makeNoWrite()">Build My Expression</button>
+<div id="noWriteResult" class="result">Your selected feelings will become a sentence.</div>
+</section>
+
+<section class="card">
+<h2>7. 🎭 Conversation Practice</h2>
+<p>Practise a conversation privately. Choose a sample response and see how you might continue.</p>
+<label>Your opening sentence</label>
+<textarea id="opening" placeholder="I wanted to talk about something that has been on my mind..."></textarea>
+<label>Choose a sample response from the other person</label>
+<select id="otherReply">
+<option value="understand">I understand. Tell me more.</option>
+<option value="busy">I'm busy right now. Can we talk later?</option>
+<option value="confused">I don't understand what you mean.</option>
+<option value="defensive">I didn't mean to hurt you.</option>
+<option value="disagree">I see it differently.</option>
+<option value="negative">I don't want to talk about this.</option>
+</select>
+<button class="primary" onclick="practiceConversation()">Practise Conversation</button>
+<div id="conversationResult" class="chat">
+<div class="bubble me">Your words will appear here.</div>
+<div class="bubble other">Choose a response to practise.</div>
+</div>
+</section>
+
+<section class="card">
+<h2>8. 💬 Respectful Response Generator</h2>
+<p>Choose a communication style.</p>
+<select id="tone">
+<option value="gentle">Gentle and kind</option>
+<option value="confident">Confident and clear</option>
+<option value="respectful">Respectful and mature</option>
+<option value="emotional">Honest and emotional</option>
+<option value="boundary">Firm personal boundary</option>
+</select>
+<input id="responseTopic" placeholder="What do you want to communicate?">
+<button class="primary" onclick="generateResponse()">Generate My Suggestion</button>
+<div id="responseResult" class="result">Your respectful wording will appear here.</div>
+</section>
+
+<section class="card">
+<h2>9. 🛡️ Boundary Builder</h2>
+<p>Practise expressing your limits without being rude.</p>
+<select id="boundarySituation">
+<option value="space">I need personal space.</option>
+<option value="pressure">Someone is pressuring me.</option>
+<option value="disrespect">Someone is speaking disrespectfully.</option>
+<option value="time">I don't have enough time.</option>
+<option value="privacy">I want to protect my privacy.</option>
+</select>
+<button class="primary" onclick="buildBoundary()">Build My Boundary</button>
+<div id="boundaryResult" class="result">You can be kind and still have boundaries.</div>
+</section>
+
+<section class="card">
+<h2>10. 🌷 Apology Practice</h2>
+<p>Practise taking responsibility without insulting yourself.</p>
+<input id="apologyReason" placeholder="What would you like to apologise for?">
+<button class="primary" onclick="makeApology()">Create Apology</button>
+<div id="apologyResult" class="result">An apology can be honest without putting yourself down.</div>
+</section>
+
+<section class="card">
+<h2>11. 💔 Express Disappointment</h2>
+<p>Practise explaining what hurt you without attacking another person.</p>
+<select id="hurtSituation">
+<option>I felt ignored.</option>
+<option>I felt misunderstood.</option>
+<option>I felt left out.</option>
+<option>I felt disrespected.</option>
+<option>I felt disappointed.</option>
+</select>
+<button class="primary" onclick="makeHurtMessage()">Create My Message</button>
+<div id="hurtResult" class="result">Your feelings deserve respectful expression.</div>
+</section>
+
+<section class="card">
+<h2>12. 🧠 Fear of Rejection Practice</h2>
+<p>What are you afraid might happen if you express yourself?</p>
+<select id="rejectionFear">
+<option value="judge">They might judge me.</option>
+<option value="ignore">They might ignore me.</option>
+<option value="angry">They might become angry.</option>
+<option value="misunderstand">They might misunderstand me.</option>
+<option value="reject">They might reject my feelings.</option>
+</select>
+<button class="primary" onclick="checkFear()">Explore My Fear</button>
+<div id="fearResult" class="result">Let's explore the fear without assuming the worst.</div>
+</section>
+
+<section class="card">
+<h2>13. 💭 What I Wish They Understood</h2>
+<p>Choose what you wish the other person could understand.</p>
+<div class="grid" id="understandChoices">
+<button class="choice">I am trying my best.</button>
+<button class="choice">I also have feelings.</button>
+<button class="choice">I need patience.</button>
+<button class="choice">I may be quiet, but I care.</button>
+<button class="choice">I am learning to express myself.</button>
+<button class="choice">I need respect, not judgement.</button>
+</div>
+<button class="primary" onclick="buildUnderstanding()">Create My Message</button>
+<div id="understandResult" class="result">Sometimes the words we need are simple.</div>
+</section>
+
+<section class="card">
+<h2>14. 🎙️ Voice Expression</h2>
+<p>If your browser supports voice recognition, speak your thoughts instead of typing.</p>
+<button class="primary" onclick="startVoice()">Start Voice Input</button>
+<button onclick="stopVoice()">Stop Voice Input</button>
+<select id="voiceLanguage">
+<option value="en-US">English</option>
+<option value="ta-IN">Tamil</option>
+<option value="ms-MY">Malay</option>
+<option value="zh-CN">Chinese</option>
+</select>
+<div id="voiceStatus" class="result">Voice input availability depends on your browser.</div>
+</section>
+
+<section class="card">
+<h2>15. 🎨 Conversation Tone Changer</h2>
+<p>Enter a sentence and choose how you want it to sound.</p>
+<textarea id="toneText" placeholder="Example: You never listen to me."></textarea>
+<select id="toneChange">
+<option value="gentle">Gentle</option>
+<option value="clear">Clear and direct</option>
+<option value="respectful">Respectful</option>
+<option value="boundary">Firm boundary</option>
+</select>
+<button class="primary" onclick="changeTone()">Improve My Wording</button>
+<div id="toneResult" class="result">We can make your words clearer without changing your feelings.</div>
+</section>
+
+<section class="card">
+<h2>16. 🤝 Misunderstanding Resolver</h2>
+<p>Practise explaining your side calmly.</p>
+<input id="misunderstanding" placeholder="What was misunderstood?">
+<button class="primary" onclick="resolveMisunderstanding()">Help Me Explain</button>
+<div id="misResult" class="result">Your perspective matters. Let's explain it clearly.</div>
+</section>
+
+<section class="card">
+<h2>17. 🌧️ What If They Respond Badly?</h2>
+<p>Practise preparing a calm reply.</p>
+<select id="badResponse">
+<option value="mock">They make fun of my feelings.</option>
+<option value="ignore">They ignore what I say.</option>
+<option value="blame">They blame me.</option>
+<option value="angry">They become angry.</option>
+<option value="refuse">They refuse to understand.</option>
+</select>
+<button class="primary" onclick="prepareReply()">Prepare My Calm Reply</button>
+<div id="badResult" class="result">You can choose not to continue an unhealthy conversation.</div>
+</section>
+
+<section class="card">
+<h2>18. 🌙 Conversation Ending Practice</h2>
+<p>Choose how you want to end a conversation.</p>
+<select id="endingType">
+<option value="pause">I need time to think.</option>
+<option value="peace">I want to end this peacefully.</option>
+<option value="boundary">I don't want to continue this discussion.</option>
+<option value="thanks">I appreciate you listening.</option>
+</select>
+<button class="primary" onclick="endConversation()">Create Ending</button>
+<div id="endingResult" class="result">A respectful ending is also a communication skill.</div>
+</section>
+
+<section class="card">
+<h2>19. 💗 Self-Respect Reminder</h2>
+<p>Choose a reminder to practise before expressing yourself.</p>
+<div id="respectMessage" class="result">My feelings matter, but I do not need to force anyone to understand them.</div>
+<button onclick="newRespect()">New Reminder</button>
+</section>
+
+<section class="card">
+<h2>20. 🌸 Emotional Reflection</h2>
+<p>How do you feel before and after practising?</p>
+<label>Before</label>
+<select id="emotionBefore">
+<option>Nervous</option><option>Sad</option><option>Angry</option>
+<option>Confused</option><option>Scared</option><option>Calm</option>
+</select>
+<label>After</label>
+<select id="emotionAfter">
+<option>Calmer</option><option>Relieved</option><option>Still nervous</option>
+<option>Hopeful</option><option>Confident</option><option>Uncertain</option>
+</select>
+<textarea id="reflection" placeholder="What did I learn about my feelings?"></textarea>
+<button class="primary" onclick="saveReflection()">Save My Reflection</button>
+<div id="reflectionResult" class="result">Your progress does not need to be perfect.</div>
+</section>
+
+<section class="card">
+<h2>21. 🌟 Daily Expression Challenge</h2>
+<p id="dailyChallenge">Today's challenge: Practise saying one kind and honest sentence about how you feel.</p>
+<button class="primary" onclick="completeChallenge()">I Completed This Challenge</button>
+<div id="challengeResult" class="result">Small communication steps build confidence.</div>
+</section>
+
+<section class="card">
+<h2>22. 📚 My Private Practice History</h2>
+<div id="history" class="result">No saved practices yet.</div>
+<button onclick="showHistory()">Refresh History</button>
+<button onclick="exportHistory()">Export My Practice</button>
+<button class="danger" onclick="clearHistory()">Delete All Saved Practices</button>
+</section>
+
+<section class="card center">
+<h2>🦋 Your Words Matter</h2>
+<p>You don't have to send every message. Sometimes understanding your own feelings is already a meaningful first step.</p>
+<p style="color:#f5d58a;margin-top:12px">You deserve to be heard. You deserve respect. You deserve peace.</p>
+</section>
+
+<section class="card">
+<h2>🔒 Privacy Notice</h2>
+<p>This page does not send messages, access contacts or connect to messaging apps. Saved practices are stored in this browser's LocalStorage. Other people using the same device/browser may be able to access them. Delete saved practices or avoid saving sensitive information on a shared device.</p>
+</section>
+
+</main>
+
+<footer>
+Overthinking Helper | Unsent Conversation Room<br>
+Your feelings deserve a safe space. 💙
+</footer>
+
+<script>
+const $=id=>document.getElementById(id);
+let person='',situation='',emotion='';
+let expressions=[],noWrite=[],understand=[];
+let recognition=null;
+
+function setupChoices(id,callback){
+document.querySelectorAll('#'+id+' button').forEach(btn=>{
+btn.addEventListener('click',()=>{
+btn.classList.toggle('active');
+callback(btn.textContent,btn.classList.contains('active'));
+});
+});
+}
+
+setupChoices('personChoices',(v,on)=>{
+person=on?v:'';
+$('personResult').innerText=person?
+'Selected: '+person+'. No one will be contacted.':'No person selected.';
+});
+setupChoices('situationChoices',(v,on)=>{situation=on?v:''});
+setupChoices('emotionChoices',(v,on)=>{emotion=on?v:''});
+setupChoices('expressionChoices',(v,on)=>{
+if(on)expressions.push(v);
+else expressions=expressions.filter(x=>x!==v);
+});
+setupChoices('noWriteChoices',(v,on)=>{
+if(on)noWrite.push(v);
+else noWrite=noWrite.filter(x=>x!==v);
+});
+setupChoices('understandChoices',(v,on)=>{
+if(on)understand.push(v);
+else understand=understand.filter(x=>x!==v);
+});
+
+function insertPrompt(t){
+$('feelings').value+=($('feelings').value?'\n':'')+t+' ';
+$('feelings').focus();
+}
+
+function makeNoWrite(){
+if(!noWrite.length){$('noWriteResult').innerText='Select at least one feeling.';return}
+$('noWriteResult').innerHTML='<b>What you want to express:</b><hr>'+noWrite.map(escapeHTML).join('<br>')+'<hr>You do not need perfect words to express genuine feelings.';
+}
+
+function practiceConversation(){
+let opening=$('opening').value.trim();
+if(!opening){$('conversationResult').innerHTML='<div class="bubble other">Write or choose an opening sentence first.</div>';return}
+let replies={
+understand:'Thank you for listening. What I wanted you to understand is that my feelings matter too.',
+busy:'I understand. Could we choose a suitable time to talk? I would appreciate that.',
+confused:'Let me explain more clearly. I am trying to share how I felt, not blame you.',
+defensive:'I understand you may not have intended to hurt me. I just wanted to explain how it affected me.',
+disagree:'I respect that we may see things differently. I would still like to share my perspective.',
+negative:'I respect that you may not want to talk now. I will give you space.'
+};
+$('conversationResult').innerHTML=
+'<div class="bubble me"><b>You:</b><br>'+escapeHTML(opening)+'</div>'+
+'<div class="bubble other"><b>Other person (practice scenario):</b><br>'+escapeHTML($('otherReply').selectedOptions[0].text)+'</div>'+
+'<div class="bubble me"><b>Possible calm reply:</b><br>'+replies[$('otherReply').value]+'</div>'+
+'<p class="small">These are practice examples, not predictions of how a real person will respond.</p>';
+}
+
+function generateResponse(){
+let t=$('responseTopic').value.trim();
+if(!t){$('responseResult').innerText='Enter what you want to communicate.';return}
+let tone=$('tone').value;
+let start={
+gentle:'I hope you can understand my feelings. ',
+confident:'I want to communicate something clearly. ',
+respectful:'I respect your perspective, and I would like to share mine. ',
+emotional:'I want to be honest about how I feel. ',
+boundary:'I need to be clear about what is comfortable for me. '
+};
+$('responseResult').innerHTML='<b>Suggested wording:</b><hr>'+start[tone]+escapeHTML(t)+'.<hr>You can edit this sentence so it sounds natural to you.';
+}
+
+function buildBoundary(){
+let m={
+space:'I need a little personal space right now. I hope you can respect that.',
+pressure:'I understand your opinion, but I need to make this decision at my own pace.',
+disrespect:'I am willing to talk, but I would like us to speak respectfully.',
+time:'I cannot manage that right now. I need to be honest about my time.',
+privacy:'I prefer to keep this personal. Thank you for respecting my privacy.'
+};
+$('boundaryResult').innerText=m[$('boundarySituation').value];
+}
+
+function makeApology(){
+let t=$('apologyReason').value.trim();
+if(!t){$('apologyResult').innerText='Enter what you want to apologise for.';return}
+$('apologyResult').innerHTML='I am sorry for '+escapeHTML(t)+'. I understand that my actions may have affected you. I will try to learn from this and do better. I also hope we can talk about it respectfully.';
+}
+
+function makeHurtMessage(){
+let t=$('hurtSituation').value;
+$('hurtResult').innerText='I felt this way: "'+t+'" I wanted to share it honestly because this situation mattered to me. I am not trying to attack you. I would appreciate being listened to.';
+}
+
+function checkFear(){
+let m={
+judge:'Someone may have an opinion, but their opinion does not determine your worth. You can choose what to share and with whom.',
+ignore:'If they do not respond, it may hurt. You can still express yourself respectfully and decide what you need next.',
+angry:'You cannot control another person’s reaction. If the conversation becomes unsafe or disrespectful, pause it.',
+misunderstand:'You can clarify your meaning once. You do not have to explain yourself endlessly.',
+reject:'Someone may not respond as you hope. That does not make your feelings wrong or unimportant.'
+};
+$('fearResult').innerText=m[$('rejectionFear').value];
+}
+
+function buildUnderstanding(){
+if(!understand.length){$('understandResult').innerText='Select at least one statement.';return}
+$('understandResult').innerHTML='<b>What I wish you understood:</b><hr>'+understand.map(escapeHTML).join('<br>')+'<hr>You can express this in your own time, if you choose.';
+}
+
+function startVoice(){
+const SR=window.SpeechRecognition||window.webkitSpeechRecognition;
+if(!SR){$('voiceStatus').innerText='Voice input is not supported in this browser. You can type instead.';return}
+stopVoice();
+recognition=new SR();
+recognition.lang=$('voiceLanguage').value;
+recognition.continuous=true;
+recognition.interimResults=false;
+recognition.onresult=e=>{
+let text='';
+for(let i=e.resultIndex;i<e.results.length;i++){
+if(e.results[i].isFinal)text+=e.results[i][0].transcript+' ';
+}
+$('feelings').value+=' '+text;
+};
+recognition.onerror=e=>$('voiceStatus').innerText='Voice input error: '+e.error;
+recognition.onend=()=>{$('voiceStatus').innerText='Voice input stopped.'};
+recognition.start();
+$('voiceStatus').innerText='Listening... Speak your feelings.';
+}
+function stopVoice(){
+if(recognition){recognition.stop();recognition=null}
+}
+
+function changeTone(){
+let t=$('toneText').value.trim();
+if(!t){$('toneResult').innerText='Enter a sentence first.';return}
+let prefix={
+gentle:'I want to share something gently: ',
+clear:'I want to be clear about this: ',
+respectful:'I would like to respectfully explain: ',
+boundary:'I am comfortable expressing this boundary: '
+};
+let ending={
+gentle:' I hope we can understand each other.',
+clear:' I would appreciate clear communication.',
+respectful:' Thank you for taking the time to listen.',
+boundary:' I hope you can respect my decision.'
+};
+$('toneResult').innerHTML='<b>Suggested version:</b><hr>'+prefix[$('toneChange').value]+escapeHTML(t)+ending[$('toneChange').value]+'<hr>Adjust the wording to match what you genuinely mean.';
+}
+
+function resolveMisunderstanding(){
+let t=$('misunderstanding').value.trim();
+if(!t){$('misResult').innerText='Describe the misunderstanding first.';return}
+$('misResult').innerHTML='<b>Possible explanation:</b><hr>I think there may have been a misunderstanding about '+escapeHTML(t)+'. I would like to explain my perspective calmly and understand yours too. I do not want us to make assumptions about each other.';
+}
+
+function prepareReply(){
+let m={
+mock:'I would appreciate it if you did not make fun of something personal to me. I am sharing this sincerely.',
+ignore:'I understand you may not be ready to respond. I will give you space and take care of myself.',
+blame:'I am willing to discuss my part, but I would also like my perspective to be heard.',
+angry:'I think we should pause and continue when we are both calmer.',
+refuse:'I respect that you may disagree. I cannot force you to understand, but I can still respect my own feelings.'
+};
+$('badResult').innerText=m[$('badResponse').value];
+}
+
+function endConversation(){
+let m={
+pause:'I need some time to think about this. We can continue when I feel ready.',
+peace:'Thank you for talking with me. I hope we can move forward peacefully.',
+boundary:'I do not feel comfortable continuing this discussion right now. I am going to pause here.',
+thanks:'Thank you for listening. I appreciate you giving me the space to express myself.'
+};
+$('endingResult').innerText=m[$('endingType').value];
+}
+
+function newRespect(){
+let m=[
+'My feelings matter. I can express them without begging for approval.',
+'I can be kind without forgetting my own boundaries.',
+'I do not need to agree with everyone to be worthy of respect.',
+'My voice deserves space, even when it shakes.',
+'I can choose the right time and person to share my feelings.',
+'I am allowed to say no respectfully.',
+'Being misunderstood does not mean I am worthless.'
+];
+$('respectMessage').innerText=m[Math.floor(Math.random()*m.length)];
+}
+
+function getHistory(){
+try{return JSON.parse(localStorage.getItem('oh_unsent_conversation_history')||'[]')}
+catch(e){return []}
+}
+function saveReflection(){
+let item={
+date:new Date().toLocaleString(),
+person:person||'Not selected',
+situation:situation||'Not selected',
+emotion:emotion||'Not selected',
+before:$('emotionBefore').value,
+after:$('emotionAfter').value,
+reflection:$('reflection').value,
+feelings:$('feelings').value
+};
+let h=getHistory();h.unshift(item);
+localStorage.setItem('oh_unsent_conversation_history',JSON.stringify(h.slice(0,50)));
+$('reflectionResult').innerText='Your private practice reflection has been saved in this browser. You can delete it whenever you want.';
+showHistory();
+}
+
+function showHistory(){
+let h=getHistory();
+if(!h.length){$('history').innerText='No saved practices yet.';return}
+$('history').innerHTML=h.map((x,i)=>
+'<div class="result"><b>Practice '+(i+1)+'</b><br>'+escapeHTML(x.date)+
+'<br>Person: '+escapeHTML(x.person)+
+'<br>Situation: '+escapeHTML(x.situation)+
+'<br>Emotion: '+escapeHTML(x.emotion)+
+'<br>Before: '+escapeHTML(x.before)+' | After: '+escapeHTML(x.after)+
+(x.reflection?'<br>Reflection: '+escapeHTML(x.reflection):'')+
+'</div>').join('');
+}
+
+function exportHistory(){
+let h=getHistory();
+if(!h.length){alert('No saved practices yet.');return}
+let blob=new Blob([JSON.stringify(h,null,2)],{type:'application/json'});
+let url=URL.createObjectURL(blob);
+let a=document.createElement('a');
+a.href=url;a.download='unsent-conversation-practice.json';
+a.click();URL.revokeObjectURL(url);
+}
+
+function clearHistory(){
+if(confirm('Permanently delete all saved practice records from this browser?')){
+localStorage.removeItem('oh_unsent_conversation_history');
+showHistory();
+}
+}
+
+function completeChallenge(){
+let today=new Date().toDateString();
+localStorage.setItem('oh_unsent_challenge_'+today,'done');
+$('challengeResult').innerText='🌟 Well done! You completed today’s expression challenge.';
+}
+
+function escapeHTML(str){
+return String(str).replace(/[&<>"']/g,c=>({
+'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'
+}[c]));
+}
+
+if(localStorage.getItem('oh_unsent_challenge_'+new Date().toDateString())==='done'){
+$('challengeResult').innerText='🌟 You already completed today’s challenge. Great job!';
+}
+showHistory();
+</script>
+</body>
+</html>

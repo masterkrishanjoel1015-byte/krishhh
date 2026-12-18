@@ -1,0 +1,628 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#080d32">
+<title>Social Situation Trainer | Overthinking Helper</title>
+<style>
+*{margin:0;padding:0;box-sizing:border-box}
+:root{--gold:#f5d58a;--purple:#a78bfa;--cyan:#5ce9e5}
+body{
+font-family:Arial,sans-serif;color:white;min-height:100vh;
+background:
+radial-gradient(ellipse at 15% 15%,#38245f,transparent 45%),
+radial-gradient(ellipse at 85% 80%,#123e67,transparent 45%),
+linear-gradient(135deg,#05091f,#11163e,#080d29);
+}
+body:before{
+content:"";position:fixed;inset:0;pointer-events:none;
+background-image:radial-gradient(2px 2px at 20% 30%,white,transparent),
+radial-gradient(2px 2px at 70% 20%,#ffe8a8,transparent),
+radial-gradient(2px 2px at 50% 80%,white,transparent);
+background-size:180px 180px;opacity:.55;
+animation:stars 15s linear infinite;
+}
+@keyframes stars{to{transform:translateY(-100px)}}
+header{text-align:center;padding:35px 15px 20px;position:relative}
+header h1{font-size:clamp(27px,5vw,42px);color:var(--gold);
+text-shadow:0 0 20px #d8ad53;margin-bottom:10px}
+header p{color:#dce0ff;line-height:1.7;max-width:760px;margin:auto}
+.back{display:inline-block;margin:15px;color:var(--gold);
+border:1px solid var(--gold);padding:10px 16px;border-radius:25px;
+text-decoration:none;background:#ffffff10}
+.container{width:min(1050px,94%);margin:auto;position:relative}
+.card{background:#111a43dd;border:1px solid #a78bfa66;
+border-radius:20px;padding:21px;margin:18px 0;
+box-shadow:0 10px 30px #0005;backdrop-filter:blur(12px)}
+h2{color:var(--gold);font-size:21px;margin-bottom:13px}
+h3{color:#ded3ff;margin-bottom:10px}
+p{line-height:1.7;color:#e2e5ff}
+.small{font-size:13px;color:#bfc9ed}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(190px,1fr));gap:12px}
+.choice{background:#ffffff0b;border:1px solid #a78bfa66;
+padding:15px;border-radius:14px;cursor:pointer;transition:.2s}
+.choice:hover,.choice.active{border-color:var(--gold);background:#d7b65c20}
+.choice strong{display:block;color:var(--gold);margin-bottom:7px}
+button{border:0;border-radius:12px;padding:12px 16px;margin:5px 4px 5px 0;
+background:linear-gradient(135deg,#fff0bd,#d7ad5b);
+color:#11102d;font-weight:bold;cursor:pointer;transition:.2s}
+button:hover{transform:translateY(-2px);box-shadow:0 0 15px #f5d58a66}
+.secondary{background:linear-gradient(135deg,#c9b4ff,#8875dc)}
+.cyan{background:linear-gradient(135deg,#a5fff3,#55cfc9)}
+.danger{background:linear-gradient(135deg,#ffb8c4,#df819b)}
+input,textarea,select{width:100%;padding:12px;border:1px solid #9c8cce;
+border-radius:11px;background:#090f31;color:white;margin:8px 0;font:inherit}
+textarea{min-height:90px;resize:vertical}
+label{display:block;margin-top:12px;color:#e5dcff;font-size:14px}
+.result{display:none;background:#ffffff0c;border:1px solid #a78bfa66;
+border-radius:13px;padding:15px;margin-top:13px;line-height:1.8}
+.result.show{display:block}
+.stat{padding:15px;border-radius:13px;background:#ffffff0b;border:1px solid #ffffff22}
+.stat strong{display:block;font-size:27px;color:var(--gold);margin-bottom:5px}
+.scenario{background:#080e30aa;border:1px solid #b9a2ff77;
+border-radius:16px;padding:18px;margin-top:14px}
+.option{display:block;width:100%;text-align:left;margin:9px 0;
+background:#ffffff10;color:white;border:1px solid #a78bfa77}
+.option:hover{background:#a78bfa33}
+.tag{display:inline-block;padding:5px 10px;border-radius:20px;
+background:#a78bfa25;color:#e2d7ff;font-size:12px;margin:3px}
+footer{text-align:center;padding:25px;color:#c3c9ee;font-size:13px}
+@media(max-width:500px){.card{padding:15px}}
+</style>
+</head>
+<body>
+
+<a class="back" href="dashboard.html">← Back to Dashboard</a>
+
+<header>
+<h1>💬 Social Situation Trainer</h1>
+<p>Practise real-life conversations, understand different responses and build confidence one small step at a time.</p>
+</header>
+
+<main class="container">
+
+<section class="card">
+<h2>🌟 Your Practice Progress</h2>
+<div class="grid">
+<div class="stat"><strong id="total">0</strong><span class="small">Practices completed</span></div>
+<div class="stat"><strong id="points">0</strong><span class="small">Confidence points</span></div>
+<div class="stat"><strong id="best">0</strong><span class="small">Best score</span></div>
+<div class="stat"><strong id="challenges">0</strong><span class="small">Courage challenges</span></div>
+</div>
+<p class="small" style="margin-top:12px">These scores track your practice, not your personality or social ability.</p>
+</section>
+
+<section class="card">
+<h2>🌙 1. How Do You Feel Today?</h2>
+<p>Choose the feeling that best describes your current situation.</p>
+<div class="grid">
+<div class="choice" onclick="feeling('nervous')"><strong>🦋 Nervous</strong><p class="small">I'm scared to talk.</p></div>
+<div class="choice" onclick="feeling('judged')"><strong>👀 Afraid of Judgement</strong><p class="small">What will they think?</p></div>
+<div class="choice" onclick="feeling('awkward')"><strong>🌸 Awkward</strong><p class="small">I don't know what to say.</p></div>
+<div class="choice" onclick="feeling('confident')"><strong>✨ Ready to Practise</strong><p class="small">Let's try something new.</p></div>
+</div>
+<div class="result" id="feelingResult"></div>
+</section>
+
+<section class="card">
+<h2>🎭 2. Choose a Real-Life Situation</h2>
+<p>Select a situation and practise how you might respond.</p>
+<div class="grid" id="scenarioCategories">
+<div class="choice" onclick="loadCategory('friendship')"><strong>🫂 Friendship</strong><p class="small">Making friends, replies, misunderstandings.</p></div>
+<div class="choice" onclick="loadCategory('college')"><strong>🎓 College</strong><p class="small">Classmates, lecturers, group work.</p></div>
+<div class="choice" onclick="loadCategory('presentation')"><strong>🎤 Presentation</strong><p class="small">Nervousness, forgetting words, questions.</p></div>
+<div class="choice" onclick="loadCategory('criticism')"><strong>💬 Criticism</strong><p class="small">Negative comments and feedback.</p></div>
+<div class="choice" onclick="loadCategory('awkward')"><strong>🌷 Awkward Situations</strong><p class="small">Silence, mistakes and embarrassment.</p></div>
+<div class="choice" onclick="loadCategory('social')"><strong>🌍 Social Confidence</strong><p class="small">New people and group conversations.</p></div>
+<div class="choice" onclick="loadCategory('boundaries')"><strong>🛡️ Boundaries</strong><p class="small">Saying no and respecting yourself.</p></div>
+<div class="choice" onclick="loadCategory('judgement')"><strong>👀 Fear of Judgement</strong><p class="small">Worrying about other people's opinions.</p></div>
+</div>
+<div id="scenarioList" class="result"></div>
+</section>
+
+<section class="card">
+<h2>🎮 3. Interactive Roleplay</h2>
+<p id="scenarioTitle">Choose a category above to begin.</p>
+<div class="scenario">
+<p id="scenarioText">Your selected situation will appear here.</p>
+<div id="scenarioOptions"></div>
+<div id="scenarioFeedback" class="result"></div>
+</div>
+<button class="secondary" onclick="nextScenario()">Next Situation →</button>
+</section>
+
+<section class="card">
+<h2>🗣️ 4. Practise Your Own Response</h2>
+<p>Imagine someone says something difficult. Write how you would respond.</p>
+<label>Situation</label>
+<textarea id="ownSituation" placeholder="Example: Someone makes a negative comment about my presentation."></textarea>
+<label>My response</label>
+<textarea id="ownResponse" placeholder="What would you say?"></textarea>
+<button onclick="reviewResponse()">Review My Response</button>
+<div id="responseResult" class="result"></div>
+</section>
+
+<section class="card">
+<h2>💗 5. Better Response Generator</h2>
+<p>Choose what you need help saying.</p>
+<select id="responseType">
+<option value="no">I want to say NO politely.</option>
+<option value="help">I want to ask for help.</option>
+<option value="feedback">I received criticism.</option>
+<option value="disagree">I disagree with someone.</option>
+<option value="nervous">I feel nervous speaking.</option>
+<option value="boundary">Someone crossed my boundary.</option>
+<option value="mistake">I made a mistake.</option>
+<option value="silence">The conversation became silent.</option>
+<option value="reply">I don't know how to reply.</option>
+</select>
+<button onclick="generateResponse()">Generate Response</button>
+<div id="betterResponse" class="result"></div>
+</section>
+
+<section class="card">
+<h2>🌸 6. Conversation Starter Studio</h2>
+<p>Sometimes starting is the hardest part. Choose a setting.</p>
+<select id="setting">
+<option value="college">Meeting a college classmate</option>
+<option value="friend">Talking to a new friend</option>
+<option value="group">Joining a group conversation</option>
+<option value="lecturer">Speaking to a lecturer</option>
+<option value="online">Starting an online conversation</option>
+</select>
+<button onclick="conversationStarter()">Give Me Conversation Starters</button>
+<div id="starterResult" class="result"></div>
+</section>
+
+<section class="card">
+<h2>🛡️ 7. Assertive Communication Trainer</h2>
+<p>Practise expressing your feelings respectfully without ignoring your own needs.</p>
+<label>What happened?</label>
+<textarea id="boundarySituation" placeholder="Describe the situation..."></textarea>
+<label>What do you want the other person to understand?</label>
+<textarea id="boundaryNeed" placeholder="Example: I need some personal space."></textarea>
+<button onclick="buildBoundary()">Build My Response</button>
+<div id="boundaryResult" class="result"></div>
+</section>
+
+<section class="card">
+<h2>🎤 8. Presentation Rescue Trainer</h2>
+<p>Practise what to do when something unexpected happens during a presentation.</p>
+<div class="grid">
+<div class="choice" onclick="presentation('forgot')"><strong>Forgot My Words</strong><p class="small">My mind suddenly went blank.</p></div>
+<div class="choice" onclick="presentation('question')"><strong>Difficult Question</strong><p class="small">I don't know the answer.</p></div>
+<div class="choice" onclick="presentation('nervous')"><strong>Feeling Nervous</strong><p class="small">My voice is shaking.</p></div>
+<div class="choice" onclick="presentation('mistake')"><strong>Made a Mistake</strong><p class="small">I said something incorrectly.</p></div>
+</div>
+<div id="presentationResult" class="result"></div>
+</section>
+
+<section class="card">
+<h2>💬 9. Friendship & Message Reply Practice</h2>
+<p>Practise responding to common friendship situations.</p>
+<label>Someone says:</label>
+<select id="messageSituation">
+<option value="busy">"Sorry, I was busy."</option>
+<option value="thanks">"Thank you for helping me."</option>
+<option value="invite">"Would you like to join us?"</option>
+<option value="sad">"I'm not feeling good today."</option>
+<option value="late">"Why didn't you reply?"</option>
+<option value="cancel">"Sorry, I cannot come today."</option>
+</select>
+<button onclick="messageReply()">Show Reply Ideas</button>
+<div id="messageResult" class="result"></div>
+</section>
+
+<section class="card">
+<h2>🧠 10. Fear of Judgement Reality Check</h2>
+<label>What are you afraid people will think?</label>
+<textarea id="judgementThought" placeholder="Example: They will think I am stupid if I ask a question."></textarea>
+<button onclick="judgementCheck()">Check My Thought</button>
+<div id="judgementResult" class="result"></div>
+</section>
+
+<section class="card">
+<h2>🌟 11. Daily Social Courage Challenge</h2>
+<p>Choose one small real-life action. No pressure to do everything.</p>
+<button onclick="dailyChallenge()">Give Me Today's Challenge</button>
+<div id="dailyResult" class="result"></div>
+<button class="cyan" onclick="completeChallenge()">I Tried This Challenge ✓</button>
+</section>
+
+<section class="card">
+<h2>🪞 12. Social Confidence Reflection</h2>
+<label>What situation did I practise?</label>
+<textarea id="reflectionSituation" placeholder="Today I practised..."></textarea>
+<label>What did I learn?</label>
+<textarea id="reflectionLearning" placeholder="I learned that..."></textarea>
+<label>What can I try next time?</label>
+<textarea id="reflectionNext" placeholder="Next time I will..."></textarea>
+<button onclick="saveReflection()">Save My Reflection</button>
+<div id="reflectionResult" class="result"></div>
+</section>
+
+<section class="card">
+<h2>📚 13. My Practice History</h2>
+<div id="history"></div>
+<button class="secondary" onclick="exportHistory()">Export History</button>
+<button class="danger" onclick="clearHistory()">Clear History</button>
+</section>
+
+<section class="card">
+<h2>💌 14. A Gentle Reminder</h2>
+<div id="motivation" class="result show">You do not have to impress everyone. You are allowed to be quiet, nervous, learning and still worthy of respect. 💙</div>
+<button onclick="newMotivation()">Another Kind Reminder</button>
+</section>
+
+</main>
+
+<footer>Overthinking Helper · Your Mind Has Its Own Universe ✨</footer>
+
+<script>
+const KEY="oh_social_trainer_v1";
+const $=id=>document.getElementById(id);
+let category="friendship",scenarioIndex=0,currentChallenge="";
+let stats={total:0,points:0,best:0,challenges:0};
+let history=[];
+
+const scenarios={
+friendship:[
+{title:"Your Friend Is Quiet",text:"You notice your friend is unusually quiet today. What could you say?",options:[
+["Are you okay? You seem a little quiet today.",true,"A gentle check-in shows care without forcing them to talk."],
+["Why are you always so quiet?",false,"This may sound judgemental. Try asking with curiosity and kindness."],
+["Ignore them completely.",false,"Giving space can be okay, but a kind check-in may be helpful."]
+]},
+{title:"No Reply to Your Message",text:"Your friend has not replied to your message yet. What is a balanced response?",options:[
+["They must hate me.",false,"You don't know the reason yet. They may be busy or unavailable."],
+["I'll give them some time before assuming anything.",true,"Good choice. A delayed reply does not automatically mean rejection."],
+["Send many angry messages.",false,"Repeated messages may increase tension. Pause first."]
+]},
+{title:"Making a New Friend",text:"You are sitting next to someone new. How could you begin?",options:[
+["Hi, is this seat taken? Are you in this class too?",true,"A simple, friendly opening is enough."],
+["I don't talk to strangers.",false,"You can take your time, but a small greeting may open a conversation."],
+["Ask many personal questions immediately.",false,"Start with light topics and let trust develop naturally."]
+]}
+],
+college:[
+{title:"You Don't Understand the Lesson",text:"Your lecturer asks if everyone understands. You are confused. What could you do?",options:[
+["Excuse me, could you please explain that part again?",true,"Respectful questions are a normal part of learning."],
+["Stay confused because people may judge me.",false,"Asking questions can help you and others learn."],
+["Pretend to understand everything.",false,"You don't have to hide confusion. It is okay to ask for clarification."]
+]},
+{title:"Group Work",text:"Your group members are discussing ideas. You have an idea but feel nervous.",options:[
+["I have one idea. Can I share it?",true,"A clear and polite sentence is a good way to participate."],
+["My idea is probably useless.",false,"You cannot know its value before sharing it."],
+["Interrupt and shout.",false,"Try waiting for a pause and then speaking calmly."]
+]},
+{title:"You Arrive Late",text:"You arrive late to class. What is a respectful response?",options:[
+["Sorry I'm late. May I come in?",true,"A short apology and polite request are enough."],
+["Make a long excuse in front of everyone.",false,"A brief explanation is usually enough."],
+["Walk in without acknowledging anyone.",false,"A polite acknowledgement can reduce awkwardness."]
+]}
+],
+presentation:[
+{title:"You Forget Your Words",text:"During your presentation, your mind suddenly goes blank.",options:[
+["Pause, look at my notes and continue with the next point.",true,"A short pause is normal. You can restart calmly."],
+["Run away immediately.",false,"A moment of nervousness does not mean you must stop."],
+["Apologise repeatedly.",false,"One simple pause is enough. You can continue when ready."]
+]},
+{title:"A Lecturer Asks a Question",text:"You are asked a question and do not know the answer.",options:[
+["I'm not completely sure, but I can try to explain what I understand.",true,"Honesty and effort are good communication skills."],
+["Make up an answer.",false,"It is better to be honest than pretend to know."],
+["Stay silent and panic.",false,"You can ask for the question to be repeated or say you need to check."]
+]},
+{title:"Your Voice Is Shaking",text:"You notice your voice is shaking while speaking.",options:[
+["Pause, breathe naturally and continue slowly.",true,"You can speak even when you feel nervous."],
+["Tell everyone you cannot do it.",false,"You may be able to continue after a short pause."],
+["Speak as fast as possible.",false,"Slowing down can make your words clearer."]
+]}
+],
+criticism:[
+{title:"Someone Criticises Your Work",text:"Someone says your work needs improvement.",options:[
+["Thank you. Could you explain which part I can improve?",true,"You can learn from useful feedback without treating it as a personal attack."],
+["I am useless.",false,"One piece of feedback does not define your worth."],
+["Insult them back.",false,"A calm response protects your boundaries and communication."]
+]},
+{title:"Someone Makes a Negative Comment",text:"A person makes an unkind comment about you.",options:[
+["I don't appreciate that comment. Please speak respectfully.",true,"A clear boundary is appropriate."],
+["Agree with everything they say.",false,"You don't have to accept unfair or hurtful comments."],
+["Start shouting immediately.",false,"If it is safe, a calm boundary or leaving the situation may help."]
+]}
+],
+awkward:[
+{title:"Awkward Silence",text:"You are talking to someone and suddenly there is silence.",options:[
+["Ask a simple question about the shared situation.",true,"Small questions can naturally restart a conversation."],
+["Assume they dislike me.",false,"Silence has many possible explanations."],
+["Panic and leave immediately.",false,"A short pause is not necessarily a problem."]
+]},
+{title:"You Say the Wrong Word",text:"You accidentally say something incorrectly.",options:[
+["Correct myself briefly and continue.",true,"Small mistakes happen in normal conversations."],
+["Keep thinking about it for the whole day.",false,"You can learn from the moment without repeatedly replaying it."],
+["Apologise ten times.",false,"A simple correction is often enough."]
+]}
+],
+social:[
+{title:"Joining a Group Conversation",text:"A group of classmates are talking. You want to join.",options:[
+["Listen first, then add a related comment.",true,"Listening can help you find a natural moment to participate."],
+["Assume they don't want me there.",false,"You don't know that unless they communicate it."],
+["Interrupt everyone.",false,"Wait for a pause and join respectfully."]
+]},
+{title:"Meeting Someone New",text:"You are introduced to someone for the first time.",options:[
+["Hi, nice to meet you. How are you?",true,"A friendly greeting is a good beginning."],
+["Worry about every word before speaking.",false,"You don't need a perfect introduction."],
+["Avoid looking at or speaking to them.",false,"You can start with a simple greeting at your comfort level."]
+]}
+],
+boundaries:[
+{title:"You Are Asked to Do Too Much",text:"Someone asks you to do something you cannot manage.",options:[
+["I would like to help, but I cannot manage that right now.",true,"You can say no respectfully."],
+["Agree even though you feel overwhelmed.",false,"Ignoring your limits can create more stress."],
+["Insult the person for asking.",false,"A clear, respectful answer is usually more useful."]
+]},
+{title:"Someone Keeps Interrupting",text:"Someone repeatedly interrupts while you speak.",options:[
+["I'd like to finish my point, please.",true,"This is a clear and respectful boundary."],
+["Stop talking forever.",false,"Your voice matters too."],
+["Shout over them.",false,"A calm, firm sentence may be more effective."]
+]}
+],
+judgement:[
+{title:"You Want to Ask a Question",text:"You worry that classmates may think your question is silly.",options:[
+["Ask respectfully. Learning is the purpose of class.",true,"Questions are a normal part of learning."],
+["Assume everyone is judging me.",false,"You cannot read everyone's thoughts."],
+["Never ask questions again.",false,"Avoiding every uncomfortable situation can make learning harder."]
+]},
+{title:"You Feel Different",text:"You notice others are more talkative than you.",options:[
+["I can have my own communication style.",true,"Quiet and talkative people can both communicate well."],
+["I must become exactly like them.",false,"You don't need to copy someone else's personality."],
+["Something is wrong with me.",false,"Different personalities are normal."]
+]}
+]
+};
+
+function loadData(){
+try{
+let d=JSON.parse(localStorage.getItem(KEY))||{};
+stats=d.stats||stats;history=d.history||[];
+}catch(e){}
+}
+function saveData(){
+localStorage.setItem(KEY,JSON.stringify({stats,history}));
+}
+function updateStats(){
+$("total").textContent=stats.total;
+$("points").textContent=stats.points;
+$("best").textContent=stats.best;
+$("challenges").textContent=stats.challenges;
+}
+function safe(s){
+return String(s).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+}
+function show(id,html){
+$(id).innerHTML=html;$(id).classList.add("show");
+}
+function feeling(value){
+let messages={
+nervous:"Start with an easy conversation scenario. You can practise without needing to perform perfectly.",
+judged:"Try the Fear of Judgement Reality Check. Other people's thoughts are not always knowable.",
+awkward:"Try the conversation starters or awkward moment scenarios. Simple words are enough.",
+confident:"Choose a challenging scenario and practise a response you have not tried before."
+};
+show("feelingResult","<h3>💙 Your Gentle Practice Plan</h3><p>"+messages[value]+"</p>");
+}
+function loadCategory(name){
+category=name;scenarioIndex=0;
+let data=scenarios[name];
+show("scenarioList",data.map((s,i)=>
+'<button class="option" onclick="playScenario('+i+')">'+(i+1)+'. '+safe(s.title)+'</button>'
+).join(""));
+playScenario(0);
+}
+function playScenario(index){
+let data=scenarios[category];
+if(!data||!data[index])return;
+scenarioIndex=index;
+let s=data[index];
+$("scenarioTitle").textContent=s.title;
+$("scenarioText").textContent=s.text;
+$("scenarioFeedback").classList.remove("show");
+$("scenarioOptions").innerHTML="";
+s.options.forEach((o,i)=>{
+let b=document.createElement("button");
+b.className="option";
+b.textContent=(i+1)+". "+o[0];
+b.onclick=()=>chooseOption(i);
+$("scenarioOptions").appendChild(b);
+});
+}
+function chooseOption(index){
+let s=scenarios[category][scenarioIndex];
+let o=s.options[index];
+let buttons=$("scenarioOptions").querySelectorAll("button");
+buttons.forEach(b=>b.disabled=true);
+show("scenarioFeedback",
+(o[1]?"<h3>✨ Helpful Response</h3>":"<h3>🌷 Let's Learn From This</h3>")+
+"<p>"+safe(o[2])+"</p>"+
+"<p><b>Practice tip:</b> Try saying your response slowly and naturally. You can use your own words.</p>");
+stats.total++;
+if(o[1])stats.points+=10;
+stats.best=Math.max(stats.best,stats.points);
+history.unshift({title:s.title,category:category,correct:o[1],date:new Date().toLocaleString()});
+history=history.slice(0,50);
+saveData();updateStats();renderHistory();
+}
+function nextScenario(){
+let list=scenarios[category];
+if(!list){loadCategory("friendship");return;}
+playScenario((scenarioIndex+1)%list.length);
+}
+function reviewResponse(){
+let situation=$("ownSituation").value.trim();
+let response=$("ownResponse").value.trim();
+if(!situation||!response){alert("Please fill in both fields.");return;}
+show("responseResult",`
+<h3>🪞 Your Practice Review</h3>
+<p><b>Situation:</b> ${safe(situation)}</p>
+<p><b>Your response:</b> ${safe(response)}</p>
+<h3>💡 Check These Three Things</h3>
+<ul>
+<li>Is your message clear?</li>
+<li>Does it respect both your feelings and the other person?</li>
+<li>Does it express what you need without unnecessary insults?</li>
+</ul>
+<p>There is no single perfect response. Communication can be practised and improved.</p>
+`);
+}
+const replies={
+no:["Thank you for asking, but I can't do that right now.","I appreciate the invitation, but I need to say no this time."],
+help:["Could you please help me understand this part?","I'm finding this difficult. Would you mind explaining it?"],
+feedback:["Thank you for the feedback. What specifically could I improve?","I'll think about that and see what I can learn."],
+disagree:["I understand your point, but I see it a little differently.","That's one way to look at it. Can I share another perspective?"],
+nervous:["I'm a little nervous, so I'll take my time.","Please give me a moment to organise my thoughts."],
+boundary:["I don't feel comfortable with that. Please respect my decision.","I'd prefer not to discuss this. Thank you for understanding."],
+mistake:["Sorry, I meant to say something different. Let me correct that.","That's my mistake. I'll learn from it."],
+silence:["How has your day been so far?","Have you been working on anything interesting lately?"],
+reply:["Thanks for letting me know.","I understand. Take your time."]
+};
+function generateResponse(){
+let list=replies[$("responseType").value];
+show("betterResponse","<h3>💬 Try These Responses</h3>"+list.map((x,i)=>"<p><b>Option "+(i+1)+":</b> "+safe(x)+"</p>").join("")+
+"<p>Choose the sentence that sounds natural to you. You can adjust the wording to match your personality.</p>");
+}
+const starters={
+college:["Hi, are you in this class too?","Did you understand today's lesson?","Have you started the assignment yet?"],
+friend:["Hi! How has your day been?","What do you usually enjoy doing in your free time?","Have you watched or listened to anything interesting recently?"],
+group:["Can I join you all?","That's interesting. How did you come up with that idea?","I was thinking about something related to this."],
+lecturer:["Excuse me, may I ask a question?","Could you please clarify this topic?","May I confirm the assignment deadline?"],
+online:["Hi! I wanted to ask you something about class.","Hello, how are you doing?","I saw your message about the assignment. Could I check one detail?"]
+};
+function conversationStarter(){
+let list=starters[$("setting").value];
+show("starterResult","<h3>🌸 Conversation Ideas</h3>"+list.map((x,i)=>"<p>"+(i+1)+". "+safe(x)+"</p>").join("")+
+"<p>Tip: You only need one opening sentence. You do not have to keep a conversation going perfectly.</p>");
+}
+function buildBoundary(){
+let situation=$("boundarySituation").value.trim();
+let need=$("boundaryNeed").value.trim();
+if(!situation||!need){alert("Please fill in both fields.");return;}
+show("boundaryResult",`
+<h3>🛡️ Your Assertive Response</h3>
+<p>"When ${safe(situation)}, I feel that I need to express something. ${safe(need)} I hope you can understand and respect that."</p>
+<p><b>Practice:</b> Speak clearly, keep your message short and repeat your boundary calmly if needed.</p>
+`);
+}
+const presentationTips={
+forgot:["Pause for a moment.","Look at your notes or slide.","Say: 'Let me continue with the next point.'","Continue at a comfortable pace."],
+question:["Listen to the question carefully.","Ask them to repeat it if needed.","Say: 'I'm not completely sure, but I can check and get back to you.'","It is okay not to know every answer."],
+nervous:["Place both feet comfortably on the floor.","Breathe naturally and relax your shoulders.","Slow down your speech.","Focus on explaining one idea at a time."],
+mistake:["Pause and correct the sentence briefly.","Say: 'Let me correct that point.'","Continue with your explanation.","One small mistake does not ruin a presentation."]
+};
+function presentation(type){
+show("presentationResult","<h3>🎤 Your Rescue Plan</h3><ol>"+presentationTips[type].map(x=>"<li>"+safe(x)+"</li>").join("")+"</ol>");
+}
+const messageReplies={
+busy:["No worries. Hope everything is okay.","That's alright. Reply whenever you're free."],
+thanks:["You're welcome! Happy to help.","No problem. I'm glad I could help."],
+invite:["Sure, I'd love to join. Thank you!","Thanks for inviting me. I'll let you know."],
+sad:["I'm sorry you're having a difficult day. Want to talk?","I'm here to listen if you feel comfortable sharing."],
+late:["Sorry for the late reply. I was occupied earlier.","I couldn't reply earlier. Thanks for waiting."],
+cancel:["That's okay. Take care and we can plan another time.","No problem. Thanks for letting me know."]
+};
+function messageReply(){
+let list=messageReplies[$("messageSituation").value];
+show("messageResult","<h3>💬 Possible Replies</h3>"+list.map((x,i)=>"<p>"+(i+1)+". "+safe(x)+"</p>").join(""));
+}
+function judgementCheck(){
+let thought=$("judgementThought").value.trim();
+if(!thought){alert("Write your worry first.");return;}
+show("judgementResult",`
+<h3>🧠 Let's Examine This Thought</h3>
+<p><b>Your worry:</b> ${safe(thought)}</p>
+<ul>
+<li>Do you know for certain what the other person thinks?</li>
+<li>Could there be another explanation?</li>
+<li>Would this moment matter as much a week from now?</li>
+<li>What would you tell a friend who had this worry?</li>
+</ul>
+<p><b>Balanced reminder:</b> "I cannot control everyone's opinions. I can choose to act respectfully and be myself."</p>
+`);
+}
+const dailyTasks=[
+"Say hello to one classmate.",
+"Ask one question when you need clarification.",
+"Give someone a genuine compliment.",
+"Join a short group conversation.",
+"Practise introducing yourself aloud.",
+"Share one idea during a discussion.",
+"Send a friendly message to someone you trust.",
+"Politely express your preference about something.",
+"Practise one presentation answer aloud.",
+"Ask someone how their day is going."
+];
+function dailyChallenge(){
+let day=new Date().toISOString().slice(0,10);
+let saved=localStorage.getItem("oh_social_daily_"+day);
+currentChallenge=saved||dailyTasks[Math.floor(Math.random()*dailyTasks.length)];
+show("dailyResult","<h3>🌟 Today's Courage Challenge</h3><p>"+safe(currentChallenge)+"</p><p>Try this only if it feels manageable and safe. Small steps count.</p>");
+}
+function completeChallenge(){
+if(!currentChallenge){alert("Generate today's challenge first.");return;}
+let day=new Date().toISOString().slice(0,10);
+if(localStorage.getItem("oh_social_done_"+day)){
+alert("Today's challenge has already been recorded. Well done!");
+return;
+}
+localStorage.setItem("oh_social_done_"+day,"yes");
+stats.challenges++;stats.points+=5;
+stats.best=Math.max(stats.best,stats.points);
+saveData();updateStats();
+show("dailyResult","<h3>💛 Well done!</h3><p>You gave yourself an opportunity to practise. Your effort matters.</p>");
+}
+function saveReflection(){
+let a=$("reflectionSituation").value.trim();
+let b=$("reflectionLearning").value.trim();
+let c=$("reflectionNext").value.trim();
+if(!a&&!b&&!c){alert("Write at least one reflection first.");return;}
+let list=JSON.parse(localStorage.getItem(KEY+"_reflections")||"[]");
+list.unshift({a,b,c,date:new Date().toLocaleString()});
+localStorage.setItem(KEY+"_reflections",JSON.stringify(list.slice(0,50)));
+show("reflectionResult","<h3>📖 Reflection Saved!</h3><p>Your practice reflection is stored on this device.</p>");
+}
+function renderHistory(){
+$("history").innerHTML=history.length?history.map(x=>`
+<div class="stat" style="margin:9px 0">
+<b>${safe(x.title)}</b><p class="small">${safe(x.date)}</p>
+<p>${safe(x.category)} · ${x.correct?"Helpful response":"Learning practice"}</p>
+</div>`).join(""):'<p class="small">No practice history yet. Start with a situation above.</p>';
+}
+function exportHistory(){
+let reflections=JSON.parse(localStorage.getItem(KEY+"_reflections")||"[]");
+let text=history.map(x=>x.title+" | "+x.category+" | "+x.date+" | "+(x.correct?"Helpful":"Practice")).join("\n");
+text+="\n\nREFLECTIONS\n"+reflections.map(x=>x.date+"\nSituation: "+x.a+"\nLearned: "+x.b+"\nNext: "+x.c).join("\n\n");
+if(!text.trim()){alert("No history to export.");return;}
+let blob=new Blob([text],{type:"text/plain"});
+let url=URL.createObjectURL(blob),a=document.createElement("a");
+a.href=url;a.download="social-practice-history.txt";a.click();URL.revokeObjectURL(url);
+}
+function clearHistory(){
+if(!confirm("Clear your practice history and progress?"))return;
+history=[];stats={total:0,points:0,best:0,challenges:0};
+saveData();updateStats();renderHistory();
+}
+function newMotivation(){
+let messages=[
+"You do not need to be the loudest person in the room to matter.",
+"Being nervous does not mean you are incapable.",
+"You are allowed to take your time when speaking.",
+"One awkward moment does not define your whole day.",
+"You deserve friendships where respect goes both ways.",
+"You can learn communication one conversation at a time.",
+"Your worth does not depend on everyone's approval."
+];
+$("motivation").textContent=messages[Math.floor(Math.random()*messages.length)];
+}
+loadData();updateStats();renderHistory();
+</script>
+</body>
+</html>

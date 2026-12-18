@@ -1,0 +1,576 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Royal Settings Palace | Overthinking Helper</title>
+
+<style>
+*{margin:0;padding:0;box-sizing:border-box}
+
+:root{
+ --gold:#ffd978;
+ --text:#fff;
+ --muted:#d8d5ef;
+ --glass:rgba(23,25,65,.68);
+ --line:rgba(255,217,120,.35);
+ --bg1:#080d2c;
+ --bg2:#24134b;
+ --accent:#8c8cff;
+ --glow:rgba(133,117,255,.35);
+}
+
+body{
+ min-height:100vh;
+ font-family:Georgia,serif;
+ color:var(--text);
+ background:
+ radial-gradient(circle at 15% 15%,#34317c 0,transparent 30%),
+ radial-gradient(circle at 85% 25%,#49235e 0,transparent 30%),
+ linear-gradient(135deg,var(--bg1),var(--bg2),#071b38);
+ background-attachment:fixed;
+ overflow-x:hidden;
+ transition:background .5s,color .5s;
+}
+
+body.theme-emerald{
+ --bg1:#031d2c;--bg2:#073b43;
+ --accent:#63e6c4;--glow:rgba(65,235,190,.3);
+}
+body.theme-rose{
+ --bg1:#35152f;--bg2:#542044;
+ --accent:#ff9fca;--glow:rgba(255,145,200,.3);
+}
+body.theme-gold{
+ --bg1:#21152a;--bg2:#50321d;
+ --accent:#ffe08a;--glow:rgba(255,190,75,.3);
+}
+body.theme-midnight{
+ --bg1:#030817;--bg2:#101d3b;
+ --accent:#85cfff;--glow:rgba(90,170,255,.3);
+}
+
+body.large-font{font-size:18px}
+body.no-motion *,body.no-motion *:before,body.no-motion *:after{
+ animation:none!important;transition:none!important;
+}
+
+.stars{
+ position:fixed;inset:0;pointer-events:none;overflow:hidden;z-index:-1;
+ background-image:
+ radial-gradient(2px 2px at 20% 30%,white,transparent),
+ radial-gradient(2px 2px at 70% 60%,#ffe7a1,transparent),
+ radial-gradient(1px 1px at 40% 80%,white,transparent),
+ radial-gradient(2px 2px at 90% 15%,#b8caff,transparent);
+ background-size:230px 230px;
+ animation:twinkle 5s infinite alternate;
+}
+@keyframes twinkle{from{opacity:.35}to{opacity:1}}
+
+.moon{
+ position:fixed;right:7%;top:65px;width:85px;height:85px;
+ border-radius:50%;background:radial-gradient(circle at 35% 35%,#fff,#ffe7a0 55%,#c79c52);
+ box-shadow:0 0 35px #ffe3a0,0 0 90px var(--glow);
+ opacity:.8;pointer-events:none;
+}
+
+header{
+ padding:24px 5%;
+ display:flex;justify-content:space-between;align-items:center;
+ gap:15px;flex-wrap:wrap;
+}
+.logo{color:var(--gold);font-size:22px;font-weight:bold}
+nav{display:flex;gap:10px;flex-wrap:wrap}
+nav a{
+ color:white;text-decoration:none;padding:9px 14px;
+ border:1px solid var(--line);border-radius:25px;
+ background:rgba(255,255,255,.07);font-size:14px;
+}
+nav a:hover{background:var(--glow)}
+
+.hero{text-align:center;padding:35px 15px 25px}
+.hero h1{
+ color:var(--gold);font-size:clamp(28px,5vw,43px);
+ text-shadow:0 0 20px #e6bd70;
+}
+.hero p{color:var(--muted);margin-top:12px;line-height:1.7}
+
+.container{width:min(1050px,92%);margin:20px auto 60px}
+.panel{
+ background:var(--glass);border:1px solid var(--line);
+ border-radius:22px;padding:23px;margin:18px 0;
+ backdrop-filter:blur(15px);
+ box-shadow:0 10px 35px rgba(0,0,0,.25),0 0 20px var(--glow);
+}
+.panel h2{color:var(--gold);font-size:22px;margin-bottom:8px}
+.description{color:var(--muted);font-size:14px;line-height:1.6;margin-bottom:18px}
+
+.theme-grid{
+ display:grid;grid-template-columns:repeat(auto-fit,minmax(145px,1fr));gap:13px;
+}
+.theme-option{
+ min-height:105px;border-radius:16px;padding:13px;
+ border:2px solid transparent;cursor:pointer;color:white;
+ text-align:left;transition:.3s;
+}
+.theme-option:hover{transform:translateY(-4px)}
+.theme-option.selected{border-color:var(--gold);box-shadow:0 0 18px var(--gold)}
+.theme-option strong{display:block;margin-top:13px}
+.theme-option small{opacity:.85}
+.royal{background:linear-gradient(135deg,#10194a,#58316e)}
+.emerald{background:linear-gradient(135deg,#063d3c,#087c72)}
+.rose{background:linear-gradient(135deg,#592344,#b45b83)}
+.gold{background:linear-gradient(135deg,#3c2514,#a87830)}
+.midnight{background:linear-gradient(135deg,#020817,#183a67)}
+
+.control-row{
+ display:flex;justify-content:space-between;align-items:center;
+ gap:15px;padding:14px 0;border-bottom:1px solid rgba(255,255,255,.12);
+}
+.control-row:last-child{border-bottom:0}
+.control-row strong{display:block;font-size:15px}
+.control-row small{display:block;color:var(--muted);margin-top:5px;line-height:1.4}
+
+select,input[type="time"],input[type="range"]{
+ accent-color:var(--gold);
+}
+select,input[type="time"]{
+ background:#171a42;color:white;border:1px solid var(--line);
+ border-radius:10px;padding:10px;max-width:190px;width:48%;
+}
+input[type="range"]{width:145px;max-width:42%}
+
+.switch{position:relative;width:48px;height:26px;flex-shrink:0}
+.switch input{opacity:0;width:0;height:0}
+.slider{
+ position:absolute;inset:0;background:#555;border-radius:30px;cursor:pointer;
+ transition:.3s;
+}
+.slider:before{
+ content:"";position:absolute;width:18px;height:18px;left:4px;top:4px;
+ background:white;border-radius:50%;transition:.3s;
+}
+.switch input:checked + .slider{background:#9d83ed}
+.switch input:checked + .slider:before{transform:translateX(22px)}
+
+.btn{
+ border:1px solid var(--gold);border-radius:25px;padding:12px 22px;
+ background:linear-gradient(135deg,#b88936,#f5d98d);
+ color:#24152e;font-weight:bold;cursor:pointer;margin:6px;
+}
+.btn.secondary{background:transparent;color:var(--gold)}
+.btn:hover{filter:brightness(1.12);transform:translateY(-2px)}
+.actions{text-align:center;margin-top:20px}
+.status{text-align:center;color:#aaf5d4;min-height:24px;margin-top:10px}
+.preview{
+ border:1px solid var(--line);border-radius:16px;padding:20px;
+ background:var(--glow);text-align:center;margin-top:15px;
+}
+footer{text-align:center;color:var(--muted);padding:25px;font-size:13px}
+
+@media(max-width:600px){
+ header{justify-content:center;text-align:center}
+ nav{justify-content:center}
+ .moon{width:55px;height:55px;right:5%;top:115px}
+ .panel{padding:17px}
+ .control-row{align-items:flex-start}
+ select,input[type="time"]{max-width:145px}
+}
+</style>
+</head>
+
+<body>
+<div class="stars"></div>
+<div class="moon"></div>
+
+<header>
+ <div class="logo">✧ YOUR ROYAL UNIVERSE ✧</div>
+ <nav>
+  <a href="index.html">Home</a>
+  <a href="dashboard.html">Dashboard</a>
+  <a href="notifications.html">Notifications</a>
+ </nav>
+</header>
+
+<section class="hero">
+ <h1>Royal Settings Palace</h1>
+ <p>Personalise your peaceful universe.<br>
+ Make this little world feel like yours.</p>
+</section>
+
+<main class="container">
+
+<section class="panel">
+ <h2>✧ Choose Your Royal Theme</h2>
+ <p class="description">Choose your favourite magical universe. Your selection is saved automatically.</p>
+
+ <div class="theme-grid">
+  <button class="theme-option royal" data-theme="royal">
+   ✦ <strong>Royal Galaxy</strong><small>Blue • Purple • Gold</small>
+  </button>
+  <button class="theme-option emerald" data-theme="emerald">
+   ✧ <strong>Emerald Magic</strong><small>Emerald • Teal • Gold</small>
+  </button>
+  <button class="theme-option rose" data-theme="rose">
+   ✿ <strong>Rose Sakura</strong><small>Rose • Pink • Purple</small>
+  </button>
+  <button class="theme-option gold" data-theme="gold">
+   ✧ <strong>Golden Palace</strong><small>Gold • Bronze • Royal</small>
+  </button>
+  <button class="theme-option midnight" data-theme="midnight">
+   ✦ <strong>Midnight Dream</strong><small>Midnight • Blue • Silver</small>
+  </button>
+ </div>
+
+ <div class="preview" id="themePreview">
+  <h3>Your Universe Preview</h3>
+  <p style="margin-top:8px">A peaceful place made just for you.</p>
+ </div>
+</section>
+
+<section class="panel">
+ <h2>✧ Language Palace</h2>
+ <p class="description">Choose your preferred language.</p>
+ <div class="control-row">
+  <div><strong>Website Language</strong><small>Choose your display preference.</small></div>
+  <select id="language">
+   <option value="en">English</option>
+   <option value="ta">தமிழ் (Tamil)</option>
+   <option value="ms">Bahasa Melayu</option>
+   <option value="zh">中文 (Chinese)</option>
+   <option value="te">తెలుగు (Telugu)</option>
+   <option value="ml">മലയാളം (Malayalam)</option>
+   <option value="hi">हिन्दी (Hindi)</option>
+  </select>
+ </div>
+</section>
+
+<section class="panel">
+ <h2>✧ Notification Preferences</h2>
+ <p class="description">Choose which reminders you want to receive. These preferences are saved for your project.</p>
+
+ <div class="control-row">
+  <div><strong>Daily Motivation</strong><small>Kind words and positive reminders.</small></div>
+  <label class="switch"><input type="checkbox" id="motivation"><span class="slider"></span></label>
+ </div>
+ <div class="control-row">
+  <div><strong>Mood Check-in</strong><small>Gentle reminders to check your feelings.</small></div>
+  <label class="switch"><input type="checkbox" id="mood"><span class="slider"></span></label>
+ </div>
+ <div class="control-row">
+  <div><strong>Journal Reminder</strong><small>A gentle reminder to reflect on your day.</small></div>
+  <label class="switch"><input type="checkbox" id="journal"><span class="slider"></span></label>
+ </div>
+ <div class="control-row">
+  <div><strong>Sleep Reminder</strong><small>Remember to make time for rest.</small></div>
+  <label class="switch"><input type="checkbox" id="sleep"><span class="slider"></span></label>
+ </div>
+ <div class="control-row">
+  <div><strong>Breathing Reminder</strong><small>Take a moment to breathe slowly.</small></div>
+  <label class="switch"><input type="checkbox" id="breathing"><span class="slider"></span></label>
+ </div>
+ <div class="control-row">
+  <div><strong>Goal Reminder</strong><small>Remember your small daily goals.</small></div>
+  <label class="switch"><input type="checkbox" id="goals"><span class="slider"></span></label>
+ </div>
+</section>
+
+<section class="panel">
+ <h2>✧ Voice & Sound Settings</h2>
+ <p class="description">Personalise your listening experience.</p>
+
+ <div class="control-row">
+  <div><strong>Voice Guidance</strong><small>Allow supported pages to speak messages.</small></div>
+  <label class="switch"><input type="checkbox" id="voice"><span class="slider"></span></label>
+ </div>
+ <div class="control-row">
+  <div><strong>Background Sound</strong><small>Allow relaxation sounds on supported pages.</small></div>
+  <label class="switch"><input type="checkbox" id="sound"><span class="slider"></span></label>
+ </div>
+ <div class="control-row">
+  <div><strong>Sound Volume</strong><small>Adjust your preferred volume.</small></div>
+  <input type="range" id="volume" min="0" max="100" value="60">
+ </div>
+ <div class="control-row">
+  <div><strong>Notification Sound</strong><small>Enable a gentle sound when supported.</small></div>
+  <label class="switch"><input type="checkbox" id="notifySound"><span class="slider"></span></label>
+ </div>
+</section>
+
+<section class="panel">
+ <h2>✧ Display & Magical Effects</h2>
+ <p class="description">Adjust how your universe looks and feels.</p>
+
+ <div class="control-row">
+  <div><strong>Glowing Star Effects</strong><small>Show the magical star background on this page.</small></div>
+  <label class="switch"><input type="checkbox" id="starsToggle"><span class="slider"></span></label>
+ </div>
+ <div class="control-row">
+  <div><strong>Animations</strong><small>Enable smooth movement and transitions.</small></div>
+  <label class="switch"><input type="checkbox" id="animations"><span class="slider"></span></label>
+ </div>
+ <div class="control-row">
+  <div><strong>Larger Text</strong><small>Make text easier to read.</small></div>
+  <label class="switch"><input type="checkbox" id="largeText"><span class="slider"></span></label>
+ </div>
+ <div class="control-row">
+  <div><strong>High Contrast</strong><small>Increase contrast for clearer reading.</small></div>
+  <label class="switch"><input type="checkbox" id="contrast"><span class="slider"></span></label>
+ </div>
+</section>
+
+<section class="panel">
+ <h2>✧ Daily Reminder Time</h2>
+ <p class="description">Choose a preferred time for your daily reminder. Actual delivery depends on the notification page and browser support.</p>
+ <div class="control-row">
+  <div><strong>Reminder Time</strong><small>Your preferred daily reminder time.</small></div>
+  <input type="time" id="reminderTime" value="20:00">
+ </div>
+</section>
+
+<section class="panel">
+ <h2>✧ Account & Privacy</h2>
+ <p class="description">Your local project account information.</p>
+ <div class="control-row">
+  <div><strong>Current User</strong><small id="accountName">Guest</small></div>
+ </div>
+ <div class="control-row">
+  <div><strong>Storage</strong><small>Your settings are stored in this browser using LocalStorage.</small></div>
+ </div>
+ <div class="control-row">
+  <div><strong>Clear Saved Preferences</strong><small>Reset your settings to the default choices.</small></div>
+  <button class="btn secondary" id="resetBtn">Reset</button>
+ </div>
+</section>
+
+<div class="actions">
+ <button class="btn" id="saveBtn">✧ Save My Settings ✧</button>
+ <button class="btn secondary" id="defaultBtn">Restore Defaults</button>
+</div>
+<p class="status" id="status"></p>
+
+</main>
+
+<footer>✧ Overthinking Helper • Your Mind Has Its Own Universe ✧</footer>
+
+<script>
+const $ = id => document.getElementById(id);
+
+const themeNames = ["royal","emerald","rose","gold","midnight"];
+
+const defaults = {
+ theme:"royal",
+ language:"en",
+ motivation:true,
+ mood:true,
+ journal:true,
+ sleep:true,
+ breathing:true,
+ goals:true,
+ voice:true,
+ sound:true,
+ volume:60,
+ notifySound:true,
+ starsToggle:true,
+ animations:true,
+ largeText:false,
+ contrast:false,
+ reminderTime:"20:00"
+};
+
+let settings = {...defaults};
+
+function applyTheme(theme){
+ document.body.classList.remove(
+  "theme-emerald","theme-rose","theme-gold","theme-midnight"
+ );
+ if(theme !== "royal") document.body.classList.add("theme-"+theme);
+
+ document.querySelectorAll(".theme-option").forEach(button=>{
+  button.classList.toggle("selected",button.dataset.theme===theme);
+ });
+}
+
+function applyDisplay(){
+ $("starsToggle").checked ? document.querySelector(".stars").style.display="block"
+  : document.querySelector(".stars").style.display="none";
+
+ document.body.classList.toggle("no-motion",!$("animations").checked);
+ document.body.classList.toggle("large-font",$("largeText").checked);
+
+ document.body.style.filter = $("contrast").checked ? "contrast(1.2)" : "none";
+}
+
+function readSettings(){
+ settings.theme=localStorage.getItem("oh_theme") || defaults.theme;
+ settings.language=localStorage.getItem("oh_language") || defaults.language;
+
+ let saved;
+ try{
+  saved=JSON.parse(localStorage.getItem("oh_notification_preferences")||"{}");
+ }catch(e){saved={};}
+
+ settings.motivation=saved.motivation ?? defaults.motivation;
+ settings.mood=saved.mood ?? defaults.mood;
+ settings.journal=saved.journal ?? defaults.journal;
+ settings.sleep=saved.sleep ?? defaults.sleep;
+ settings.breathing=saved.breathing ?? defaults.breathing;
+ settings.goals=saved.goals ?? defaults.goals;
+
+ let soundSettings;
+ try{
+  soundSettings=JSON.parse(localStorage.getItem("oh_sound_settings")||"{}");
+ }catch(e){soundSettings={};}
+
+ settings.voice=soundSettings.voice ?? defaults.voice;
+ settings.sound=soundSettings.sound ?? defaults.sound;
+ settings.volume=soundSettings.volume ?? defaults.volume;
+ settings.notifySound=soundSettings.notifySound ?? defaults.notifySound;
+
+ let display;
+ try{
+  display=JSON.parse(localStorage.getItem("oh_display_settings")||"{}");
+ }catch(e){display={};}
+
+ settings.starsToggle=display.starsToggle ?? defaults.starsToggle;
+ settings.animations=display.animations ?? defaults.animations;
+ settings.largeText=display.largeText ?? defaults.largeText;
+ settings.contrast=display.contrast ?? defaults.contrast;
+
+ settings.reminderTime=localStorage.getItem("oh_reminder_time") || defaults.reminderTime;
+
+ themeNames.includes(settings.theme) ? applyTheme(settings.theme) : applyTheme("royal");
+
+ $("language").value=settings.language;
+ $("reminderTime").value=settings.reminderTime;
+
+ Object.keys(settings).forEach(key=>{
+  const element=$(key);
+  if(element && element.type==="checkbox") element.checked=!!settings[key];
+  if(element && element.type==="range") element.value=settings[key];
+ });
+
+ applyDisplay();
+
+ let user=localStorage.getItem("oh_logged_user");
+ if(!user) user=localStorage.getItem("currentUser");
+ if(user){
+  try{
+   const parsed=JSON.parse(user);
+   $("accountName").textContent=parsed.name || parsed.email || user;
+  }catch(e){
+   $("accountName").textContent=user;
+  }
+ }
+}
+
+function collectSettings(){
+ const result={};
+ Object.keys(defaults).forEach(key=>{
+  const element=$(key);
+  if(element){
+   result[key]=element.type==="checkbox" ? element.checked : element.value;
+  }
+ });
+ result.volume=Number(result.volume);
+ return result;
+}
+
+function saveSettings(){
+ const s=collectSettings();
+
+ localStorage.setItem("oh_theme",s.theme);
+ localStorage.setItem("oh_language",s.language);
+
+ localStorage.setItem("oh_notification_preferences",JSON.stringify({
+  motivation:s.motivation,
+  mood:s.mood,
+  journal:s.journal,
+  sleep:s.sleep,
+  breathing:s.breathing,
+  goals:s.goals
+ }));
+
+ localStorage.setItem("oh_sound_settings",JSON.stringify({
+  voice:s.voice,
+  sound:s.sound,
+  volume:s.volume,
+  notifySound:s.notifySound
+ }));
+
+ localStorage.setItem("oh_display_settings",JSON.stringify({
+  starsToggle:s.starsToggle,
+  animations:s.animations,
+  largeText:s.largeText,
+  contrast:s.contrast
+ }));
+
+ localStorage.setItem("oh_reminder_time",s.reminderTime);
+
+ settings=s;
+ applyTheme(s.theme);
+ applyDisplay();
+
+ $("status").textContent="✧ Your settings have been saved successfully! ✧";
+}
+
+document.querySelectorAll(".theme-option").forEach(button=>{
+ button.addEventListener("click",()=>{
+  applyTheme(button.dataset.theme);
+  $("themePreview").querySelector("h3").textContent =
+   button.querySelector("strong").textContent+" Preview";
+  $("theme").value=button.dataset.theme;
+  saveSettings();
+ });
+});
+
+$("saveBtn").addEventListener("click",saveSettings);
+
+$("defaultBtn").addEventListener("click",()=>{
+ if(!confirm("Restore all settings to their default choices?"))return;
+ restoreDefaults();
+});
+
+$("resetBtn").addEventListener("click",()=>{
+ if(!confirm("Reset your saved preferences?"))return;
+ restoreDefaults();
+});
+
+function restoreDefaults(){
+ settings={...defaults};
+
+ Object.keys(defaults).forEach(key=>{
+  const element=$(key);
+  if(element){
+   if(element.type==="checkbox")element.checked=defaults[key];
+   else element.value=defaults[key];
+  }
+ });
+
+ applyTheme("royal");
+ applyDisplay();
+ saveSettings();
+ $("status").textContent="Your default settings have been restored.";
+}
+
+[
+ "starsToggle","animations","largeText","contrast"
+].forEach(id=>{
+ $(id).addEventListener("change",applyDisplay);
+});
+
+$("language").addEventListener("change",()=>{
+ localStorage.setItem("oh_language",$("language").value);
+ $("status").textContent="Language preference saved. Page translations depend on each page's language support.";
+});
+
+$("reminderTime").addEventListener("change",()=>{
+ localStorage.setItem("oh_reminder_time",$("reminderTime").value);
+ $("status").textContent="Your preferred reminder time has been saved.";
+});
+
+readSettings();
+</script>
+</body>
+</html>

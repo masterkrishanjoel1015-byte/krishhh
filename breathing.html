@@ -1,0 +1,414 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Breathing Sanctuary | Overthinking Helper</title>
+
+<style>
+*{margin:0;padding:0;box-sizing:border-box}
+
+:root{
+--gold:#ffd978;
+--blue:#75d9ff;
+--purple:#bd9bff;
+}
+
+body{
+min-height:100vh;
+font-family:Georgia,serif;
+color:white;
+padding:22px;
+overflow-x:hidden;
+background:
+radial-gradient(ellipse at 15% 15%,#49316d,transparent 40%),
+radial-gradient(ellipse at 85% 75%,#07515b,transparent 40%),
+linear-gradient(135deg,#080d2c,#19113d,#071b36);
+}
+
+body:before{
+content:"";
+position:fixed;
+inset:0;
+z-index:-1;
+pointer-events:none;
+background-image:
+radial-gradient(2px 2px at 15% 25%,white,transparent),
+radial-gradient(2px 2px at 70% 15%,#ffe6a3,transparent),
+radial-gradient(2px 2px at 85% 65%,white,transparent),
+radial-gradient(2px 2px at 35% 80%,#b9a0ff,transparent);
+background-size:180px 180px;
+animation:stars 12s linear infinite;
+}
+
+@keyframes stars{
+from{transform:translateY(0)}
+to{transform:translateY(-180px)}
+}
+
+.moon{
+position:fixed;
+top:45px;
+right:8%;
+width:85px;
+height:85px;
+border-radius:50%;
+background:radial-gradient(circle at 35% 35%,#fff8d9,#e8c66c);
+box-shadow:0 0 35px #ffe49b,0 0 90px #d6b5ff;
+}
+
+.butterfly{
+position:fixed;
+font-size:25px;
+color:var(--gold);
+text-shadow:0 0 15px var(--gold);
+pointer-events:none;
+animation:fly 14s linear infinite;
+}
+.b1{top:25%;left:-30px}
+.b2{top:70%;left:-30px;animation-delay:6s}
+
+@keyframes fly{
+0%{transform:translateX(0) translateY(0)}
+50%{transform:translateX(55vw) translateY(-45px) rotate(20deg)}
+100%{transform:translateX(110vw) translateY(15px) rotate(-15deg)}
+}
+
+header{
+max-width:950px;
+margin:0 auto 30px;
+display:flex;
+justify-content:space-between;
+gap:15px;
+flex-wrap:wrap;
+}
+
+header a{
+color:var(--gold);
+text-decoration:none;
+border:1px solid var(--gold);
+padding:10px 17px;
+border-radius:25px;
+}
+
+h1{
+text-align:center;
+color:var(--gold);
+font-size:clamp(30px,6vw,46px);
+text-shadow:0 0 20px #e4bd6b;
+margin-bottom:10px;
+}
+
+.subtitle{
+text-align:center;
+color:#ddd7ff;
+margin-bottom:28px;
+line-height:1.7;
+}
+
+.container{max-width:800px;margin:auto}
+
+.card{
+background:rgba(255,255,255,.09);
+border:1px solid rgba(255,217,120,.45);
+border-radius:25px;
+padding:25px;
+margin-bottom:22px;
+backdrop-filter:blur(15px);
+box-shadow:0 0 30px rgba(121,104,255,.16);
+text-align:center;
+}
+
+.card h2{color:var(--gold);margin-bottom:15px}
+
+.circle-area{
+display:flex;
+justify-content:center;
+align-items:center;
+min-height:310px;
+}
+
+.circle{
+width:190px;
+height:190px;
+border-radius:50%;
+display:flex;
+flex-direction:column;
+justify-content:center;
+align-items:center;
+background:radial-gradient(circle,#bca2ff,#4d65b2 65%,#183e67);
+border:3px solid #ffe29b;
+box-shadow:0 0 30px #9e8aff,0 0 65px #75d9ff;
+transition:transform 1s ease,box-shadow 1s ease;
+}
+
+.circle.inhale{
+transform:scale(1.35);
+box-shadow:0 0 55px #75d9ff,0 0 100px #bd9bff;
+}
+
+.circle.hold{
+transform:scale(1.35);
+box-shadow:0 0 55px #ffd978,0 0 100px #bd9bff;
+}
+
+.circle.exhale{
+transform:scale(.85);
+box-shadow:0 0 25px #75d9ff,0 0 55px #bd9bff;
+}
+
+#phase{
+font-size:25px;
+color:white;
+font-weight:bold;
+}
+
+#count{
+font-size:34px;
+color:var(--gold);
+margin-top:8px;
+}
+
+#instruction{
+font-size:18px;
+color:#e6ddff;
+line-height:1.7;
+min-height:55px;
+}
+
+#round{
+color:var(--gold);
+margin-top:12px;
+}
+
+button,select{
+padding:13px 22px;
+border-radius:25px;
+border:1px solid #ffe29b;
+background:linear-gradient(120deg,#9b75dc,#246b80,#b88a36);
+color:white;
+font-size:15px;
+cursor:pointer;
+margin:8px;
+}
+
+button:hover{filter:brightness(1.2)}
+
+select{
+background:#17143c;
+max-width:100%;
+}
+
+.tip{
+line-height:1.9;
+color:#e6ddff;
+}
+
+footer{
+text-align:center;
+color:#c9c4e8;
+padding:25px 0;
+}
+
+@media(max-width:500px){
+body{padding:14px}
+.card{padding:19px}
+.circle{width:160px;height:160px}
+.circle-area{min-height:270px}
+.moon{width:55px;height:55px;right:5%;top:100px}
+}
+</style>
+</head>
+
+<body>
+
+<div class="moon"></div>
+<div class="butterfly b1">✧</div>
+<div class="butterfly b2">✦</div>
+
+<header>
+<a href="dashboard.html">← Dashboard</a>
+<a href="index.html">Home</a>
+</header>
+
+<h1>Royal Breathing Sanctuary</h1>
+<p class="subtitle">
+A peaceful moment for your mind.<br>
+Breathe slowly. Relax gently. Give yourself time.
+</p>
+
+<main class="container">
+
+<section class="card">
+<h2>Guided 4–4–6 Breathing</h2>
+
+<div class="circle-area">
+<div class="circle" id="breathCircle">
+<div id="phase">Ready</div>
+<div id="count">∞</div>
+</div>
+</div>
+
+<p id="instruction">Press Start when you feel comfortable.</p>
+<p id="round">Round: 0</p>
+
+<div>
+<label for="rounds">Choose your breathing rounds</label><br>
+<select id="rounds">
+<option value="3">3 Rounds</option>
+<option value="5" selected>5 Rounds</option>
+<option value="8">8 Rounds</option>
+</select>
+</div>
+
+<button onclick="startBreathing()">Start Breathing</button>
+<button onclick="stopBreathing()">Stop</button>
+<button onclick="repeatBreathing()">Restart</button>
+
+<div style="margin-top:10px">
+<button onclick="toggleVoice()" id="voiceButton">Voice Guidance: ON</button>
+</div>
+</section>
+
+<section class="card">
+<h2>Your Peaceful Reminder</h2>
+<p class="tip">
+You do not need to solve everything right now.
+One breath at a time is enough.
+You are allowed to pause, rest and begin again.
+</p>
+</section>
+
+<section class="card">
+<h2>Remember</h2>
+<p class="tip">
+If you feel dizzy or uncomfortable, stop and breathe normally.
+Never force yourself to hold your breath. Follow your own comfort.
+</p>
+</section>
+
+</main>
+
+<footer>Your Mind Has Its Own Universe</footer>
+
+<script>
+let timer=null;
+let running=false;
+let voiceOn=true;
+let currentRound=0;
+let totalRounds=5;
+let phaseIndex=0;
+
+const phases=[
+{name:"Inhale",seconds:4,instruction:"Breathe in gently through your nose.",className:"inhale"},
+{name:"Hold",seconds:4,instruction:"Pause gently. Do not force your breath.",className:"hold"},
+{name:"Exhale",seconds:6,instruction:"Slowly breathe out and relax.",className:"exhale"}
+];
+
+function say(text){
+if(!voiceOn||!("speechSynthesis" in window))return;
+speechSynthesis.cancel();
+const message=new SpeechSynthesisUtterance(text);
+message.lang="en-US";
+message.rate=.85;
+speechSynthesis.speak(message);
+}
+
+function startBreathing(){
+if(running)return;
+
+totalRounds=Number(document.getElementById("rounds").value);
+currentRound=0;
+phaseIndex=0;
+running=true;
+runPhase();
+}
+
+function runPhase(){
+if(!running)return;
+
+if(phaseIndex===0){
+currentRound++;
+if(currentRound>totalRounds){
+finishBreathing();
+return;
+}
+document.getElementById("round").textContent=
+"Round: "+currentRound+" / "+totalRounds;
+}
+
+const phase=phases[phaseIndex];
+const circle=document.getElementById("breathCircle");
+
+document.getElementById("phase").textContent=phase.name;
+document.getElementById("instruction").textContent=phase.instruction;
+circle.className="circle "+phase.className;
+
+say(phase.instruction);
+
+let remaining=phase.seconds;
+document.getElementById("count").textContent=remaining;
+
+timer=setInterval(()=>{
+remaining--;
+document.getElementById("count").textContent=remaining;
+
+if(remaining<=0){
+clearInterval(timer);
+timer=null;
+phaseIndex=(phaseIndex+1)%phases.length;
+runPhase();
+}
+},1000);
+}
+
+function stopBreathing(){
+running=false;
+clearInterval(timer);
+timer=null;
+if("speechSynthesis" in window)speechSynthesis.cancel();
+
+document.getElementById("phase").textContent="Paused";
+document.getElementById("count").textContent="∞";
+document.getElementById("instruction").textContent=
+"Take a comfortable normal breath. You can start again whenever you are ready.";
+document.getElementById("breathCircle").className="circle";
+}
+
+function repeatBreathing(){
+stopBreathing();
+currentRound=0;
+phaseIndex=0;
+document.getElementById("round").textContent="Round: 0";
+document.getElementById("phase").textContent="Ready";
+document.getElementById("count").textContent="∞";
+document.getElementById("instruction").textContent=
+"Press Start when you feel comfortable.";
+}
+
+function finishBreathing(){
+running=false;
+clearInterval(timer);
+timer=null;
+document.getElementById("breathCircle").className="circle";
+document.getElementById("phase").textContent="Complete";
+document.getElementById("count").textContent="♥";
+document.getElementById("instruction").textContent=
+"Beautiful work. Take a moment to notice how you feel.";
+say("Wonderful. You completed your breathing exercise. Be kind to yourself.");
+}
+
+function toggleVoice(){
+voiceOn=!voiceOn;
+document.getElementById("voiceButton").textContent=
+"Voice Guidance: "+(voiceOn?"ON":"OFF");
+
+if(!voiceOn&&"speechSynthesis" in window){
+speechSynthesis.cancel();
+}
+}
+</script>
+
+</body>
+</html>

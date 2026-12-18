@@ -1,0 +1,382 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>AI Companion | Overthinking Helper</title>
+
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+body{
+ min-height:100vh;
+ font-family:Arial,sans-serif;
+ color:white;
+ background:
+ radial-gradient(ellipse at 20% 20%,#522b91 0%,transparent 40%),
+ radial-gradient(ellipse at 85% 75%,#075b70 0%,transparent 40%),
+ linear-gradient(135deg,#030b29,#111044,#071c40);
+ padding:20px;
+ overflow-x:hidden;
+}
+body:before{
+ content:"";
+ position:fixed;inset:0;pointer-events:none;
+ background-image:
+ radial-gradient(2px 2px at 20% 30%,white,transparent),
+ radial-gradient(2px 2px at 70% 20%,#ffe7a0,transparent),
+ radial-gradient(2px 2px at 40% 80%,white,transparent),
+ radial-gradient(2px 2px at 90% 60%,#8deaff,transparent);
+ background-size:180px 180px;
+ animation:stars 15s linear infinite;
+}
+@keyframes stars{to{background-position:180px 180px}}
+.decor{
+ position:fixed;pointer-events:none;opacity:.7;
+ font-size:25px;animation:float 7s ease-in-out infinite;
+}
+.d1{top:12%;left:3%}.d2{top:30%;right:4%;animation-delay:2s}
+.d3{bottom:10%;left:5%;animation-delay:1s}
+@keyframes float{50%{transform:translateY(-25px) rotate(12deg)}}
+header,.container{position:relative;z-index:1}
+header{
+ max-width:1000px;margin:auto auto 20px;
+ display:flex;justify-content:space-between;
+ align-items:center;gap:12px;flex-wrap:wrap;
+}
+header h2{color:#ffe5a1;text-shadow:0 0 12px #e5b84c}
+a,.small-btn{
+ color:white;text-decoration:none;
+ border:1px solid #d8b45c;background:#ffffff12;
+ border-radius:20px;padding:10px 15px;cursor:pointer;
+}
+.container{
+ max-width:850px;margin:auto;
+ border:1px solid #d8b45c;
+ background:#101b46d9;
+ backdrop-filter:blur(15px);
+ border-radius:24px;padding:22px;
+ box-shadow:0 0 30px #8c64ff55;
+}
+h1{text-align:center;color:#ffe6a4;margin:8px 0}
+.subtitle{text-align:center;color:#c9d8ff;margin-bottom:18px}
+.controls{display:flex;gap:10px;flex-wrap:wrap;margin-bottom:15px}
+select,input,textarea{
+ width:100%;padding:13px;border-radius:12px;
+ border:1px solid #bda2ff;background:#09132f;
+ color:white;font-size:15px;outline:none;
+}
+select{flex:1;min-width:180px}
+.chat{
+ height:370px;overflow-y:auto;padding:12px;
+ border:1px solid #6c72c8;border-radius:16px;
+ background:#050d27aa;margin-bottom:15px;
+}
+.message{
+ max-width:90%;padding:13px 15px;margin:10px 0;
+ border-radius:16px;line-height:1.5;white-space:pre-wrap;
+}
+.bot{background:#29245d;border:1px solid #9276e9}
+.user{background:#075a68;border:1px solid #53d9d0;margin-left:auto}
+.input-row{display:flex;gap:8px}
+.input-row input{flex:1;min-width:0}
+button{
+ border:1px solid #f0d17e;border-radius:13px;
+ padding:12px 15px;color:white;cursor:pointer;
+ background:linear-gradient(135deg,#6443a9,#087b83);
+ font-weight:bold;
+}
+button:hover{filter:brightness(1.25);box-shadow:0 0 15px #bda2ff}
+.actions{display:flex;gap:8px;flex-wrap:wrap;margin-top:12px}
+.actions button{flex:1;min-width:120px}
+.section-title{color:#ffe4a0;margin:20px 0 10px}
+.quick{display:flex;gap:8px;flex-wrap:wrap}
+.quick button{font-size:13px}
+.note{font-size:12px;color:#c5cbea;margin-top:16px;line-height:1.5}
+@media(max-width:550px){
+ body{padding:10px}.container{padding:14px}
+ .chat{height:350px}.input-row{flex-wrap:wrap}
+ .input-row input{flex-basis:100%}
+}
+</style>
+</head>
+
+<body>
+<div class="decor d1">🦋</div>
+<div class="decor d2">✨🌸</div>
+<div class="decor d3">🦚</div>
+
+<header>
+ <h2>🌌 Overthinking Helper</h2>
+ <a href="dashboard.html">← Dashboard</a>
+</header>
+
+<main class="container">
+ <h1>💜 Your Caring AI Companion</h1>
+ <p class="subtitle">You can share your thoughts here. No judgement, just a gentle space to reflect.</p>
+
+ <div class="controls">
+  <select id="language" onchange="changeLanguage()">
+   <option value="en">English</option>
+   <option value="ta">தமிழ் (Tamil)</option>
+   <option value="ms">Bahasa Melayu</option>
+   <option value="zh">中文 (Chinese)</option>
+   <option value="te">తెలుగు (Telugu)</option>
+   <option value="ml">മലയാളം (Malayalam)</option>
+   <option value="hi">हिन्दी (Hindi)</option>
+  </select>
+  <button onclick="speakLast()">🔊 Listen</button>
+  <button onclick="stopVoice()">⏹ Stop</button>
+ </div>
+
+ <div class="chat" id="chat">
+  <div class="message bot" id="welcome">
+   Hello 💜 I'm here to listen. You don't have to explain everything perfectly.
+   Tell me what is on your mind. We can take it one small step at a time.
+  </div>
+ </div>
+
+ <div class="input-row">
+  <input id="userInput" placeholder="Share what you are feeling..." onkeydown="if(event.key==='Enter')sendMessage()">
+  <button onclick="sendMessage()">Send ✨</button>
+ </div>
+
+ <div class="actions">
+  <button onclick="startVoice()">🎤 Speak</button>
+  <button onclick="clearChat()">🗑 Clear Chat</button>
+ </div>
+
+ <h3 class="section-title">🌷 What would you like help with?</h3>
+ <div class="quick">
+  <button onclick="quickMessage('I feel sad today')">I feel sad</button>
+  <button onclick="quickMessage('I am overthinking')">Overthinking</button>
+  <button onclick="quickMessage('I feel worried about my future')">My future</button>
+  <button onclick="quickMessage('I have a problem and need a solution')">Solve a problem</button>
+  <button onclick="quickMessage('I need motivation')">Motivate me</button>
+  <button onclick="quickMessage('I feel lonely')">I feel lonely</button>
+ </div>
+
+ <h3 class="section-title">🌱 Gentle reminder</h3>
+ <p id="reminder">You do not need to solve your whole life today. One small step is enough. 💜</p>
+
+ <p class="note">
+ This companion uses built-in response patterns, not a live ChatGPT connection.
+ It offers general emotional support and reflection, not professional mental-health care.
+ Voice features depend on the voices and speech recognition supported by your browser.
+ </p>
+</main>
+
+<script>
+const translations={
+ en:{
+  welcome:"Hello 💜 I'm here to listen. You don't have to explain everything perfectly. Tell me what is on your mind. We can take it one small step at a time.",
+  placeholder:"Share what you are feeling...",
+  sad:"I'm sorry today feels difficult. 💜 You don't have to pretend to be okay. Would you like to tell me what happened?",
+  worry:"It sounds like your mind is carrying many thoughts. Let's slow down. What is the one thought bothering you the most right now?",
+  positive:"Let's look at this gently. What is one small positive possibility, even if it feels difficult to believe right now?",
+  problem:"Let's work through this together. 🌷 First, what exactly is the problem? Then we can think about one small action you can take.",
+  motivation:"You are allowed to grow slowly. Your progress does not have to look like anyone else's. Keep going, one step at a time. 💜",
+  lonely:"Feeling lonely can be painful. I'm glad you shared that feeling here. Is there someone safe and kind you could talk to today?",
+  generic:"Thank you for sharing that with me. 💜 Your feelings deserve attention. What part of this situation feels hardest for you?",
+  step:"Let's make this smaller. What is one thing you can do today that might help, even just a little?",
+  greeting:"Hello! 🌸 How are you feeling today?",
+  thanks:"You're welcome. Be gentle with yourself. You deserve kindness too. 💜",
+  reminder:"You do not need to solve your whole life today. One small step is enough. 💜"
+ },
+ ta:{
+  welcome:"வணக்கம் 💜 நான் உங்கள் எண்ணங்களைக் கேட்க இங்கே இருக்கிறேன். மெதுவாகப் பகிருங்கள். நான் குறை சொல்ல மாட்டேன்.",
+  placeholder:"உங்கள் உணர்வுகளை எழுதுங்கள்...",
+  sad:"இன்று உங்களுக்கு கடினமாக இருக்கிறது போல. 💜 பரவாயில்லை. என்ன நடந்தது என்று மெதுவாகச் சொல்ல விரும்புகிறீர்களா?",
+  worry:"உங்கள் மனதில் நிறைய எண்ணங்கள் இருப்பது போல தெரிகிறது. இப்போது உங்களை அதிகமாகக் கவலைப்படுத்தும் ஒரு எண்ணம் எது?",
+  positive:"இந்த சூழ்நிலையில் ஒரு சிறிய நல்ல வாய்ப்பு என்ன இருக்கலாம் என்று யோசிப்போமா?",
+  problem:"நாம் இதைச் சிறிய படிகளாகப் பார்ப்போம். முதலில் பிரச்சினை என்ன என்பதைச் சொல்லுங்கள். 🌷",
+  motivation:"மெதுவாக முன்னேறினாலும் அது முன்னேற்றம்தான். உங்களை மற்றவர்களுடன் ஒப்பிட வேண்டாம். 💜",
+  lonely:"தனிமையாக உணர்வது வலிக்கலாம். உங்கள் உணர்வுகளைப் பகிர்ந்ததற்கு நன்றி. நம்பிக்கையான ஒருவரிடம் பேச முடியுமா?",
+  generic:"உங்கள் உணர்வுகளைப் பகிர்ந்ததற்கு நன்றி. 💜 இந்த சூழ்நிலையில் உங்களுக்கு மிகவும் கடினமாக இருப்பது எது?",
+  step:"இன்று உங்களுக்கு உதவக்கூடிய ஒரு சிறிய செயல் என்ன செய்யலாம்?",
+  greeting:"வணக்கம்! 🌸 இன்று எப்படி உணர்கிறீர்கள்?",
+  thanks:"பரவாயில்லை. உங்களிடமும் அன்பாக இருங்கள். 💜",
+  reminder:"இன்று எல்லாவற்றையும் தீர்க்க வேண்டிய அவசியமில்லை. ஒரு சிறிய படி போதும். 💜"
+ },
+ ms:{
+  welcome:"Hai 💜 Saya di sini untuk mendengar. Kongsikan perasaan anda perlahan-lahan. Tiada penghakiman di sini.",
+  placeholder:"Kongsikan perasaan anda...",
+  sad:"Maaf kerana hari ini terasa sukar. 💜 Mahu ceritakan apa yang berlaku?",
+  worry:"Nampaknya fikiran anda penuh dengan kebimbangan. Apakah satu perkara yang paling mengganggu fikiran anda sekarang?",
+  positive:"Mari kita lihat satu kemungkinan yang lebih positif, walaupun kecil.",
+  problem:"Mari kita selesaikan langkah demi langkah. Apakah masalah utama yang sedang anda hadapi? 🌷",
+  motivation:"Tidak mengapa bergerak perlahan. Kemajuan kecil tetap kemajuan. Teruskan dengan satu langkah pada satu masa. 💜",
+  lonely:"Kesunyian boleh terasa menyakitkan. Adakah seseorang yang anda percayai boleh anda hubungi hari ini?",
+  generic:"Terima kasih kerana berkongsi. 💜 Bahagian manakah yang paling sukar untuk anda?",
+  step:"Apakah satu tindakan kecil yang boleh anda lakukan hari ini?",
+  greeting:"Hai! 🌸 Apa khabar hari ini?",
+  thanks:"Sama-sama. Bersikap baiklah kepada diri sendiri. 💜",
+  reminder:"Anda tidak perlu menyelesaikan semuanya hari ini. Satu langkah kecil sudah cukup. 💜"
+ },
+ zh:{
+  welcome:"你好 💜 我在这里倾听你。你可以慢慢分享，不需要担心被评判。",
+  placeholder:"分享你的感受...",
+  sad:"听起来今天对你来说不容易。💜 你愿意告诉我发生了什么吗？",
+  worry:"你的脑海里似乎有很多想法。现在最让你担心的是什么？",
+  positive:"让我们试着看看这件事中一个小小的积极可能性。",
+  problem:"我们可以一步一步解决。首先，告诉我你遇到的主要问题。🌷",
+  motivation:"慢慢进步也是进步。不要和别人比较。一步一步来。💜",
+  lonely:"感到孤独可能很难受。今天有没有可以信任的人陪你聊一聊？",
+  generic:"谢谢你愿意分享。💜 这件事中最让你难受的部分是什么？",
+  step:"今天你可以做的一件小事是什么？",
+  greeting:"你好！🌸 今天感觉怎么样？",
+  thanks:"不客气。也请温柔地对待自己。💜",
+  reminder:"你不需要今天解决所有事情。一小步就足够了。💜"
+ },
+ te:{
+  welcome:"హలో 💜 మీ మాటలు వినడానికి నేను ఇక్కడ ఉన్నాను. నెమ్మదిగా మీ భావాలను పంచుకోండి.",
+  placeholder:"మీ భావాలను పంచుకోండి...",
+  sad:"ఈ రోజు మీకు కష్టంగా ఉన్నట్లు అనిపిస్తోంది. ఏమి జరిగిందో చెప్పాలనుకుంటున్నారా?",
+  worry:"మీ మనసులో చాలా ఆలోచనలు ఉన్నట్లు ఉంది. మిమ్మల్ని ఎక్కువగా బాధిస్తున్న ఆలోచన ఏది?",
+  positive:"ఈ పరిస్థితిలో ఒక చిన్న మంచి అవకాశాన్ని కలిసి ఆలోచిద్దాం.",
+  problem:"దీనిని చిన్న దశలుగా పరిష్కరిద్దాం. ముందుగా సమస్య ఏమిటో చెప్పండి.",
+  motivation:"నెమ్మదిగా ముందుకు వెళ్లినా అది పురోగతే. మీపై నమ్మకం ఉంచండి. 💜",
+  lonely:"ఒంటరిగా అనిపించడం బాధగా ఉంటుంది. మీరు నమ్మే వారితో మాట్లాడగలరా?",
+  generic:"మీ భావాలను పంచుకున్నందుకు ధన్యవాదాలు. మీకు ఇందులో కష్టంగా అనిపిస్తున్నది ఏమిటి?",
+  step:"ఈ రోజు మీరు చేయగలిగే ఒక చిన్న పని ఏమిటి?",
+  greeting:"హలో! ఈ రోజు ఎలా ఉన్నారు?",
+  thanks:"పర్వాలేదు. మీపై మీరు దయగా ఉండండి. 💜",
+  reminder:"ఈ రోజు అన్నింటినీ పరిష్కరించాల్సిన అవసరం లేదు. ఒక చిన్న అడుగు చాలు."
+ },
+ ml:{
+  welcome:"ഹലോ 💜 നിങ്ങളുടെ കാര്യങ്ങൾ കേൾക്കാൻ ഞാൻ ഇവിടെയുണ്ട്. പതുക്കെ നിങ്ങളുടെ വികാരങ്ങൾ പങ്കുവെക്കൂ.",
+  placeholder:"നിങ്ങളുടെ വികാരങ്ങൾ പങ്കുവെക്കൂ...",
+  sad:"ഇന്ന് നിങ്ങൾക്ക് ബുദ്ധിമുട്ടുള്ള ദിവസമാണെന്ന് തോന്നുന്നു. എന്താണ് സംഭവിച്ചതെന്ന് പറയാമോ?",
+  worry:"നിങ്ങളുടെ മനസ്സിൽ ഒരുപാട് ചിന്തകളുണ്ട്. നിങ്ങളെ ഏറ്റവും കൂടുതൽ വിഷമിപ്പിക്കുന്നത് എന്താണ്?",
+  positive:"ഈ സാഹചര്യത്തിൽ ഒരു ചെറിയ നല്ല സാധ്യത കണ്ടെത്താൻ ശ്രമിക്കാം.",
+  problem:"നമുക്ക് ഇത് ചെറിയ ഘട്ടങ്ങളായി പരിഹരിക്കാം. ആദ്യം പ്രശ്നം എന്താണെന്ന് പറയൂ.",
+  motivation:"പതുക്കെ മുന്നോട്ട് പോകുന്നതും പുരോഗതിയാണ്. നിങ്ങളിൽ വിശ്വാസം വയ്ക്കൂ. 💜",
+  lonely:"ഒറ്റപ്പെട്ടതായി തോന്നുന്നത് വേദനാജനകമാണ്. വിശ്വസിക്കുന്ന ഒരാളോട് സംസാരിക്കാമോ?",
+  generic:"നിങ്ങളുടെ വികാരങ്ങൾ പങ്കുവെച്ചതിന് നന്ദി. ഇതിൽ നിങ്ങൾക്ക് ഏറ്റവും ബുദ്ധിമുട്ടുള്ളത് എന്താണ്?",
+  step:"ഇന്ന് നിങ്ങൾക്ക് ചെയ്യാൻ കഴിയുന്ന ഒരു ചെറിയ കാര്യം എന്താണ്?",
+  greeting:"ഹലോ! ഇന്ന് നിങ്ങൾക്ക് എങ്ങനെയുണ്ട്?",
+  thanks:"സന്തോഷം. നിങ്ങളോട് കരുണയോടെ പെരുമാറൂ. 💜",
+  reminder:"ഇന്ന് എല്ലാം പരിഹരിക്കേണ്ടതില്ല. ഒരു ചെറിയ ചുവട് മതി."
+ },
+ hi:{
+  welcome:"नमस्ते 💜 मैं आपकी बात सुनने के लिए यहाँ हूँ। आप धीरे-धीरे अपनी भावनाएँ साझा कर सकते हैं।",
+  placeholder:"अपनी भावनाएँ साझा करें...",
+  sad:"लगता है आज का दिन आपके लिए कठिन है। क्या आप बताना चाहेंगे कि क्या हुआ?",
+  worry:"आपके मन में बहुत सारे विचार हैं। इस समय आपको सबसे ज्यादा परेशान क्या कर रहा है?",
+  positive:"आइए इस स्थिति में एक छोटी-सी सकारात्मक संभावना खोजें।",
+  problem:"आइए इसे छोटे चरणों में हल करें। सबसे पहले समस्या क्या है?",
+  motivation:"धीरे आगे बढ़ना भी प्रगति है। खुद पर भरोसा रखें। 💜",
+  lonely:"अकेलापन महसूस करना कठिन हो सकता है। क्या आप किसी भरोसेमंद व्यक्ति से बात कर सकते हैं?",
+  generic:"अपनी भावनाएँ साझा करने के लिए धन्यवाद। इस स्थिति का सबसे कठिन हिस्सा क्या है?",
+  step:"आज आप कौन-सा एक छोटा कदम उठा सकते हैं?",
+  greeting:"नमस्ते! आज आप कैसा महसूस कर रहे हैं?",
+  thanks:"आपका स्वागत है। अपने प्रति भी दयालु रहें। 💜",
+  reminder:"आज सब कुछ हल करना ज़रूरी नहीं है। एक छोटा कदम काफी है।"
+ }
+};
+
+let lastReply="";
+let problemStep=0;
+
+function lang(){return translations[document.getElementById("language").value]||translations.en}
+
+function addMessage(text,type){
+ const div=document.createElement("div");
+ div.className="message "+type;
+ div.textContent=text;
+ document.getElementById("chat").appendChild(div);
+ document.getElementById("chat").scrollTop=document.getElementById("chat").scrollHeight;
+}
+
+function detectReply(message){
+ const m=message.toLowerCase();
+ const t=lang();
+
+ if(/^(hi|hello|hey|வணக்கம்|ஹாய்|hai|你好|नमस्ते)/i.test(m))return t.greeting;
+ if(/thank|நன்றி|நன்றிங்க|terima kasih|谢谢|धन्यवाद/i.test(m))return t.thanks;
+ if(/sad|cry|hurt|upset|சோகம்|அழுகை|கவலை|sedih|难过|伤心|दुखी/i.test(m))return t.sad;
+ if(/overthink|worry|anxious|fear|scared|future|கவலை|யோசனை|risau|担心|चिंता/i.test(m))return t.worry;
+ if(/problem|solution|solve|issue|பிரச்சினை|தீர்வு|masalah|问题|समस्या/i.test(m)){
+  problemStep=1;return t.problem;
+ }
+ if(/positive|negative|failure|can't|cannot|முடியாது|தோல்வி|negatif|positif|消极|失败|नकारात्मक/i.test(m))return t.positive;
+ if(/lonely|alone|தனிமை|தனியாக|sunyi|孤独|अकेला/i.test(m))return t.lonely;
+ if(/motivat|tired|give up|முடியல|சோர்வு|penat|累|थक/i.test(m))return t.motivation;
+ if(problemStep===1){problemStep=2;return t.step;}
+ if(problemStep===2){problemStep=0;return t.motivation;}
+ return t.generic;
+}
+
+function sendMessage(){
+ const input=document.getElementById("userInput");
+ const message=input.value.trim();
+ if(!message)return;
+ addMessage(message,"user");
+ input.value="";
+ const reply=detectReply(message);
+ lastReply=reply;
+ setTimeout(()=>addMessage(reply,"bot"),250);
+}
+
+function quickMessage(message){
+ document.getElementById("userInput").value=message;
+ sendMessage();
+}
+
+function changeLanguage(){
+ const t=lang();
+ document.getElementById("userInput").placeholder=t.placeholder;
+ document.getElementById("reminder").textContent=t.reminder;
+ lastReply=t.welcome;
+}
+
+function speakLast(){
+ if(!lastReply){lastReply=lang().welcome;}
+ stopVoice();
+ const utterance=new SpeechSynthesisUtterance(lastReply);
+ const code=document.getElementById("language").value;
+ const voiceLang={en:"en-US",ta:"ta-IN",ms:"ms-MY",zh:"zh-CN",te:"te-IN",ml:"ml-IN",hi:"hi-IN"};
+ utterance.lang=voiceLang[code]||"en-US";
+ const voices=speechSynthesis.getVoices();
+ const match=voices.find(v=>v.lang.toLowerCase().startsWith(utterance.lang.toLowerCase().split("-")[0]));
+ if(match)utterance.voice=match;
+ speechSynthesis.speak(utterance);
+}
+
+function stopVoice(){if("speechSynthesis" in window)speechSynthesis.cancel();}
+
+function startVoice(){
+ const SpeechRecognition=window.SpeechRecognition||window.webkitSpeechRecognition;
+ if(!SpeechRecognition){
+  alert("Voice typing is not supported in this browser. Please use Chrome or type your message.");
+  return;
+ }
+ const recognition=new SpeechRecognition();
+ const code=document.getElementById("language").value;
+ const voiceLang={en:"en-US",ta:"ta-IN",ms:"ms-MY",zh:"zh-CN",te:"te-IN",ml:"ml-IN",hi:"hi-IN"};
+ recognition.lang=voiceLang[code]||"en-US";
+ recognition.interimResults=false;
+ recognition.onresult=function(event){
+  document.getElementById("userInput").value=event.results[0][0].transcript;
+  sendMessage();
+ };
+ recognition.onerror=function(){
+  alert("Voice input could not start. Please check microphone permission.");
+ };
+ recognition.start();
+}
+
+function clearChat(){
+ document.getElementById("chat").innerHTML="";
+ lastReply=lang().welcome;
+ addMessage(lastReply,"bot");
+ problemStep=0;
+}
+
+window.addEventListener("load",()=>{
+ changeLanguage();
+ lastReply=lang().welcome;
+});
+</script>
+</body>
+</html>

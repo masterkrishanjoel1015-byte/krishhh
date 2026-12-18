@@ -1,0 +1,554 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#080d32">
+<title>Advanced Mood History | Overthinking Helper</title>
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+:root{--gold:#f5d58a;--purple:#a78bfa;--cyan:#5ce9e5;--glass:rgba(17,25,67,.82)}
+body{min-height:100vh;font-family:Arial,sans-serif;color:#fff;background:radial-gradient(circle at 10% 15%,#38336f,transparent 35%),radial-gradient(circle at 90% 25%,#263e79,transparent 38%),radial-gradient(circle at 50% 100%,#39234f,transparent 45%),#080d32;overflow-x:hidden}
+body:before{content:"";position:fixed;inset:0;pointer-events:none;background-image:radial-gradient(2px 2px at 20% 30%,#fff,transparent),radial-gradient(2px 2px at 70% 20%,#ffe6a3,transparent),radial-gradient(2px 2px at 40% 80%,#fff,transparent),radial-gradient(2px 2px at 90% 70%,#fff,transparent);background-size:180px 180px;animation:stars 15s linear infinite}
+@keyframes stars{to{background-position:180px 180px}}
+header,main,footer{position:relative;z-index:1}
+header{padding:18px 5%;display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap}
+.logo{font-weight:bold;color:var(--gold);font-size:19px}
+nav{display:flex;gap:8px;flex-wrap:wrap}
+nav a{color:white;text-decoration:none;padding:9px 13px;background:#ffffff12;border:1px solid #ffffff30;border-radius:20px;font-size:13px}
+nav a:hover{background:#a78bfa55}
+main{max-width:1150px;margin:auto;padding:15px}
+.hero{text-align:center;padding:28px 10px}
+.moon{font-size:45px;filter:drop-shadow(0 0 18px #ffe6a3);animation:moon 3s infinite alternate}
+@keyframes moon{to{filter:drop-shadow(0 0 32px #fff)}}
+h1{font-size:clamp(28px,5vw,43px);color:var(--goldlight);margin:12px}
+.subtitle{color:#d9dcff;line-height:1.7}
+.card{background:var(--glass);border:1px solid #d7c4ff55;border-radius:22px;padding:21px;margin:16px 0;backdrop-filter:blur(15px);box-shadow:0 10px 35px #0005,0 0 20px #9c7aff13}
+h2{font-size:20px;color:var(--gold);margin-bottom:15px}
+h3{color:var(--goldlight);margin-bottom:10px}
+.stats{display:grid;grid-template-columns:repeat(auto-fit,minmax(140px,1fr));gap:12px}
+.stat{background:#ffffff0d;border:1px solid #ffffff25;padding:17px;border-radius:17px;text-align:center}
+.stat strong{display:block;font-size:27px;color:var(--goldlight);margin:8px 0}
+.stat span{font-size:13px;color:#d9dcff}
+button,select,input,textarea{font:inherit;border-radius:11px}
+button{border:1px solid #ffe5a2;background:linear-gradient(135deg,#9273d9,#d2a85b);color:#17132c;font-weight:bold;padding:11px 15px;cursor:pointer;margin:4px 3px;transition:.2s}
+button:hover{filter:brightness(1.15);transform:translateY(-2px)}
+button.secondary{background:#ffffff12;color:white;border-color:#ffffff40}
+button.danger{background:#8c3457;color:white;border-color:#ff9cba}
+input,select,textarea{background:#111b46;color:white;border:1px solid #a78bfa77;padding:12px;width:100%;margin:7px 0}
+textarea{min-height:85px;resize:vertical}
+label{display:block;color:#e5ddff;margin-top:10px;font-size:14px}
+.row{display:flex;gap:10px;flex-wrap:wrap;align-items:center}
+.row>*{flex:1}
+.grid2{display:grid;grid-template-columns:repeat(auto-fit,minmax(230px,1fr));gap:13px}
+.notice{color:#d9dcff;font-size:13px;line-height:1.6;margin-top:10px}
+.tag{display:inline-block;padding:5px 10px;background:#a78bfa30;border-radius:20px;font-size:12px;margin:3px}
+.record{background:#ffffff0d;border:1px solid #ffffff25;border-radius:16px;padding:15px;margin:12px 0}
+.record p{font-size:14px;line-height:1.6;color:#e1e3ff;white-space:pre-wrap;overflow-wrap:anywhere}
+.record-top{display:flex;justify-content:space-between;gap:10px;flex-wrap:wrap}
+.barrow{display:grid;grid-template-columns:85px 1fr 30px;gap:9px;align-items:center;margin:13px 0}
+.bar{height:12px;background:#ffffff18;border-radius:20px;overflow:hidden}
+.fill{height:100%;background:linear-gradient(90deg,#a78bfa,#f5d58a);border-radius:20px}
+.calendar{display:grid;grid-template-columns:repeat(7,1fr);gap:5px;text-align:center}
+.day{padding:10px 2px;border-radius:9px;background:#ffffff0c;border:1px solid #ffffff16;font-size:12px;min-height:39px;cursor:pointer}
+.day:hover{background:#a78bfa66}
+.day.has{background:#9273d955;border-color:#d5baff}
+.day.today{outline:1px solid var(--gold);color:var(--gold)}
+.day-name{color:var(--gold);font-weight:bold;cursor:default}
+.tabs{display:flex;gap:7px;flex-wrap:wrap;margin-bottom:14px}
+.tabs button{background:#ffffff12;color:white;border-color:#ffffff30}
+.tabs button.active{background:linear-gradient(135deg,#9273d9,#d2a85b);color:#17132c}
+.panel{display:none}.panel.active{display:block}
+.empty{text-align:center;color:#d3d3ee;padding:24px;line-height:1.7}
+.progress{height:13px;background:#ffffff19;border-radius:20px;overflow:hidden;margin:9px 0}
+.progress div{height:100%;background:linear-gradient(90deg,#5ce9e5,#a78bfa,#f5d58a)}
+footer{text-align:center;color:#c9c6e8;padding:28px;font-size:13px}
+.small{font-size:12px;color:#c8c9e8}
+canvas{width:100%;height:230px;display:block}
+@media(max-width:550px){header{justify-content:center}nav{justify-content:center}.card{padding:15px}.barrow{grid-template-columns:70px 1fr 25px}}
+</style>
+</head>
+<body>
+<header>
+<div class="logo">✦ OVERTHINKING HELPER</div>
+<nav>
+<a href="index.html">Home</a>
+<a href="dashboard.html">Dashboard</a>
+<a href="mood.html">Mood</a>
+<a href="journal.html">Journal</a>
+<a href="sleep.html">Sleep</a>
+<a href="notifications.html">Notifications</a>
+</nav>
+</header>
+
+<main>
+<section class="hero">
+<div class="moon">☾</div>
+<h1>My Emotional Universe</h1>
+<p class="subtitle">Understand your feelings. Discover your patterns. Celebrate your progress.<br>Your emotions deserve kindness, never judgement.</p>
+</section>
+
+<section class="card">
+<h2>✨ Emotional Dashboard</h2>
+<div class="stats">
+<div class="stat"><span>Total mood entries</span><strong id="total">0</strong></div>
+<div class="stat"><span>This week</span><strong id="week">0</strong></div>
+<div class="stat"><span>Most recorded mood</span><strong id="common">—</strong></div>
+<div class="stat"><span>Current streak</span><strong id="streak">0</strong><span>days</span></div>
+<div class="stat"><span>Average intensity</span><strong id="intensity">—</strong></div>
+<div class="stat"><span>Positive entries</span><strong id="positive">0%</strong></div>
+</div>
+</section>
+
+<section class="card">
+<h2>📊 Mood Analytics</h2>
+<div class="tabs">
+<button class="active" onclick="showPanel('analytics',this)">Mood Analysis</button>
+<button onclick="showPanel('trend',this)">Trend Chart</button>
+<button onclick="showPanel('compare',this)">Comparison</button>
+</div>
+<div class="panel active" id="analytics">
+<h3>Emotion distribution</h3>
+<div id="distribution"></div>
+<p class="notice">Percentages are based on the mood records available in this browser.</p>
+</div>
+<div class="panel" id="trend">
+<h3>Last 7 days mood activity</h3>
+<canvas id="trendChart" width="900" height="260"></canvas>
+<p class="notice">The chart shows recorded entries per day, not a medical assessment.</p>
+</div>
+<div class="panel" id="compare">
+<h3>Compare two periods</h3>
+<div class="row">
+<div><label>First period</label><select id="periodA"><option value="7">Last 7 days</option><option value="30">Last 30 days</option></select></div>
+<div><label>Second period</label><select id="periodB"><option value="30">Last 30 days</option><option value="7">Last 7 days</option><option value="90">Last 90 days</option></select></div>
+</div>
+<button onclick="comparePeriods()">Compare periods</button>
+<div id="comparison" class="notice"></div>
+</div>
+</section>
+
+<section class="card">
+<h2>🌸 Interactive Mood Calendar</h2>
+<div class="row">
+<button class="secondary" onclick="moveMonth(-1)">← Previous</button>
+<strong id="monthTitle" style="text-align:center;color:var(--gold)"></strong>
+<button class="secondary" onclick="moveMonth(1)">Next →</button>
+</div>
+<div id="calendar" class="calendar" style="margin-top:15px"></div>
+<p class="notice">Select a date to view the mood entries recorded on that day.</p>
+<div id="calendarResult"></div>
+</section>
+
+<section class="card">
+<h2>🧠 Emotional Pattern Insights</h2>
+<div id="insights" class="notice"></div>
+<button onclick="generateInsights()">Refresh My Insights</button>
+</section>
+
+<section class="card">
+<h2>💗 Add an Emotional Milestone</h2>
+<label>Milestone title</label>
+<input id="milestoneTitle" placeholder="Example: I handled a difficult day">
+<label>What are you proud of?</label>
+<textarea id="milestoneNote" placeholder="Write a little about your achievement..."></textarea>
+<button onclick="addMilestone()">Save My Milestone</button>
+<div id="milestones"></div>
+</section>
+
+<section class="card">
+<h2>🔔 Smart Mood Reminders</h2>
+<p class="subtitle">Choose a gentle reminder schedule for your daily emotional check-ins.</p>
+<div class="grid2">
+<div>
+<label>Morning reminder</label><input type="time" id="morning" value="09:00">
+<label><input type="checkbox" id="morningOn" checked style="width:auto"> Enable morning</label>
+</div>
+<div>
+<label>Afternoon reminder</label><input type="time" id="afternoon" value="14:00">
+<label><input type="checkbox" id="afternoonOn" style="width:auto"> Enable afternoon</label>
+</div>
+<div>
+<label>Night reminder</label><input type="time" id="night" value="20:00">
+<label><input type="checkbox" id="nightOn" checked style="width:auto"> Enable night</label>
+</div>
+</div>
+<div class="row">
+<button onclick="saveReminders()">Save Reminder Schedule</button>
+<button class="secondary" onclick="testNotification()">Test Notification</button>
+<button class="danger" onclick="turnOffReminders()">Turn Off All</button>
+</div>
+<p id="reminderStatus" class="notice">No reminder schedule saved.</p>
+<p class="notice">Notifications need HTTPS or localhost and browser permission. Keep this page open for scheduled checks. Closing the browser or page stops this simple timer.</p>
+</section>
+
+<section class="card">
+<h2>💌 Caring Emotional Message</h2>
+<p id="kindMessage" class="subtitle">You do not need to fix everything today. One gentle step is enough.</p>
+<button onclick="newMessage()">Give Me Encouragement</button>
+<button class="secondary" onclick="speakMessage()">🔊 Read Message</button>
+</section>
+
+<section class="card">
+<h2>📖 Full Mood History</h2>
+<div class="row">
+<input id="search" placeholder="Search mood, notes, trigger..." oninput="renderRecords()">
+<select id="moodFilter" onchange="renderRecords()">
+<option value="all">All emotions</option>
+<option>Happy</option><option>Calm</option><option>Sad</option>
+<option>Anxious</option><option>Angry</option><option>Stressed</option>
+<option>Excited</option><option>Tired</option><option>Grateful</option>
+</select>
+</div>
+<div class="row">
+<select id="dateFilter" onchange="renderRecords()">
+<option value="all">All dates</option>
+<option value="7">Last 7 days</option>
+<option value="30">Last 30 days</option>
+<option value="90">Last 90 days</option>
+</select>
+<select id="sortOrder" onchange="renderRecords()">
+<option value="new">Newest first</option>
+<option value="old">Oldest first</option>
+</select>
+</div>
+<div id="records"></div>
+<div class="row">
+<button onclick="exportCSV()">⬇ Download CSV</button>
+<button onclick="printReport()">🖨 Print / Save PDF</button>
+</div>
+</section>
+
+<section class="card">
+<h2>🔐 Privacy & Data Centre</h2>
+<p class="subtitle">Your mood data is stored in this browser. Create a backup before changing devices or clearing browser data.</p>
+<div class="row">
+<button onclick="backupData()">Download Backup</button>
+<button class="secondary" onclick="document.getElementById('restoreFile').click()">Restore Backup</button>
+<input type="file" id="restoreFile" accept=".json,application/json" style="display:none" onchange="restoreData(event)">
+</div>
+<div class="row">
+<button class="secondary" onclick="setPrivacyPin()">Set / Change Privacy PIN</button>
+<button class="secondary" onclick="unlockPrivacy()">Unlock History</button>
+</div>
+<p id="privacyStatus" class="notice">Privacy lock is not enabled.</p>
+<button class="danger" onclick="clearAllData()">Permanently Clear Mood History</button>
+</section>
+</main>
+
+<footer>✦ You are more than a difficult day. Your story is still growing. ✦</footer>
+
+<script>
+const MOOD_KEY="oh_moods";
+const MILESTONE_KEY="oh_mood_milestones";
+const REMINDER_KEY="oh_mood_advanced_reminders";
+const PIN_KEY="oh_mood_history_pin";
+let moods=[];
+let milestones=[];
+let month=new Date();
+let unlocked=true;
+let timer=null;
+
+function readJSON(key,fallback){
+try{return JSON.parse(localStorage.getItem(key))??fallback}catch(e){return fallback}
+}
+function load(){
+const data=readJSON(MOOD_KEY,[]);
+moods=Array.isArray(data)?data:[];
+milestones=readJSON(MILESTONE_KEY,[]);
+if(!Array.isArray(milestones))milestones=[];
+}
+function nameOf(m){return m.mood||m.emotion||m.feeling||"Unspecified"}
+function noteOf(m){return m.note||m.reason||m.text||m.description||""}
+function dateOf(m){
+const d=new Date(m.date||m.createdAt||m.timestamp||m.time||"");
+return isNaN(d)?null:d;
+}
+function intensityOf(m){
+const n=Number(m.intensity||m.level||m.rating||0);
+return n>=1&&n<=10?n:0;
+}
+function esc(s){
+return String(s??"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+}
+function sameDay(a,b){return a.toDateString()===b.toDateString()}
+function save(){localStorage.setItem(MOOD_KEY,JSON.stringify(moods));renderAll()}
+function renderStats(){
+document.getElementById("total").textContent=moods.length;
+const counts={};
+moods.forEach(m=>counts[nameOf(m)]=(counts[nameOf(m)]||0)+1);
+const common=Object.entries(counts).sort((a,b)=>b[1]-a[1])[0];
+document.getElementById("common").textContent=common?common[0]:"—";
+const now=new Date();
+const recent=moods.filter(m=>{const d=dateOf(m);return d&&(now-d)>=0&&(now-d)<7*86400000});
+document.getElementById("week").textContent=recent.length;
+let days=new Set(moods.map(dateOf).filter(Boolean).map(d=>d.toDateString()));
+let streak=0,check=new Date();
+while(days.has(check.toDateString())){streak++;check.setDate(check.getDate()-1)}
+document.getElementById("streak").textContent=streak;
+const values=moods.map(intensityOf).filter(Boolean);
+document.getElementById("intensity").textContent=values.length?(values.reduce((a,b)=>a+b,0)/values.length).toFixed(1)+"/10":"—";
+const positive=["happy","calm","excited","grateful","peaceful","joyful"];
+const good=moods.filter(m=>positive.includes(nameOf(m).toLowerCase())).length;
+document.getElementById("positive").textContent=moods.length?Math.round(good/moods.length*100)+"%":"0%";
+}
+function renderDistribution(){
+const counts={};
+moods.forEach(m=>counts[nameOf(m)]=(counts[nameOf(m)]||0)+1);
+const max=Math.max(1,...Object.values(counts));
+document.getElementById("distribution").innerHTML=moods.length?
+Object.entries(counts).sort((a,b)=>b[1]-a[1]).map(([n,v])=>`<div class="barrow"><span>${esc(n)}</span><div class="bar"><div class="fill" style="width:${v/max*100}%"></div></div><b>${Math.round(v/moods.length*100)}%</b></div>`).join(""):'<p class="empty">Add mood records to see your emotional distribution.</p>';
+}
+function renderTrend(){
+const c=document.getElementById("trendChart"),ctx=c.getContext("2d");
+ctx.clearRect(0,0,c.width,c.height);
+const counts=[];
+for(let i=6;i>=0;i--){
+const d=new Date();d.setDate(d.getDate()-i);
+counts.push({label:d.toLocaleDateString(undefined,{weekday:"short"}),value:moods.filter(m=>{const md=dateOf(m);return md&&sameDay(md,d)}).length});
+}
+const max=Math.max(1,...counts.map(x=>x.value));
+ctx.font="16px Arial";ctx.textAlign="center";
+counts.forEach((x,i)=>{
+const xPos=65+i*120;
+const height=x.value/max*145;
+ctx.fillStyle="#a78bfa";
+ctx.fillRect(xPos-22,190-height,44,height);
+ctx.fillStyle="#fff";
+ctx.fillText(String(x.value),xPos,178-height);
+ctx.fillStyle="#f5d58a";
+ctx.fillText(x.label,xPos,220);
+});
+}
+function renderCalendar(){
+const y=month.getFullYear(),mo=month.getMonth();
+document.getElementById("monthTitle").textContent=month.toLocaleDateString(undefined,{month:"long",year:"numeric"});
+let html=["Sun","Mon","Tue","Wed","Thu","Fri","Sat"].map(x=>`<div class="day day-name">${x}</div>`).join("");
+const first=new Date(y,mo,1).getDay(),total=new Date(y,mo+1,0).getDate(),today=new Date();
+for(let i=0;i<first;i++)html+='<div class="day"></div>';
+for(let n=1;n<=total;n++){
+const d=new Date(y,mo,n),has=moods.some(m=>{const md=dateOf(m);return md&&sameDay(md,d)});
+html+=`<div class="day ${has?"has":""} ${sameDay(today,d)?"today":""}" onclick="calendarDay(${y},${mo},${n})">${n}${has?" ✦":""}</div>`;
+}
+document.getElementById("calendar").innerHTML=html;
+}
+function moveMonth(n){month.setMonth(month.getMonth()+n);renderCalendar()}
+function calendarDay(y,m,d){
+const date=new Date(y,m,d);
+const list=moods.filter(x=>{const md=dateOf(x);return md&&sameDay(md,date)});
+document.getElementById("calendarResult").innerHTML=`<h3>${date.toDateString()}</h3>`+(list.length?list.map(x=>`<div class="record"><b>${esc(nameOf(x))}</b><p>${esc(noteOf(x)||"No note")}</p></div>`).join(""):'<p class="notice">No mood records for this day.</p>');
+}
+function renderInsights(){
+const el=document.getElementById("insights");
+if(!moods.length){el.textContent="Your personal insights will appear when you have mood records.";return}
+const counts={};moods.forEach(m=>counts[nameOf(m)]=(counts[nameOf(m)]||0)+1);
+const sorted=Object.entries(counts).sort((a,b)=>b[1]-a[1]);
+const most=sorted[0];
+const recent=moods.filter(m=>{const d=dateOf(m);return d&&(Date.now()-d.getTime())<7*86400000});
+const difficult=recent.filter(m=>["sad","anxious","angry","stressed"].includes(nameOf(m).toLowerCase())).length;
+el.innerHTML=`<p>🌸 Your most recorded mood is <b>${esc(most[0])}</b>, appearing ${most[1]} time(s).</p><br><p>💜 You have ${recent.length} recorded mood entries in the last seven days.</p><br><p>🌙 ${difficult} recent entries were labelled sad, anxious, angry or stressed. This is a reflection of your entries, not a diagnosis.</p><br><p>✨ Try noticing what activities, people or situations help you feel calmer. Your own notes can help you discover patterns.</p>`;
+}
+function generateInsights(){renderInsights();alert("Your mood insights have been refreshed. 💜")}
+function renderRecords(){
+const query=(document.getElementById("search").value||"").toLowerCase();
+const mood=document.getElementById("moodFilter").value;
+const days=document.getElementById("dateFilter").value;
+const sort=document.getElementById("sortOrder").value;
+let list=moods.map((m,i)=>({m,i})).filter(({m})=>{
+const d=dateOf(m);
+if(mood!=="all"&&nameOf(m).toLowerCase()!==mood.toLowerCase())return false;
+if(days!=="all"&&(!d||Date.now()-d.getTime()>Number(days)*86400000||d.getTime()>Date.now()))return false;
+return (nameOf(m)+" "+noteOf(m)+" "+(m.trigger||"")+" "+(m.activity||"")).toLowerCase().includes(query);
+});
+list.sort((a,b)=>{
+const da=dateOf(a.m)?.getTime()||0,db=dateOf(b.m)?.getTime()||0;
+return sort==="new"?db-da:da-db;
+});
+document.getElementById("records").innerHTML=list.length?list.map(({m,i})=>{
+const d=dateOf(m);
+return `<div class="record">
+<div class="record-top"><h3>✦ ${esc(nameOf(m))}</h3><span class="tag">${d?d.toLocaleString():"Date unavailable"}</span></div>
+<p>${esc(noteOf(m)||"No note saved.")}</p>
+${m.trigger?`<span class="tag">Trigger: ${esc(m.trigger)}</span>`:""}
+${m.activity?`<span class="tag">Activity: ${esc(m.activity)}</span>`:""}
+${intensityOf(m)?`<span class="tag">Intensity: ${intensityOf(m)}/10</span>`:""}
+<div><button onclick="editRecord(${i})">Edit</button><button onclick="toggleFavourite(${i})" class="secondary">${m.favourite?"★ Saved":"☆ Favourite"}</button><button class="danger" onclick="deleteRecord(${i})">Delete</button></div>
+</div>`;
+}).join(""):'<p class="empty">No matching mood records found.</p>';
+}
+function editRecord(i){
+const m=moods[i];
+const newMood=prompt("Edit mood name:",nameOf(m));
+if(newMood===null)return;
+const newNote=prompt("Edit your note:",noteOf(m));
+if(newNote===null)return;
+m.mood=newMood;m.note=newNote;
+save();
+}
+function toggleFavourite(i){moods[i].favourite=!moods[i].favourite;save()}
+function deleteRecord(i){
+if(!confirm("Delete this mood entry?"))return;
+moods.splice(i,1);save();
+}
+function comparePeriods(){
+const a=Number(document.getElementById("periodA").value);
+const b=Number(document.getElementById("periodB").value);
+function count(n){return moods.filter(m=>{const d=dateOf(m);return d&&(Date.now()-d.getTime())>=0&&(Date.now()-d.getTime())<=n*86400000}).length}
+const ca=count(a),cb=count(b);
+document.getElementById("comparison").innerHTML=`Last ${a} days: <b>${ca}</b> entries.<br>Last ${b} days: <b>${cb}</b> entries.<br><br>This compares the selected windows, which may overlap.`;
+}
+function addMilestone(){
+const title=document.getElementById("milestoneTitle").value.trim();
+const note=document.getElementById("milestoneNote").value.trim();
+if(!title)return alert("Please enter a milestone title.");
+milestones.unshift({title,note,date:new Date().toISOString()});
+localStorage.setItem(MILESTONE_KEY,JSON.stringify(milestones));
+document.getElementById("milestoneTitle").value="";
+document.getElementById("milestoneNote").value="";
+renderMilestones();
+}
+function renderMilestones(){
+document.getElementById("milestones").innerHTML=milestones.map((m,i)=>`<div class="record"><h3>🏆 ${esc(m.title)}</h3><p>${esc(m.note)}</p><span class="small">${new Date(m.date).toLocaleDateString()}</span><br><button class="danger" onclick="deleteMilestone(${i})">Delete</button></div>`).join("")||'<p class="notice">Your achievements will appear here.</p>';
+}
+function deleteMilestone(i){milestones.splice(i,1);localStorage.setItem(MILESTONE_KEY,JSON.stringify(milestones));renderMilestones()}
+const reminders=[
+{time:"morning",on:"morningOn",name:"Morning"},
+{time:"afternoon",on:"afternoonOn",name:"Afternoon"},
+{time:"night",on:"nightOn",name:"Night"}
+];
+async function saveReminders(){
+if(!("Notification"in window))return alert("This browser does not support notifications.");
+if(!window.isSecureContext)return alert("Notifications need HTTPS or localhost. Use your GitHub Pages website.");
+const permission=await Notification.requestPermission();
+if(permission!=="granted")return alert("Please allow browser notifications.");
+const schedule=reminders.filter(r=>document.getElementById(r.on).checked).map(r=>({time:document.getElementById(r.time).value,name:r.name,last:""}));
+if(!schedule.length)return alert("Please enable at least one reminder.");
+if(schedule.some(x=>!x.time))return alert("Please choose a time for every enabled reminder.");
+localStorage.setItem(REMINDER_KEY,JSON.stringify(schedule));
+document.getElementById("reminderStatus").textContent="Your reminder schedule has been saved.";
+startReminder();
+}
+function startReminder(){
+if(timer)clearInterval(timer);
+timer=setInterval(()=>{
+const schedule=readJSON(REMINDER_KEY,[]);
+const now=new Date();
+const time=String(now.getHours()).padStart(2,"0")+":"+String(now.getMinutes()).padStart(2,"0");
+schedule.forEach(s=>{
+if(s.time===time&&s.last!==now.toDateString()){
+new Notification("A little mood check-in 💜",{body:s.name+": Pause for a moment. How are you feeling?"});
+s.last=now.toDateString();
+}
+});
+localStorage.setItem(REMINDER_KEY,JSON.stringify(schedule));
+},15000);
+}
+function turnOffReminders(){
+localStorage.removeItem(REMINDER_KEY);
+if(timer)clearInterval(timer);
+document.getElementById("reminderStatus").textContent="All reminders are turned off.";
+}
+async function testNotification(){
+if(!("Notification"in window))return alert("Notifications are not supported.");
+if(!window.isSecureContext)return alert("Notifications need HTTPS or localhost.");
+const p=await Notification.requestPermission();
+if(p==="granted")new Notification("Overthinking Helper 🌸",{body:"Your feelings matter. Take a gentle moment for yourself."});
+}
+const messages=[
+"You are allowed to rest. You do not have to earn your peace. 💜",
+"One difficult moment does not define your whole story. 🌸",
+"Your feelings matter, even when you cannot explain them. 💙",
+"Small steps are still progress. Be proud of yourself. ✨",
+"Take a breath. You can handle one thing at a time. 🌙",
+"You deserve the same kindness you give to others. 🦋"
+];
+function newMessage(){document.getElementById("kindMessage").textContent=messages[Math.floor(Math.random()*messages.length)]}
+function speakMessage(){
+if(!("speechSynthesis"in window))return alert("Voice is not supported.");
+speechSynthesis.cancel();
+const u=new SpeechSynthesisUtterance(document.getElementById("kindMessage").textContent);
+u.lang="en-US";speechSynthesis.speak(u);
+}
+function exportCSV(){
+if(!moods.length)return alert("No mood records to export.");
+const rows=[["Mood","Date","Note","Trigger","Activity","Intensity"]];
+moods.forEach(m=>rows.push([nameOf(m),dateOf(m)?.toISOString()||"",noteOf(m),m.trigger||"",m.activity||"",intensityOf(m)||""]));
+const csv=rows.map(r=>r.map(v=>'"'+String(v).replace(/"/g,'""')+'"').join(",")).join("\n");
+const blob=new Blob(["\uFEFF"+csv],{type:"text/csv;charset=utf-8"});
+downloadBlob(blob,"mood-history.csv");
+}
+function downloadBlob(blob,name){
+const url=URL.createObjectURL(blob),a=document.createElement("a");
+a.href=url;a.download=name;a.click();setTimeout(()=>URL.revokeObjectURL(url),1000);
+}
+function backupData(){
+const backup={moods,milestones,exported:new Date().toISOString()};
+downloadBlob(new Blob([JSON.stringify(backup,null,2)],{type:"application/json"}),"overthinking-mood-backup.json");
+}
+function restoreData(event){
+const file=event.target.files[0];if(!file)return;
+const reader=new FileReader();
+reader.onload=()=>{
+try{
+const data=JSON.parse(reader.result);
+if(!Array.isArray(data.moods))throw Error("Invalid backup");
+if(!confirm("Restore backup? This replaces your current mood records and milestones."))return;
+moods=data.moods;milestones=Array.isArray(data.milestones)?data.milestones:[];
+localStorage.setItem(MOOD_KEY,JSON.stringify(moods));
+localStorage.setItem(MILESTONE_KEY,JSON.stringify(milestones));
+renderAll();renderMilestones();alert("Backup restored successfully.");
+}catch(e){alert("This backup file is not valid.")}
+};
+reader.readAsText(file);event.target.value="";
+}
+function printReport(){window.print()}
+function setPrivacyPin(){
+const pin=prompt("Create a 4 to 8 digit PIN:");
+if(!pin)return;
+if(!/^\d{4,8}$/.test(pin))return alert("PIN must contain 4 to 8 digits.");
+localStorage.setItem(PIN_KEY,pin);
+unlocked=true;
+document.getElementById("privacyStatus").textContent="PIN set. Lock this history when you leave the page.";
+}
+function unlockPrivacy(){
+const saved=localStorage.getItem(PIN_KEY);
+if(!saved){alert("No PIN has been set.");return}
+const entered=prompt("Enter your privacy PIN:");
+if(entered===saved){unlocked=true;alert("History unlocked.");}
+else{unlocked=false;alert("Incorrect PIN.");}
+}
+function clearAllData(){
+if(!confirm("Permanently delete ALL mood history? Download a backup first."))return;
+if(!confirm("Are you absolutely sure? This cannot be undone."))return;
+moods=[];localStorage.setItem(MOOD_KEY,"[]");renderAll();
+}
+function showPanel(id,btn){
+document.querySelectorAll(".panel").forEach(p=>p.classList.remove("active"));
+document.querySelectorAll(".tabs button").forEach(b=>b.classList.remove("active"));
+document.getElementById(id).classList.add("active");
+btn.classList.add("active");
+if(id==="trend")renderTrend();
+}
+function renderAll(){
+renderStats();renderDistribution();renderCalendar();renderInsights();renderRecords();
+}
+function init(){
+load();renderAll();renderMilestones();
+const schedule=readJSON(REMINDER_KEY,[]);
+if(schedule.length){
+schedule.forEach(s=>{
+const r=reminders.find(x=>x.name===s.name);
+if(r){document.getElementById(r.time).value=s.time;document.getElementById(r.on).checked=true}
+});
+if("Notification"in window&&Notification.permission==="granted"){
+document.getElementById("reminderStatus").textContent="Saved reminders are active while this page remains open.";
+startReminder();
+}else document.getElementById("reminderStatus").textContent="Reminder schedule saved. Allow notifications to activate it.";
+}
+if(localStorage.getItem(PIN_KEY))document.getElementById("privacyStatus").textContent="A PIN is configured for this page. This is a convenience lock, not strong encryption.";
+}
+init();
+</script>
+</body>
+</html>

@@ -1,0 +1,812 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" content="#080d32">
+<title>Daily Motivation | Overthinking Helper</title>
+
+<style>
+*{margin:0;padding:0;box-sizing:border-box}
+
+:root{
+ --gold:#f5d58a;
+ --goldlight:#fff0c2;
+ --purple:#a78bfa;
+ --cyan:#5ce9e5;
+}
+
+body{
+ min-height:100vh;
+ color:white;
+ font-family:Georgia,'Times New Roman',serif;
+ background:
+ radial-gradient(ellipse at 15% 20%,rgba(91,44,150,.65),transparent 40%),
+ radial-gradient(ellipse at 85% 35%,rgba(10,105,145,.45),transparent 40%),
+ radial-gradient(ellipse at 50% 100%,rgba(83,42,126,.4),transparent 50%),
+ linear-gradient(135deg,#030821,#111039,#071b3b,#080d32);
+ overflow-x:hidden;
+}
+
+body:before{
+ content:"";
+ position:fixed;
+ inset:0;
+ z-index:0;
+ pointer-events:none;
+ opacity:.65;
+ background-image:
+ radial-gradient(2px 2px at 15% 20%,#fff,transparent),
+ radial-gradient(2px 2px at 45% 65%,#ffe6a3,transparent),
+ radial-gradient(2px 2px at 80% 25%,#fff,transparent),
+ radial-gradient(2px 2px at 65% 85%,#8deaff,transparent);
+ background-size:180px 180px;
+ animation:stars 35s linear infinite;
+}
+
+@keyframes stars{
+ to{background-position:180px 180px}
+}
+
+body:after{
+ content:"";
+ position:fixed;
+ width:400px;height:400px;
+ top:15%;left:30%;
+ background:radial-gradient(circle,rgba(113,79,202,.18),transparent 70%);
+ filter:blur(35px);
+ z-index:0;
+ pointer-events:none;
+ animation:nebula 9s ease-in-out infinite alternate;
+}
+
+@keyframes nebula{
+ to{transform:translate(100px,70px) scale(1.3)}
+}
+
+header,main,footer{position:relative;z-index:2}
+
+header{
+ padding:18px 6%;
+ display:flex;
+ justify-content:space-between;
+ align-items:center;
+ flex-wrap:wrap;
+ gap:15px;
+ background:#030922aa;
+ border-bottom:1px solid #f5d58a55;
+ backdrop-filter:blur(15px);
+}
+
+.logo{
+ color:var(--goldlight);
+ font-size:21px;
+ letter-spacing:1px;
+ text-shadow:0 0 15px #d5a94c;
+}
+
+nav{
+ display:flex;
+ gap:18px;
+ flex-wrap:wrap;
+ font-family:Arial,sans-serif;
+ font-size:13px;
+}
+
+nav a{
+ color:#e6e9ff;
+ text-decoration:none;
+ transition:.3s;
+}
+
+nav a:hover{color:var(--gold)}
+
+.nav-button{
+ border:1px solid var(--gold);
+ padding:9px 16px;
+ border-radius:25px;
+ background:linear-gradient(120deg,#7550a8,#075d79);
+}
+
+.moon{
+ position:fixed;
+ width:105px;height:105px;
+ right:8%;top:125px;
+ border-radius:50%;
+ background:radial-gradient(circle at 35% 35%,#fffde6,#f2dca1 45%,#a68b6a);
+ box-shadow:0 0 35px #fff2c0,0 0 100px #e8d6a555;
+ animation:moonGlow 4s infinite alternate;
+ z-index:1;
+}
+
+.moon:after{
+ content:"";
+ position:absolute;
+ width:92px;height:92px;
+ top:-8px;left:25px;
+ border-radius:50%;
+ background:#101039;
+}
+
+@keyframes moonGlow{
+ to{box-shadow:0 0 55px #fff2c0,0 0 120px #e8d6a588}
+}
+
+.butterfly{
+ position:fixed;
+ z-index:1;
+ color:#f5d58a;
+ font-size:30px;
+ filter:drop-shadow(0 0 12px #f5d58a);
+ animation:float 8s ease-in-out infinite;
+ pointer-events:none;
+}
+
+.b1{top:35%;left:5%}
+.b2{top:65%;right:7%;animation-delay:3s}
+.b3{top:85%;left:15%;animation-delay:5s}
+
+@keyframes float{
+ 50%{transform:translate(30px,-35px) rotate(15deg)}
+}
+
+main{
+ max-width:1050px;
+ margin:auto;
+ padding:65px 20px 80px;
+}
+
+.hero{text-align:center;margin-bottom:35px}
+
+.eyebrow{
+ color:var(--gold);
+ letter-spacing:5px;
+ font-size:12px;
+ margin-bottom:18px;
+}
+
+h1{
+ color:#fff0c4;
+ font-size:clamp(36px,7vw,65px);
+ text-shadow:0 0 15px #f6d68b,0 0 35px #7352bd;
+ margin-bottom:15px;
+}
+
+.hero p{
+ color:#dce7ff;
+ font-family:Arial,sans-serif;
+ line-height:1.8;
+ max-width:650px;
+ margin:auto;
+}
+
+.gold-line{
+ width:160px;height:2px;
+ margin:22px auto;
+ background:linear-gradient(90deg,transparent,#fff0bd,#c49b4e,transparent);
+ box-shadow:0 0 15px #ffe6a0;
+}
+
+.card{
+ padding:30px 25px;
+ margin-bottom:25px;
+ border:1px solid #e8c77c88;
+ border-radius:25px;
+ background:linear-gradient(135deg,rgba(28,28,83,.82),rgba(4,66,87,.72));
+ backdrop-filter:blur(15px);
+ box-shadow:0 0 35px #7658bb44,inset 0 0 25px #ffffff0c;
+}
+
+.card h2{
+ color:var(--goldlight);
+ text-align:center;
+ font-size:25px;
+ margin-bottom:20px;
+}
+
+.date{
+ text-align:center;
+ color:#b9dce9;
+ font-family:Arial,sans-serif;
+ margin-bottom:20px;
+}
+
+.message-box{
+ text-align:center;
+ padding:35px 20px;
+ border:1px solid #e8c77c77;
+ border-radius:20px;
+ background:radial-gradient(ellipse at center,#4d367c88,transparent 80%),#101b48aa;
+ box-shadow:0 0 25px #a987e944;
+}
+
+.message-box .quote{
+ color:#fff0c4;
+ font-size:clamp(22px,4vw,31px);
+ line-height:1.7;
+}
+
+.message-box .author{
+ color:#aeeef4;
+ font-family:Arial,sans-serif;
+ font-size:13px;
+ margin-top:20px;
+}
+
+.buttons{
+ display:flex;
+ justify-content:center;
+ flex-wrap:wrap;
+ gap:12px;
+ margin-top:25px;
+}
+
+button{
+ padding:12px 20px;
+ border:1px solid var(--gold);
+ border-radius:25px;
+ color:white;
+ background:linear-gradient(120deg,#7452a4,#076d79);
+ cursor:pointer;
+ font-weight:bold;
+ transition:.3s;
+}
+
+button:hover{
+ transform:translateY(-3px);
+ box-shadow:0 0 20px #f5d58a88;
+}
+
+.secondary{
+ background:linear-gradient(120deg,#253b70,#483b80);
+}
+
+.status{
+ color:#aeeef4;
+ font-family:Arial,sans-serif;
+ font-size:13px;
+ text-align:center;
+ margin-top:15px;
+}
+
+.grid{
+ display:grid;
+ grid-template-columns:repeat(auto-fit,minmax(220px,1fr));
+ gap:18px;
+}
+
+.mini-card{
+ padding:25px 18px;
+ text-align:center;
+ border:1px solid #c8a9ed66;
+ border-radius:20px;
+ background:linear-gradient(145deg,#292a68bb,#06465caa);
+ box-shadow:0 0 20px #7658bb33;
+}
+
+.mini-card h3{
+ color:#ffe6ad;
+ margin-bottom:12px;
+ font-size:20px;
+}
+
+.mini-card p{
+ color:#dce7ff;
+ font-family:Arial,sans-serif;
+ font-size:14px;
+ line-height:1.8;
+ margin-bottom:15px;
+}
+
+textarea,input{
+ width:100%;
+ padding:14px;
+ margin-top:12px;
+ border:1px solid #b99be7;
+ border-radius:12px;
+ background:#071634cc;
+ color:white;
+ outline:none;
+ font-family:Arial,sans-serif;
+}
+
+textarea{min-height:110px;resize:vertical}
+
+input::placeholder,textarea::placeholder{color:#b8c8e9}
+
+input[type="time"]{color-scheme:dark}
+
+.saved-message{
+ padding:13px;
+ margin-top:12px;
+ border:1px solid #b99be755;
+ border-radius:12px;
+ background:#101b48aa;
+ color:#e9eaff;
+ font-family:Arial,sans-serif;
+ line-height:1.6;
+ overflow-wrap:anywhere;
+}
+
+.saved-message button{
+ display:block;
+ margin:10px auto 0;
+ padding:7px 15px;
+}
+
+.note{
+ color:#b8c8e9;
+ font-family:Arial,sans-serif;
+ font-size:12px;
+ line-height:1.7;
+ margin-top:12px;
+ text-align:center;
+}
+
+footer{
+ text-align:center;
+ padding:28px 15px;
+ border-top:1px solid #d9b86a55;
+ background:#030922bb;
+ font-family:Arial,sans-serif;
+ color:#d6dffb;
+ font-size:13px;
+ line-height:2;
+}
+
+footer strong{color:var(--goldlight)}
+
+@media(max-width:650px){
+ header{justify-content:center;text-align:center}
+ nav{justify-content:center}
+ main{padding:45px 13px 60px}
+ .moon{width:65px;height:65px;right:5%;top:150px;opacity:.7}
+ .moon:after{width:55px;height:55px}
+ .card{padding:23px 15px}
+}
+</style>
+</head>
+
+<body>
+
+<div class="moon"></div>
+<div class="butterfly b1">✧</div>
+<div class="butterfly b2">✦</div>
+<div class="butterfly b3">✧</div>
+
+<header>
+ <div class="logo">ROYAL UNIVERSE</div>
+ <nav>
+  <a href="index.html">Home</a>
+  <a href="dashboard.html">Dashboard</a>
+  <a href="ai-companion.html">AI Companion</a>
+  <a href="notifications.html">Notifications</a>
+  <a class="nav-button" href="settings.html">Settings</a>
+ </nav>
+</header>
+
+<main>
+
+<section class="hero">
+ <div class="eyebrow">YOUR DAILY DOSE OF SELF-LOVE</div>
+ <h1>Daily Motivation</h1>
+ <div class="gold-line"></div>
+ <p>
+  A gentle reminder that you are important.
+  Give yourself kindness, patience and another chance.
+  Your journey is beautiful.
+ </p>
+</section>
+
+<section class="card">
+ <h2>Your Daily Message</h2>
+ <div class="date" id="todayDate"></div>
+
+ <div class="message-box">
+  <div class="quote" id="dailyMessage">
+   Believe in yourself. You are stronger than your overthinking.
+   Your journey matters.
+  </div>
+  <div class="author" id="messageTheme">
+   A gentle reminder for your heart.
+  </div>
+ </div>
+
+ <div class="buttons">
+  <button onclick="newMessage()">✧ New Motivation</button>
+  <button class="secondary" onclick="speakMessage()">♫ Listen</button>
+  <button class="secondary" onclick="stopVoice()">■ Stop Voice</button>
+  <button class="secondary" onclick="saveFavourite()">♡ Save Favourite</button>
+ </div>
+ <div class="status" id="messageStatus"></div>
+</section>
+
+<section class="card">
+ <h2>Choose Your Moment</h2>
+
+ <div class="grid">
+
+  <div class="mini-card">
+   <h3>Morning Motivation</h3>
+   <p id="morningMessage">
+    Today is a new beginning. Give yourself permission to grow.
+   </p>
+   <button onclick="showMorning()">Read Morning Message</button>
+  </div>
+
+  <div class="mini-card">
+   <h3>Night Motivation</h3>
+   <p id="nightMessage">
+    You did enough today. Let your mind rest and welcome peace.
+   </p>
+   <button onclick="showNight()">Read Night Message</button>
+  </div>
+
+  <div class="mini-card">
+   <h3>Self-Love Reminder</h3>
+   <p id="loveMessage">
+    You deserve kindness, respect and happiness.
+   </p>
+   <button onclick="showLove()">Read Self-Love Message</button>
+  </div>
+
+ </div>
+</section>
+
+<section class="card">
+ <h2>Your Favourite Motivations ♡</h2>
+ <p class="note">Your saved messages will stay in this browser.</p>
+ <div id="favourites"></div>
+</section>
+
+<section class="card">
+ <h2>A Message to Yourself</h2>
+ <p style="text-align:center;color:#dce7ff;font-family:Arial,sans-serif;line-height:1.8">
+  Write a kind promise or encouraging message for yourself.
+ </p>
+
+ <textarea id="personalNote" placeholder="Dear me, I want you to remember..."></textarea>
+
+ <div class="buttons">
+  <button onclick="saveNote()">Save My Message</button>
+  <button class="secondary" onclick="clearNote()">Clear</button>
+ </div>
+
+ <p class="status" id="noteStatus"></p>
+</section>
+
+<section class="card">
+ <h2>Gentle Daily Reminder</h2>
+
+ <p style="text-align:center;color:#dce7ff;font-family:Arial,sans-serif;line-height:1.8">
+  Choose a time to receive a gentle reminder while this page is open.
+ </p>
+
+ <label for="reminderTime" style="display:block;margin-top:20px;color:#ffe6ad">
+  Reminder time
+ </label>
+
+ <input type="time" id="reminderTime" value="09:00">
+
+ <div class="buttons">
+  <button onclick="enableReminder()">Enable Reminder</button>
+  <button class="secondary" onclick="disableReminder()">Turn Off Reminder</button>
+ </div>
+
+ <p class="status" id="reminderStatus">
+  Reminder is not enabled.
+ </p>
+
+ <p class="note">
+  Browser notification permission is required. The page must remain open
+  for the reminder timer to work. This is not a guaranteed background alarm.
+ </p>
+</section>
+
+</main>
+
+<footer>
+ <p><strong>OVERTHINKING HELPER</strong></p>
+ <p>Your Mind Has Its Own Universe</p>
+ <p>Be kind to yourself. You are growing every day.</p>
+ <p>© 2026 Overthinking Helper. All rights reserved.</p>
+</footer>
+
+<script>
+const messages=[
+ {
+  text:"Believe in yourself. You are stronger than your overthinking. Your journey matters.",
+  theme:"You are stronger than you think."
+ },
+ {
+  text:"You do not need to have everything figured out today. Give yourself time to grow.",
+  theme:"Be patient with yourself."
+ },
+ {
+  text:"Your past does not define you. Every new day gives you another chance.",
+  theme:"You deserve a fresh beginning."
+ },
+ {
+  text:"Stop comparing your journey with others. Your path is unique.",
+  theme:"Your own progress is beautiful."
+ },
+ {
+  text:"A difficult day does not mean a difficult life. Rest and try again.",
+  theme:"You are allowed to slow down."
+ },
+ {
+  text:"You are not behind in life. You are learning at your own pace.",
+  theme:"Trust your own journey."
+ },
+ {
+  text:"Give yourself the kindness you always give to other people.",
+  theme:"You deserve your own love too."
+ },
+ {
+  text:"Do not let one negative thought decide your whole day.",
+  theme:"Choose peace over unnecessary worry."
+ },
+ {
+  text:"You have survived difficult moments before. Remember your strength.",
+  theme:"You are stronger than you realise."
+ },
+ {
+  text:"You do not have to be perfect to deserve love and happiness.",
+  theme:"You are enough."
+ },
+ {
+  text:"Take a little break. Breathe. Relax. You deserve peace.",
+  theme:"Rest is part of growing."
+ },
+ {
+  text:"Small steps still move you forward. Keep believing in yourself.",
+  theme:"Every little effort counts."
+ },
+ {
+  text:"Your feelings are valid. You do not need to hide every emotion.",
+  theme:"It is okay to feel."
+ },
+ {
+  text:"You cannot control every situation, but you can choose to be gentle with yourself.",
+  theme:"Give yourself peace."
+ },
+ {
+  text:"One day you will look back and be proud that you did not give up.",
+  theme:"Keep moving forward."
+ }
+];
+
+const morningMessages=[
+ "Today is a new beginning. Give yourself permission to grow.",
+ "Wake up with hope. You have another chance to create a beautiful day.",
+ "You do not need a perfect day. Just take one positive step.",
+ "Start your morning with kindness towards yourself.",
+ "Your possibilities are bigger than your worries."
+];
+
+const nightMessages=[
+ "You did enough today. Let your mind rest and welcome peace.",
+ "Release what you cannot change tonight. Tomorrow is another chance.",
+ "Be proud of yourself for making it through today.",
+ "You deserve peaceful sleep and a gentle tomorrow.",
+ "It is okay to rest. You do not have to solve everything tonight."
+];
+
+const loveMessages=[
+ "You deserve kindness, respect and happiness.",
+ "You are worthy of love, even on your difficult days.",
+ "Speak to yourself with the same kindness you give others.",
+ "Your worth is not measured by other people's opinions.",
+ "You are allowed to choose yourself and protect your peace."
+];
+
+let currentIndex=Math.floor(Date.now()/86400000)%messages.length;
+let reminderTimer=null;
+let lastReminderDate="";
+
+function displayMessage(){
+ document.getElementById("dailyMessage").textContent=messages[currentIndex].text;
+ document.getElementById("messageTheme").textContent=messages[currentIndex].theme;
+}
+
+function newMessage(){
+ currentIndex=(currentIndex+1)%messages.length;
+ displayMessage();
+ document.getElementById("messageStatus").textContent="A new reminder for your heart. ✨";
+}
+
+function showMorning(){
+ const message=morningMessages[Math.floor(Math.random()*morningMessages.length)];
+ document.getElementById("morningMessage").textContent=message;
+}
+
+function showNight(){
+ const message=nightMessages[Math.floor(Math.random()*nightMessages.length)];
+ document.getElementById("nightMessage").textContent=message;
+}
+
+function showLove(){
+ const message=loveMessages[Math.floor(Math.random()*loveMessages.length)];
+ document.getElementById("loveMessage").textContent=message;
+}
+
+function speakMessage(){
+ if(!("speechSynthesis" in window)){
+  document.getElementById("messageStatus").textContent="Voice is not supported in this browser.";
+  return;
+ }
+
+ speechSynthesis.cancel();
+ const text=document.getElementById("dailyMessage").textContent;
+ const voice=new SpeechSynthesisUtterance(text);
+ voice.lang="en-US";
+ voice.rate=0.9;
+ voice.pitch=1.05;
+ speechSynthesis.speak(voice);
+}
+
+function stopVoice(){
+ if("speechSynthesis" in window){
+  speechSynthesis.cancel();
+ }
+ document.getElementById("messageStatus").textContent="Voice stopped.";
+}
+
+function saveFavourite(){
+ const text=document.getElementById("dailyMessage").textContent;
+ let favourites=JSON.parse(localStorage.getItem("oh_motivation_favourites")||"[]");
+
+ if(favourites.includes(text)){
+  document.getElementById("messageStatus").textContent="This message is already saved. ♡";
+  return;
+ }
+
+ favourites.push(text);
+ localStorage.setItem("oh_motivation_favourites",JSON.stringify(favourites));
+ renderFavourites();
+ document.getElementById("messageStatus").textContent="Saved to your favourites. ♡";
+}
+
+function renderFavourites(){
+ const box=document.getElementById("favourites");
+ const favourites=JSON.parse(localStorage.getItem("oh_motivation_favourites")||"[]");
+
+ box.innerHTML="";
+
+ if(favourites.length===0){
+  box.innerHTML='<p class="note">Your favourite messages will appear here.</p>';
+  return;
+ }
+
+ favourites.forEach((message,index)=>{
+  const item=document.createElement("div");
+  item.className="saved-message";
+
+  const text=document.createElement("p");
+  text.textContent=message;
+
+  const remove=document.createElement("button");
+  remove.textContent="Remove";
+  remove.onclick=()=>{
+   let list=JSON.parse(localStorage.getItem("oh_motivation_favourites")||"[]");
+   list.splice(index,1);
+   localStorage.setItem("oh_motivation_favourites",JSON.stringify(list));
+   renderFavourites();
+  };
+
+  item.appendChild(text);
+  item.appendChild(remove);
+  box.appendChild(item);
+ });
+}
+
+function saveNote(){
+ const note=document.getElementById("personalNote").value.trim();
+
+ if(!note){
+  document.getElementById("noteStatus").textContent="Write a little message first.";
+  return;
+ }
+
+ localStorage.setItem("oh_personal_motivation_note",note);
+ document.getElementById("noteStatus").textContent="Your personal message has been saved. ♡";
+}
+
+function clearNote(){
+ document.getElementById("personalNote").value="";
+ localStorage.removeItem("oh_personal_motivation_note");
+ document.getElementById("noteStatus").textContent="Your personal note has been cleared.";
+}
+
+function updateDate(){
+ const today=new Date();
+ document.getElementById("todayDate").textContent=
+ today.toLocaleDateString("en-US",{
+  weekday:"long",
+  year:"numeric",
+  month:"long",
+  day:"numeric"
+ });
+}
+
+async function enableReminder(){
+ if(!("Notification" in window)){
+  document.getElementById("reminderStatus").textContent="Notifications are not supported by this browser.";
+  return;
+ }
+
+ if(!window.isSecureContext){
+  document.getElementById("reminderStatus").textContent="Notifications require HTTPS or localhost.";
+  return;
+ }
+
+ const permission=await Notification.requestPermission();
+
+ if(permission!=="granted"){
+  document.getElementById("reminderStatus").textContent="Please allow browser notifications first.";
+  return;
+ }
+
+ const time=document.getElementById("reminderTime").value;
+
+ if(!time){
+  document.getElementById("reminderStatus").textContent="Please choose a reminder time.";
+  return;
+ }
+
+ localStorage.setItem("oh_motivation_reminder",time);
+ startReminder();
+ document.getElementById("reminderStatus").textContent="Your daily reminder is enabled for "+time+". ♡";
+}
+
+function disableReminder(){
+ clearInterval(reminderTimer);
+ reminderTimer=null;
+ localStorage.removeItem("oh_motivation_reminder");
+ document.getElementById("reminderStatus").textContent="Your reminder is turned off.";
+}
+
+function startReminder(){
+ clearInterval(reminderTimer);
+
+ const time=localStorage.getItem("oh_motivation_reminder");
+ if(!time)return;
+
+ reminderTimer=setInterval(()=>{
+  const now=new Date();
+  const currentTime=String(now.getHours()).padStart(2,"0")+":"+String(now.getMinutes()).padStart(2,"0");
+  const today=now.toDateString();
+
+  if(currentTime===time && lastReminderDate!==today && Notification.permission==="granted"){
+   new Notification("A Little Reminder for You",{
+    body:"You are doing your best. Take a breath and be kind to yourself. ♡"
+   });
+   lastReminderDate=today;
+  }
+ },15000);
+}
+
+function loadSavedData(){
+ const note=localStorage.getItem("oh_personal_motivation_note");
+ const time=localStorage.getItem("oh_motivation_reminder");
+
+ if(note)document.getElementById("personalNote").value=note;
+
+ if(time){
+  document.getElementById("reminderTime").value=time;
+  document.getElementById("reminderStatus").textContent="Your reminder is set for "+time+".";
+  if("Notification" in window && Notification.permission==="granted"){
+   startReminder();
+  }
+ }
+}
+
+displayMessage();
+updateDate();
+renderFavourites();
+loadSavedData();
+</script>
+
+</body>
+</html>
